@@ -6,7 +6,7 @@ export const tataAigCanada = {
   kicker: "Tata AIG Canada",
   discipline: "Experience Strategy",
   title: "How do you make eight days of travel feel like one story?",
-  answer: "Eight days across four places could scatter a group. The trip tied every stop to one shared score, and that score made the eight days one story.",
+  answer: "Eight days and four places could scatter a group. Every experience, from Niagara Falls to the Pacific, was curated for more than the sights.",
   tradeOff: "Building the game into the trip meant more activities to plan, more timings to keep and more gala nights to run. Splitting the group for a day meant running two itineraries at once.",
   thesis: "The trip did not ask guests to see the places. It asked them to play through them.",
 
@@ -17,7 +17,7 @@ export const tataAigCanada = {
   ],
 
   brief: [
-    "Tata AIG sends its employees on an international R&R trip every year, and the destination changes each time. This edition had two aims: build employee connection, and invite employees’ families along. The eight days went from Niagara Falls through Toronto to Vancouver, with an excursion to Whistler.",
+    "Tata AIG sends its employees on an international R&R trip every year, and the destination changes each time. This edition had two aims: build connection among the staff, and invite their families along. The eight days went from Niagara Falls through Toronto to Vancouver, with an excursion to Whistler.",
   ],
   heroImage: {
     src: "/images/tata-aig-canada/hero-backdrop.webp",
@@ -26,16 +26,16 @@ export const tataAigCanada = {
   },
 
   role: [
-    "The Great Canadian Odyssey became the theme for the occasion. Everything else took its shape from it: the game-a-thon, the daily timings, the Canada-specific touches and the gala themes. Standees, flags and buntings dressed the venues in the same Canadian look. Along the route there was always something to play, watch or join.",
-    "The threads that wove through the stops showed how the points carried across the trip, and how it turned guests from spectators into participants.",
+    "The Great Canadian Odyssey became the theme for the occasion. Everything else took its shape from it: the game-a-thon and the Canada-specific touches. Standees, flags and buntings dressed the venues in the same Canadian look. Every stop offered something to play, watch or join.",
+    "The threads ran through every stop, tracking the points across the trip and turning spectators into participants.",
   ],
   contrast: "A tour is judged by its sights. This trip was judged by what happened between the places on the route.",
 
   arrival: [
-    "Familiar melodies played through the branded coaches. Across three flights on the first day, 406 guests had landed in Toronto, and the coaches carried them on to Niagara. At the hotel, a branded check-in handed each one a welcome kit and an event passport. At the “Enchant US” wall, each guest pressed a thumb print in the shade of their choice, and the prints together made up the wall.",
+    "Familiar melodies played through the branded coaches. Across three flights on the first day, 406 guests had landed in Toronto, and the coaches took them on to Niagara. At the hotel, a branded check-in handed each one a welcome kit and an event passport. At the “Enchant US” wall, each guest pressed a thumb print in the shade of their choice, and the prints together made up the wall.",
   ],
 
-  bridge: "Here is how the places played out, stop by stop. Each stop carried the threads that ran through it.",
+  bridge: "The places unfolded in the order guests lived them. Each stop held its own threads.",
 
   // Location by location, in the order the guests lived it. Each stop carries its own threads.
   journey: [
@@ -45,9 +45,9 @@ export const tataAigCanada = {
       close: "The points had been adding up since the first night.",
       paragraphs: [
         "After high tea, guests went to see the falls, followed by a welcome dinner at the Greg Frewin Theatre, where the captains were named.",
-        "Guests saw the falls from all sides. The Whirlpool Aero Car came first, and by afternoon City Cruises’ Voyages to the Falls had the group out on the water. A helicopter rode above the falls, and a zipline looked out over them before dinner at the Rainforest restaurant.",
+        "Guests saw the falls from all sides. The Whirlpool Aero Car came first, and by afternoon City Cruises’ Voyages to the Falls had the group out on the water. A helicopter rode above the falls, and a zipline ran past them before dinner at the Rainforest restaurant.",
         { text: "The falls set the scale. The games set the pace.", emphasis: true },
-        "Guests walked behind the water on the Journey Behind the Falls. Between the rides came food, from a maple leaf tasting to a burger challenge and table-mat games. The day ended on the Whirlpool Jet Boat ride.",
+        "Guests walked behind the water on the Journey Behind the Falls. Between the rides came food, from a maple leaf tasting to a burger challenge. Table-mat games filled the gaps. The day ended on the Whirlpool Jet Boat ride.",
       ],
       images: [
         {
@@ -80,9 +80,9 @@ export const tataAigCanada = {
     {
       days: "Day 4",
       place: "Toronto to Vancouver",
-      close: "On the four and a half hour flight, the journey itself became part of the experience.",
+      close: "Four and a half hours in the air still counted as part of the trip.",
       paragraphs: [
-        "The flight came with a Canadian quiz and a Vancouver trivia book, full of questions, crosswords and puzzles, in comic book style. The Bae Side dinner, reached by Aquabus, followed a guided city tour.",
+        "The flight came with a Canadian quiz and a Vancouver trivia book, full of questions, crosswords and puzzles, in comic book style. After a guided city tour, guests took the Aquabus to dinner at Bae Side.",
       ],
       images: [
         {
@@ -102,7 +102,7 @@ export const tataAigCanada = {
         "The group split in two for a day. Half went to Whistler for the Sea-to-Sky Gondola and a food truck picnic at Lost Lake, where Mandar Bhide performed and an MC hosted. The other half took the Vancouver city tour.",
         { text: "A split group still had to feel like one trip.", emphasis: true },
         "The next day started with Flyover Canada, then the Capilano Suspension Bridge, a 137-metre span over a forest canyon where guests held a large Tata AIG banner for group photos.",
-        "The last full day was given over to shopping at the McArthur Designer Shopping Outlet. The evening closed in the Westin Bayshore ballroom, where a singer and an MC lit up the pre-Diwali farewell dinner. Rahul Pandey played an unplugged set in Vancouver.",
+        "The last full day was given over to shopping at the McArthur Designer Shopping Outlet. The evening closed in the Westin Bayshore ballroom, where a singer and an MC lit up the pre-Diwali farewell dinner. Rahul Pandey played an unplugged set.",
       ],
     },
     {
@@ -116,7 +116,7 @@ export const tataAigCanada = {
         {
           label: "The passport",
           paragraphs: [
-            "The passport was the one object that crossed every stop. Stamps were given for each Canadian place and activity, and guests carried the trip from Niagara to Vancouver in one booklet. Guests had their passports stamped each day for a chance to win a bumper prize on the last day, and the booklet became the souvenir. By the end, the whole Enchant US wall had been digitally printed and attached to each passport, so the wall went home with every guest.",
+            "The passport was the one object that crossed every stop. Each Canadian place and activity earned a stamp, and one booklet held the trip from Niagara to Vancouver. Collecting them each day also entered every guest in a bumper prize draw on the last day, and the booklet became a souvenir personalised for each guest. By the end, the whole Enchant US wall had been digitally printed and attached to each passport, so the wall went home with every guest.",
           ],
         },
       ],
@@ -128,7 +128,7 @@ export const tataAigCanada = {
     {
       label: "The gala nights",
       paragraphs: [
-        "The trip marked three gala nights, each with its own dress code. The welcome gala on the first night was Eras of Cinema: each group took an era from the 70s to the 2000s and danced it out in a showdown under the Bollywood and Hollywood theme. The Halloween night had a Best Dressed costume contest, a Monster Freeze dance, a Mummy Challenge and a Trick or Treat Relay. The pre-Diwali farewell dinner called for festive best, from sarees to Indo-western fusion.",
+        "The trip marked three gala nights, each with its own theme. Eras of Cinema, the welcome night, drew on entertainment from around the world, from Bollywood to Hollywood. The Halloween night and the pre-Diwali farewell were tied to the season and the festival. Each one asked guests to dress and perform for it, and the timeline above lists what each one involved.",
       ],
     },
     {
