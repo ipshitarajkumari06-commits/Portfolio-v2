@@ -8,6 +8,7 @@ import {
   motion,
   MotionValue,
   useInView,
+  useMotionValue,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -48,9 +49,16 @@ function polar(angle: number, r: number) {
 
 
 const N = PROJECTS.length;
-const CARD_W = 42;
-const GAP = 4;
-const STEP = CARD_W + GAP;
+// Card size is locked to one shape on every screen: 70vh tall, and as wide as 39.5vh (a 0.565 width-to-height ratio),
+// but never wider than 42vw, so narrow screens keep the phone proportions. Spacing is 4vw between cards.
+// Card height is 70vh, but on short screens it shrinks so the top clears the fixed header (96px)
+// and the bottom clears the "Selected work" label. The width follows the height (0.565 ratio).
+const CARD_H = "min(70vh, calc(84vh - 136px))";
+const CARD_W_VH = 39.5;
+const CARD_W_VW = 42;
+const GAP_VW = 4;
+// Each card is this many degrees further round the drum than its neighbour.
+const ARC_DEG = 40;
 
 // Maps scroll progress to a card position. Holds at 0 until FOCUS_HOLD, then glides card to card over two rounds.
 // Each card rests for REST of its step, then the ring glides to the next with a smootherstep ease,
@@ -81,20 +89,31 @@ function Card({
   project,
   index,
   progress,
+  radius,
 }: {
   project: (typeof PROJECTS)[number];
   index: number;
   progress: MotionValue<number>;
+  radius: MotionValue<number>;
 }) {
+  // The cards sit on a drum (a circle seen from the front, as in the reference pin): each card's angle
+  // comes from its place in the ring, so the centre card faces the viewer and the others turn away and recede.
+  const angle = (p: number) => (ringOffset(p, index) * ARC_DEG * Math.PI) / 180;
   const signed = useTransform(progress, (p) => Math.max(-1.5, Math.min(1.5, ringOffset(p, index))));
-  const x = useTransform(progress, (p) => `${ringOffset(p, index) * STEP}vw`);
   const dist = useTransform(signed, (v) => Math.abs(v));
-  const rotateY = useTransform(signed, (v) => -v * 14);
-  const z = useTransform(dist, (d) => -Math.min(d, 1) * 60);
+  const x = useTransform([progress, radius], ([p, r]: number[]) => r * Math.sin(angle(p)));
+  const z = useTransform([progress, radius], ([p, r]: number[]) => r * (Math.cos(angle(p)) - 1));
+  const rotateY = useTransform(progress, (p) => -ringOffset(p, index) * ARC_DEG);
   const shadow = useTransform(dist, (d) => `0 ${Math.round(30 - 14 * Math.min(d, 1))}px ${Math.round(60 - 20 * Math.min(d, 1))}px rgba(0,0,0,${(0.5 - 0.25 * Math.min(d, 1)).toFixed(2)})`);
-  const scale = useTransform(dist, (d) => 1 - 0.1 * Math.min(d, 1));
+  const scale = useTransform(dist, (d) => 1 - 0.14 * Math.min(d, 1));
   const arch = useTransform(dist, (d) => `${-9 * (1 - Math.min(d, 1) ** 2)}vh`);
-  const opacity = useTransform(dist, (d) => 1 - 0.45 * Math.min(d, 1));
+  // Cards further round the drum than the visible arc fade out, so none show through from the back.
+  const opacity = useTransform(progress, (p) => {
+    const raw = Math.abs(ringOffset(p, index));
+    const base = 1 - 0.45 * Math.min(raw, 1);
+    const fade = Math.min(1, Math.max(0, (2.6 - raw) / 0.6));
+    return base * fade;
+  });
   const [visible, setVisible] = useState(false);
   useMotionValueEvent(progress, "change", (p) => setVisible(p > 0.76));
 
@@ -102,17 +121,17 @@ function Card({
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
     <motion.div
       className="pointer-events-auto flex shrink-0 flex-col items-center"
-      style={{ width: `${CARD_W}vw`, x, scale, opacity, y: arch, rotateY, z, transformStyle: "preserve-3d" }}
+      style={{ width: `min(${CARD_W_VW}vw, calc(${CARD_H} * 0.565))`, x, scale, opacity, y: arch, rotateY, z, transformStyle: "preserve-3d" }}
     >
       <span className="mb-2 font-sans text-[10px] uppercase tracking-[0.16em] text-[#F3EDE0]">{String((index % N) + 1).padStart(2, "0")}</span>
-      <div className="h-[8vh] w-px bg-[#F3EDE0]/60" />
+      <div className="h-[4vh] w-px bg-[#F3EDE0]/60" />
       <motion.div className="w-full" style={{ boxShadow: shadow, borderRadius: "18px" }}>
         <Link
           href={project.href}
           tabIndex={visible ? 0 : -1}
           aria-hidden={!visible}
-          className="group flex h-[70vh] w-full flex-col bg-[#F3EDE0] p-3 outline-none transition-transform duration-500 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#F3EDE0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#6B1E2E]"
-          style={{ borderRadius: "18px" }}
+          className="group flex w-full flex-col bg-[#F3EDE0] p-3 outline-none transition-transform duration-500 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#F3EDE0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#6B1E2E]"
+          style={{ borderRadius: "18px", height: CARD_H }}
         >
           {project.image ? (
             <div className="relative h-[72%] w-full overflow-hidden" style={{ borderRadius: "14px" }}>
@@ -176,6 +195,21 @@ function Portal({ progress }: { progress: MotionValue<number> }) {
 }
 
 function Gallery({ progress }: { progress: MotionValue<number> }) {
+  // Distance between neighbouring cards in px, kept in sync with the window size.
+  const radius = useMotionValue(0);
+  useLayoutEffect(() => {
+    const measure = () => {
+      // The drum's radius is set so the neighbouring card sits one card-width plus a gap away from the centre.
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const w = Math.min((CARD_W_VW / 100) * vw, (CARD_W_VH / 100) * vh);
+      const gap = (GAP_VW / 100) * vw;
+      radius.set((w + gap) / Math.sin((ARC_DEG * Math.PI) / 180));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [radius]);
   const labelOpacity = useTransform(progress, [0.76, 0.84], [0, 1], { clamp: true });
   // Fades in as the wine disc finishes filling the stage (it completes at 0.76), so there is no blank wine stretch.
   // The gallery rises in once the circle has become the wine field: a short ease, with a small lift.
@@ -188,9 +222,9 @@ function Gallery({ progress }: { progress: MotionValue<number> }) {
         Selected work
         <span className="mt-2 block font-normal normal-case tracking-[0.08em] text-[#F3EDE0]/70">Creative Director</span>
       </motion.h2>
-      <div className="absolute inset-x-0 top-0 bottom-[14vh]" style={{ perspective: 1200 }}>
+      <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }}>
         {PROJECTS.map((project, i) => (
-          <Card key={project.href} project={project} index={i} progress={progress} />
+          <Card key={project.href} project={project} index={i} progress={progress} radius={radius} />
         ))}
       </div>
     </motion.div>
