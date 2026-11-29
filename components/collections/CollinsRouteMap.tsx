@@ -59,6 +59,8 @@ export default function CollinsRouteMap({ routes }: { routes: Route[] }) {
             rotateX: reduce ? 50 : tiltX,
             rotateZ: reduce ? 0 : tiltZ,
             transformStyle: "preserve-3d",
+            // The tilted plane's projection can cover the route buttons below it, so only the entrance markers take clicks.
+            pointerEvents: "none",
           }}
         >
           <div className="relative h-[320px] w-[320px]" style={{ transformStyle: "preserve-3d" }}>
@@ -121,7 +123,7 @@ export default function CollinsRouteMap({ routes }: { routes: Route[] }) {
                 )}
 
               {ENTRANCES.map((e, i) => (
-                <g key={i} onClick={() => setActive(i)} className="cursor-pointer">
+                <g key={i} onClick={() => setActive(i)} className="cursor-pointer" style={{ pointerEvents: "auto" }}>
                   <circle cx={e.x} cy={e.y} r="18" fill="transparent" />
                   <circle cx={e.x} cy={e.y} r={i === active ? 7 : 5} fill={i === active ? "#E0334F" : "rgba(255,255,255,0.6)"} />
                   <text x={e.x} y={e.labelY} textAnchor="middle" className="font-mono text-[12px] fill-current text-fg/60">
@@ -158,7 +160,7 @@ export default function CollinsRouteMap({ routes }: { routes: Route[] }) {
         ))}
       </ol>
 
-      <div role="group" aria-label="Entrance routes" className="mt-4 grid grid-cols-2 gap-2">
+      <div role="group" aria-label="Entrance routes" className="relative z-10 mt-4 grid grid-cols-2 gap-2">
         {routes.map((r, i) => (
           <button
             key={r.label}

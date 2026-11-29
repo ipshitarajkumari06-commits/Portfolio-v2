@@ -15,6 +15,7 @@ import {
 } from "framer-motion";
 import { hero } from "@/lib/content";
 import OrbPrompt from "@/components/sections/OrbPrompt";
+import NeuronOrb from "@/components/sections/NeuronOrb";
 import { CHANNELS, type Channel } from "@/components/collections/PlatformMarks";
 
 const WINE = "#6B1E2E";
@@ -140,12 +141,46 @@ function Card({
   );
 }
 
+const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
+
+// Shockwave rings and a flash that leave the orb as the gallery opens. Sits above the wine field, under the gallery.
+function Portal({ progress }: { progress: MotionValue<number> }) {
+  const ring = (start: number, end: number) => {
+    const t = useTransform(progress, (p) => Math.min(1, Math.max(0, (p - start) / (end - start))));
+    const scale = useTransform(t, (v) => 0.12 + easeOutCubic(v) * 1.1);
+    const opacity = useTransform(t, (v) => Math.sin(Math.PI * v) * 0.9);
+    return { scale, opacity };
+  };
+  const r1 = ring(0.74, 0.9);
+  const r2 = ring(0.77, 0.93);
+  const r3 = ring(0.8, 0.96);
+  const flashT = useTransform(progress, (p) => Math.min(1, Math.max(0, (p - 0.76) / 0.1)));
+  const flashScale = useTransform(flashT, (v) => 0.15 + easeOutCubic(v) * 1.2);
+  const flashOpacity = useTransform(flashT, (v) => (v < 0.25 ? v / 0.25 : Math.max(0, 1 - (v - 0.25) / 0.75)));
+  // Centred with `absolute inset-0 m-auto`, not translate classes: framer's scale style would overwrite a translate transform.
+  const ringClass = "pointer-events-none absolute inset-0 m-auto aspect-square h-[200vmax] w-[200vmax] rounded-full border-[3px] border-[#F3EDE0] shadow-[0_0_18px_rgba(194,86,110,0.9),inset_0_0_18px_rgba(194,86,110,0.6)]";
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <motion.div className={ringClass} style={{ scale: r1.scale, opacity: r1.opacity }} />
+      <motion.div className={`${ringClass} border-[#C2566E]`} style={{ scale: r2.scale, opacity: r2.opacity }} />
+      <motion.div className={`${ringClass} border-[#8E2B40]`} style={{ scale: r3.scale, opacity: r3.opacity }} />
+      <motion.div
+        className="pointer-events-none absolute inset-0 m-auto aspect-square h-[90vmax] w-[90vmax] rounded-full bg-[radial-gradient(circle,#FFF8EC_0%,#F3EDE0_12%,rgba(194,86,110,0.75)_34%,transparent_68%)]"
+        style={{ scale: flashScale, opacity: flashOpacity }}
+      />
+    </div>
+  );
+}
+
 function Gallery({ progress }: { progress: MotionValue<number> }) {
   const labelOpacity = useTransform(progress, [0.76, 0.84], [0, 1], { clamp: true });
   // Fades in as the wine disc finishes filling the stage (it completes at 0.76), so there is no blank wine stretch.
-  const galleryOpacity = useTransform(progress, [0.72, 0.8], [0, 1], { clamp: true });
+  // The gallery rises in once the circle has become the wine field: a short ease, with a small lift.
+  // The gallery opens out of the centre like a portal: a circular reveal that grows from the orb's position.
+  const galleryT = useTransform(progress, (p) => easeOutCubic(Math.min(1, Math.max(0, (p - 0.8) / 0.14))));
+  const galleryClip = useTransform(galleryT, (t) => `circle(${(t * 95).toFixed(2)}vmax at 50% 50%)`);
   return (
-    <motion.div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: galleryOpacity }}>
+    <motion.div className="absolute inset-0 flex flex-col items-center justify-center" style={{ clipPath: galleryClip }}>
       <motion.h2 className="absolute bottom-[8vh] left-6 font-sans text-[11px] font-normal uppercase tracking-[0.16em] text-[#F3EDE0] sm:left-12" style={{ opacity: labelOpacity }}>
         Selected work
         <span className="mt-2 block font-normal normal-case tracking-[0.08em] text-[#F3EDE0]/70">Creative Director</span>
@@ -276,8 +311,9 @@ export default function ScrollRings() {
   const morphRadius = useTransform(shrinkT, (sh) => `${999 * sh}px`);
   // Once the dot has landed, the orb's visor and eyes fade in on it before it breaks apart.
   // The visor and eyes fade out before the fill, so the wine fill returns clean.
-  const orbT = useTransform(scrollYProgress, [0.4, 0.44, 0.62, 0.66], [0, 1, 1, 0], { clamp: true });
-  const fillT = useTransform(scrollYProgress, [0.66, 0.7], [0, 1], { clamp: true });
+  const orbT = useTransform(scrollYProgress, [0.4, 0.44, 0.46, 0.49], [0, 1, 0, 0], { clamp: true });
+  // The wine field arrives as the circle reaches full size, so the two never show muddied together.
+  const fillT = useTransform(scrollYProgress, [0.78, 0.84], [0, 1], { clamp: true });
   // As the prompt lands, the orb hops once, as if it has just spotted the reader.
   // The hop peaks while the wink holds, so the two read as one beat.
   const hopY = useTransform(scrollYProgress, [0.40, 0.43, 0.46, 0.49], [0, -10, 0, 0], { clamp: true });
@@ -290,18 +326,23 @@ export default function ScrollRings() {
   const darkT = useTransform(scrollYProgress, [0.38, 0.42], [0, 1], { clamp: true });
   // The fill uses the shared easing curve. The landing wobble is layered on separately below.
   const morphScale = useTransform(scrollYProgress, (p) => {
-    if (p < 0.7) return 1;
-    if (p < 0.76) return 1 + easeInOut((p - 0.7) / 0.06) * (DISK_FILL - 1);
+    // One continuous ease from the held orb to the full-size field, so the growth never stalls or jumps.
+    if (p < 0.64) return 1;
+    if (p < 0.8) return 1 + easeInOut((p - 0.64) / 0.16) * (DISK_FILL - 1);
     return DISK_FILL;
   });
   // The dot turns semi-transparent while it waits for the prompt, then fades as it breaks into fragments.
   // It returns as a solid wine fill once the sphere has been held.
-  const discOpacity = useTransform(scrollYProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 0, 0, 1], { clamp: true });
+  const discOpacity = useTransform(scrollYProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 1, 1, 1], { clamp: true });
+  // The neuron orb takes over the dark orb once the visor and prompt have faded.
+  // It stays through the growth, so the black circle grows with the network, and fades into the fill.
+  // The dots settle in during the hold, travel with the circle as it grows, and dissolve into the wine field.
+  const neuronT = useTransform(scrollYProgress, [0.46, 0.52, 0.66, 0.72], [0, 1, 1, 0], { clamp: true });
   const textOpacity = useTransform(scrollYProgress, [0.24, 0.3], [1, 0], { clamp: true });
   const scaffoldOpacity = useTransform(scrollYProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
   const scaffoldScale = useTransform(scrollYProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
   // The prompt appears under the held orb, then fades as the orb breaks apart.
-  const promptOpacity = useTransform(scrollYProgress, [0.42, 0.45, 0.47, 0.5], [0, 1, 1, 0], { clamp: true });
+  const promptOpacity = useTransform(scrollYProgress, [0.42, 0.45, 0.49, 0.53], [0, 1, 1, 0], { clamp: true });
 
   if (reduced) return <StaticRings />;
 
@@ -329,7 +370,7 @@ export default function ScrollRings() {
             borderRadius: morphRadius,
             scale: morphScale,
             transformOrigin: "center",
-            boxShadow: "inset 0 0 16px rgba(142,43,64,0.6), 0 0 28px rgba(107,30,46,0.45)",
+            boxShadow: "inset 0 0 16px rgba(142,43,64,0.6)",
           }}
         >
           {/* The drawn line stays wine. Near-black comes in only as the orb forms. */}
@@ -343,6 +384,10 @@ export default function ScrollRings() {
           />
           {/* Same blink and look as the case-study bot */}
           <style>{`@keyframes orb-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } } @keyframes orb-look { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }`}</style>
+          {/* The dots live inside the circle, so they grow with it as one unit. SVG keeps them sharp. */}
+          <motion.div className="absolute inset-0" style={{ opacity: neuronT }}>
+            <NeuronOrb opacity={neuronT} />
+          </motion.div>
           <motion.div className="absolute inset-0 bg-[#6B1E2E]" style={{ opacity: fillT, borderRadius: morphRadius }} />
           {/* The wine visor and cream eyes, matching the case-study bot */}
           {/* The hop sits on a wrapper so it doesn't override the visor's centring transform */}
@@ -375,6 +420,7 @@ export default function ScrollRings() {
           </motion.div>
         </div>
 
+        <Portal progress={smoothProgress} />
         <Gallery progress={smoothProgress} />
       </div>
     </div>
