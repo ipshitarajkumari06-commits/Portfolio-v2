@@ -105,12 +105,14 @@ function Card({
   const z = useTransform([progress, radius], ([p, r]: number[]) => r * (Math.cos(angle(p)) - 1));
   const rotateY = useTransform(progress, (p) => -ringOffset(p, index) * ARC_DEG);
   const shadow = useTransform(dist, (d) => `0 ${Math.round(30 - 14 * Math.min(d, 1))}px ${Math.round(60 - 20 * Math.min(d, 1))}px rgba(0,0,0,${(0.5 - 0.25 * Math.min(d, 1)).toFixed(2)})`);
-  const scale = useTransform(dist, (d) => 1 - 0.14 * Math.min(d, 1));
+  // Neighbours shrink and dim more, so the focused card reads first (as in the streaming-bar pin).
+  const scale = useTransform(dist, (d) => 1 - 0.22 * Math.min(d, 1));
+  const glow = useTransform(dist, (d) => 1 - Math.min(d, 1));
   const arch = useTransform(dist, (d) => `${-9 * (1 - Math.min(d, 1) ** 2)}vh`);
   // Cards further round the drum than the visible arc fade out, so none show through from the back.
   const opacity = useTransform(progress, (p) => {
     const raw = Math.abs(ringOffset(p, index));
-    const base = 1 - 0.45 * Math.min(raw, 1);
+    const base = 1 - 0.6 * Math.min(raw, 1);
     const fade = Math.min(1, Math.max(0, (2.6 - raw) / 0.6));
     return base * fade;
   });
@@ -120,11 +122,17 @@ function Card({
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
     <motion.div
-      className="pointer-events-auto flex shrink-0 flex-col items-center"
+      className="pointer-events-auto isolate relative flex shrink-0 flex-col items-center"
       style={{ width: `min(${CARD_W_VW}vw, calc(${CARD_H} * 0.565))`, x, scale, opacity, y: arch, rotateY, z, transformStyle: "preserve-3d" }}
     >
       <span className="mb-2 font-sans text-[10px] uppercase tracking-[0.16em] text-[#F3EDE0]">{String((index % N) + 1).padStart(2, "0")}</span>
       <div className="h-[4vh] w-px bg-[#F3EDE0]/60" />
+      {/* A soft red glow behind the focused card, as in the streaming-bar pin. */}
+      <motion.div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-[10%] -z-10 rounded-[32px] bg-[radial-gradient(circle,rgba(224,51,79,0.45),transparent_70%)] blur-2xl"
+        style={{ opacity: glow }}
+      />
       <motion.div className="w-full" style={{ boxShadow: shadow, borderRadius: "18px" }}>
         <Link
           href={project.href}
