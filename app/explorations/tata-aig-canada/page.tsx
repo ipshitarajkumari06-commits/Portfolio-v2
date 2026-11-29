@@ -52,20 +52,20 @@ const ENCHANT_LINE = "At the “Enchant US” wall, each guest pressed a thumb p
 
 const DAYS = [
   { day: "1", added: "The welcome gala, Eras of Cinema", note: "Each group danced out an era, from the 70s to the 2000s, under a Bollywood and Hollywood theme", tags: [{ label: "The Enchant US wall", href: "#enchant-wall" }] },
-  { day: "2", added: "The burger challenge", note: "Burger flags and venue branding at Hard Rock Café" },
-  { day: "3", added: "Table-mat games", note: "Tata AIG branding at Boston Pizza, and a flag on the jet boat" },
-  { day: "4", added: "A trivia book in the air", note: "Quizzes and puzzles on the flight, a guided city tour, then a live set at dinner" },
-  { day: "5", added: "The Halloween gala, Lost Lake games", tags: [{ label: "Sea-to-Sky Gondola", href: "#stop-2" }, { label: "Lost Lake", href: "#stop-2" }], note: "The group split for the day, and Lost Lake hosted tug of war, Hula Hoop and live Jenga. The Halloween night had a Best Dressed costume contest, a Monster Freeze dance, a Mummy Challenge and a Trick or Treat Relay" },
-  { day: "6", added: "Game-a-thon night", note: "Minute to Win It and Bluff Master", tags: [{ label: "Flyover Canada", href: "#stop-2" }, { label: "Capilano Suspension Bridge", href: "#stop-2" }] },
-  { day: "7", added: "The pre-Diwali farewell", note: "A shopping day at the McArthur Designer Shopping Outlet, then a farewell dinner in festive best, from sarees to Indo-western fusion. A fashion show, a dance showdown and a live set in the Westin Bayshore ballroom" },
-  { day: "8", added: "The bumper prize", note: "The last-day draw for everyone who collected stamps, then check-out with the passport souvenir in hand" },
+  { day: "2", added: "The burger challenge", note: "At Hard Rock Café" },
+  { day: "3", added: "Table-mat games", note: "Played at Boston Pizza" },
+  { day: "4", added: "A trivia book in the air", note: "Comic-style pages on Vancouver, with quizzes and puzzles, then a live set at dinner" },
+  { day: "5", added: "The Halloween gala, Lost Lake games", note: "Tug of war, Hula Hoop and live Jenga at Lost Lake. The Halloween night had a Best Dressed costume contest, a Monster Freeze dance, a Mummy Challenge and a Trick or Treat Relay" },
+  { day: "6", added: "Final game-a-thon night", note: "Minute to Win It and Bluff Master" },
+  { day: "7", added: "The pre-Diwali farewell", note: "Festive best, from sarees to Indo-western fusion, then a fashion show, a dance showdown and a live set in the Westin Bayshore ballroom" },
+  { day: "8", added: "The bumper prize", note: "The last-day draw for everyone who collected stamps, and the passport to take home as a souvenir" },
 ];
 
 // Threads that run across several days, shown under the day nodes.
 const THREADS = [
-  { label: "The game-a-thon", from: 0, to: 6, color: "#C9A46A", href: "#stop-0" },
-  { label: "The passport", from: 0, to: 7, color: "#A8DCE0", href: "#stop-3" },
+  { label: "The game-a-thon", from: 0, to: 5, color: "#C9A46A", href: "#stop-0" },
   { label: "The photo and reel challenge", from: 0, to: 6, color: "#E7D7B8", href: "#whole-trip" },
+  { label: "The passport", from: 0, to: 7, color: "#A8DCE0", href: "#stop-3" },
 ];
 
 export default function TataAigCanadaPage() {
@@ -169,15 +169,11 @@ export default function TataAigCanadaPage() {
               </SpotCard>
             ))}
 
-            <SpotCard className={`${TILE} md:col-span-3`}>
+            <SpotCard className={`${TILE} md:col-span-6`}>
               <p className={LABEL}>The role</p>
               {c.role.map((p) => (
                 <p key={p} className={`${BODY} mt-6`}>{p}</p>
               ))}
-            </SpotCard>
-
-            <SpotCard className={`${TILE} flex items-center md:col-span-3`}>
-              <ScrollWords text={c.contrast} className="font-serif text-3xl font-light leading-tight tracking-tight text-left md:text-justify hyphens-auto md:text-5xl" />
             </SpotCard>
           </div>
         </section>
@@ -299,6 +295,7 @@ export default function TataAigCanadaPage() {
             text={c.thesis}
             className="font-sans text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-left sm:text-left md:text-justify hyphens-auto md:text-8xl"
           />
+          <p className={`${BODY} mx-auto mt-12 max-w-2xl`}>{c.outcome}</p>
         </section>
       </Container>
       </SeaBackdrop>

@@ -51,7 +51,7 @@ export function RouteNav({ stops }: { stops: { days: string; place: string }[] }
   return (
     <nav
       aria-label="Route"
-      className="ocean-tile sticky top-16 z-40 -mx-[16px] overflow-x-auto px-[16px] py-3 backdrop-blur md:-mx-0 md:px-0"
+      className="z-40 overflow-x-auto rounded-3xl bg-[#03263D]/70 px-4 py-3 backdrop-blur-sm md:sticky md:top-16"
     >
       <ol className="flex flex-wrap gap-2">
         {stops.map((stop, i) => (
@@ -572,7 +572,7 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
             <p className="mt-2 font-sans text-base font-light leading-relaxed text-left md:text-justify text-fg/80">{current.note}</p>
           </div>
         </div>
-        {(activeThreads.length > 0 || (current.tags?.length ?? 0) > 0) && (
+        {(current.tags?.length ?? 0) > 0 && (
           <div className="mt-5 flex flex-wrap gap-2">
             {(current.tags ?? []).map((tag) => (
               <button
@@ -582,17 +582,6 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
                 className="rounded-full border border-fg/40 px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-fg/80 transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A46A]"
               >
                 {tag.label} ↗
-              </button>
-            ))}
-            {activeThreads.map((t) => (
-              <button
-                key={t.label}
-                type="button"
-                onClick={() => jump(t.href)}
-                className="rounded-full border px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A46A]"
-                style={{ borderColor: t.color, color: t.color }}
-              >
-                {t.label} ↗
               </button>
             ))}
           </div>
