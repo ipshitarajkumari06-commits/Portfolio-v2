@@ -14,11 +14,17 @@ import {
   useTransform,
 } from "framer-motion";
 import { hero } from "@/lib/content";
+import OrbPrompt from "@/components/sections/OrbPrompt";
 import { CHANNELS, type Channel } from "@/components/collections/PlatformMarks";
 
 const WINE = "#6B1E2E";
-const RINGS = [16, 24, 32, 40, 50];
-const DISK_FILL = 12;
+// One easing curve for every stage of the sequence: the dot, the rings and the fill.
+const easeInOut = (t: number) => {
+  const c = Math.min(Math.max(t, 0), 1);
+  return c < 0.5 ? 4 * c * c * c : 1 - Math.pow(-2 * c + 2, 3) / 2;
+};
+// Fill scale, sized so the disc still covers the stage now that it rests at the innermost ring's size (32%, not 44%).
+const DISK_FILL = 16.5;
 // Progress at which the circle has resolved and the first card (BMW) is centred.
 // The gallery travels from here to the end, so the first card holds focus first.
 const FOCUS_HOLD = 0.76;
@@ -39,25 +45,6 @@ function polar(angle: number, r: number) {
   return { x: 50 + r * Math.cos(rad), y: 50 + r * Math.sin(rad) };
 }
 
-function Ring({ r, index, progress, live }: { r: number; index: number; progress: MotionValue<number>; live: boolean }) {
-  const start = 0.5 + index * 0.02;
-  const entrance = useTransform(progress, [start, start + 0.06], [0, 1], { clamp: true });
-  const direction = index % 2 ? 1 : -1;
-  const ringColor = useTransform(progress, [0.66, 0.72], ["rgba(26,26,26,0.5)", "rgba(243,237,224,0.5)"]);
-  return (
-    <motion.div
-      className="absolute"
-      style={{ width: `${r * 2}%`, height: `${r * 2}%`, left: `${50 - r}%`, top: `${50 - r}%`, scale: entrance }}
-    >
-      <motion.div
-        className="h-full w-full rounded-full border"
-        style={{ borderColor: ringColor }}
-        animate={live ? { scale: [1, 1 + 0.02 + 0.0125 * direction, 1] } : { scale: 1 }}
-        transition={{ duration: 2.6, delay: index * 0.45, repeat: live ? Infinity : 0, ease: "easeInOut" }}
-      />
-    </motion.div>
-  );
-}
 
 const N = PROJECTS.length;
 const CARD_W = 42;
@@ -155,8 +142,8 @@ function Card({
 
 function Gallery({ progress }: { progress: MotionValue<number> }) {
   const labelOpacity = useTransform(progress, [0.76, 0.84], [0, 1], { clamp: true });
-  // Fades in as the wine disc finishes filling the stage (it completes at 0.74), so there is no blank wine stretch.
-  const galleryOpacity = useTransform(progress, [0.68, 0.76], [0, 1], { clamp: true });
+  // Fades in as the wine disc finishes filling the stage (it completes at 0.76), so there is no blank wine stretch.
+  const galleryOpacity = useTransform(progress, [0.72, 0.8], [0, 1], { clamp: true });
   return (
     <motion.div className="absolute inset-0 flex flex-col items-center justify-center" style={{ opacity: galleryOpacity }}>
       <motion.h2 className="absolute bottom-[8vh] left-6 font-sans text-[11px] font-normal uppercase tracking-[0.16em] text-[#F3EDE0] sm:left-12" style={{ opacity: labelOpacity }}>
@@ -165,7 +152,7 @@ function Gallery({ progress }: { progress: MotionValue<number> }) {
       </motion.h2>
       <div className="absolute inset-x-0 top-0 bottom-[14vh]" style={{ perspective: 1200 }}>
         {PROJECTS.map((project, i) => (
-          <Card key={project.label} project={project} index={i} progress={progress} />
+          <Card key={project.href} project={project} index={i} progress={progress} />
         ))}
       </div>
     </motion.div>
@@ -189,7 +176,7 @@ function StaticRings() {
       <p className="font-serif text-4xl font-light leading-[1.05] md:text-6xl">{hero.line2A}</p>
       <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3">
         {PROJECTS.map((project) => (
-          <Link key={project.label} href={project.href} className="group block">
+          <Link key={project.href} href={project.href} className="group block">
             {project.image ? (
               <div className="relative aspect-[4/3] w-full">
                 <Image src={project.image} alt="" fill quality={90} sizes="(min-width: 768px) 1600px, 100vw" className="object-cover" />
@@ -223,7 +210,8 @@ export default function ScrollRings() {
       const s = stageRef.current.getBoundingClientRect();
       const l = lineRef.current.getBoundingClientRect();
       const fs = parseFloat(getComputedStyle(lineRef.current).fontSize);
-      const end = Math.min(window.innerWidth * 0.92, window.innerHeight * 0.8, 760) * 44 / 100;
+      // The resting dot matches the innermost ring, so the rings grow out of it.
+      const end = (Math.min(window.innerWidth * 0.92, window.innerHeight * 0.8, 760) * 32) / 100;
       // On narrow screens the line wraps. A rule under a wrapped block would start at the box edge,
       // not at the text, so it becomes a dot centred under the text.
       const wrapped = lineRef.current.offsetHeight > fs * 1.5;
@@ -286,15 +274,34 @@ export default function ScrollRings() {
     return lerp(dot, geo.end, tr);
   });
   const morphRadius = useTransform(shrinkT, (sh) => `${999 * sh}px`);
+  // Once the dot has landed, the orb's visor and eyes fade in on it before it breaks apart.
+  // The visor and eyes fade out before the fill, so the wine fill returns clean.
+  const orbT = useTransform(scrollYProgress, [0.4, 0.44, 0.62, 0.66], [0, 1, 1, 0], { clamp: true });
+  const fillT = useTransform(scrollYProgress, [0.66, 0.7], [0, 1], { clamp: true });
+  // As the prompt lands, the orb hops once, as if it has just spotted the reader.
+  // The hop peaks while the wink holds, so the two read as one beat.
+  const hopY = useTransform(scrollYProgress, [0.40, 0.43, 0.46, 0.49], [0, -10, 0, 0], { clamp: true });
+  // A quick wink just before the orb breaks apart.
+  // The left eye closes into a deliberate arch and holds for a beat, then reopens.
+  // The swap is a hard cut, so the eye and the arch never show together.
+  const pillT = useTransform(scrollYProgress, [0.41, 0.4105, 0.44, 0.4405], [1, 0, 0, 1], { clamp: true });
+  const archT = useTransform(scrollYProgress, [0.41, 0.4105, 0.44, 0.4405], [0, 1, 1, 0], { clamp: true });
+  // The dark body fades in as the wine line settles into the orb.
+  const darkT = useTransform(scrollYProgress, [0.38, 0.42], [0, 1], { clamp: true });
+  // The fill uses the shared easing curve. The landing wobble is layered on separately below.
   const morphScale = useTransform(scrollYProgress, (p) => {
-    if (p < 0.66) return 1;
-    if (p < 0.74) return 1 + ((p - 0.66) / 0.08) * (DISK_FILL - 1);
+    if (p < 0.7) return 1;
+    if (p < 0.76) return 1 + easeInOut((p - 0.7) / 0.06) * (DISK_FILL - 1);
     return DISK_FILL;
   });
-  const discOpacity = useTransform(scrollYProgress, [0.66, 0.74], [0.8, 1], { clamp: true });
+  // The dot turns semi-transparent while it waits for the prompt, then fades as it breaks into fragments.
+  // It returns as a solid wine fill once the sphere has been held.
+  const discOpacity = useTransform(scrollYProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 0, 0, 1], { clamp: true });
   const textOpacity = useTransform(scrollYProgress, [0.24, 0.3], [1, 0], { clamp: true });
-  const scaffoldOpacity = useTransform(scrollYProgress, [0.5, 0.56, 0.66, 0.74], [0, 1, 1, 0], { clamp: true });
-  const scaffoldScale = useTransform(scrollYProgress, [0.66, 0.74], [1, 0.6], { clamp: true });
+  const scaffoldOpacity = useTransform(scrollYProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
+  const scaffoldScale = useTransform(scrollYProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
+  // The prompt appears under the held orb, then fades as the orb breaks apart.
+  const promptOpacity = useTransform(scrollYProgress, [0.42, 0.45, 0.47, 0.5], [0, 1, 1, 0], { clamp: true });
 
   if (reduced) return <StaticRings />;
 
@@ -322,14 +329,49 @@ export default function ScrollRings() {
             borderRadius: morphRadius,
             scale: morphScale,
             transformOrigin: "center",
+            boxShadow: "inset 0 0 16px rgba(142,43,64,0.6), 0 0 28px rgba(107,30,46,0.45)",
           }}
-        />
+        >
+          {/* The drawn line stays wine. Near-black comes in only as the orb forms. */}
+          <motion.div
+            className="absolute inset-0"
+            style={{
+              opacity: darkT,
+              borderRadius: morphRadius,
+              background: "radial-gradient(circle at 35% 30%, #2a0e15, #000 72%)",
+            }}
+          />
+          {/* Same blink and look as the case-study bot */}
+          <style>{`@keyframes orb-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.1); } } @keyframes orb-look { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }`}</style>
+          <motion.div className="absolute inset-0 bg-[#6B1E2E]" style={{ opacity: fillT, borderRadius: morphRadius }} />
+          {/* The wine visor and cream eyes, matching the case-study bot */}
+          {/* The hop sits on a wrapper so it doesn't override the visor's centring transform */}
+          <motion.div className="absolute inset-0" style={{ y: hopY }}>
+          <motion.div
+            className="absolute left-1/2 top-1/2 h-[44%] w-[69%] -translate-x-1/2 -translate-y-1/2 rounded-[18%_/_28%] bg-[linear-gradient(90deg,#6B1E2E,#8E2B40,#6B1E2E)] shadow-[0_0_16px_rgba(142,43,64,0.7)]"
+            style={{ opacity: orbT }}
+          >
+            <span className="absolute inset-0 flex items-center justify-center gap-[18%] motion-safe:animate-[orb-look_6s_ease-in-out_infinite]">
+              <span className="relative block h-[43%] w-[9%]">
+                <motion.span className="absolute inset-0 block" style={{ opacity: pillT }}>
+                  <span className="block h-full w-full rounded-full bg-[#F3EDE0] motion-safe:animate-[orb-blink_4s_ease-in-out_infinite]" />
+                </motion.span>
+                <motion.span
+                  className="absolute left-1/2 top-1/2 block h-[50%] w-[220%] -translate-x-1/2 -translate-y-1/2 rounded-t-full border-t-[3px] border-[#F3EDE0]"
+                  style={{ opacity: archT }}
+                />
+              </span>
+              <span className="block h-[43%] w-[9%] rounded-full bg-[#F3EDE0] motion-safe:animate-[orb-blink_4s_ease-in-out_infinite]" />
+            </span>
+          </motion.div>
+          </motion.div>
+        </motion.div>
+
+
+        <OrbPrompt opacity={promptOpacity} />
 
         <div className="absolute left-1/2 top-1/2 h-[min(92vw,80vh,760px)] w-[min(92vw,80vh,760px)] -translate-x-1/2 -translate-y-1/2">
           <motion.div className="absolute inset-0" style={{ opacity: scaffoldOpacity, scale: scaffoldScale }}>
-            {RINGS.map((r, i) => (
-              <Ring key={r} r={r} index={i} progress={scrollYProgress} live={live} />
-            ))}
           </motion.div>
         </div>
 
