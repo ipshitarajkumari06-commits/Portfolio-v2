@@ -209,6 +209,11 @@ function StaticRings() {
   return (
     <section className="bg-[#F3EDE0] px-6 py-24 text-[#1A1A1A] sm:px-12">
       <p className="font-serif text-4xl font-light leading-[1.05] md:text-6xl">{hero.line2A}</p>
+      {/* Reduced motion: the orb and its prompt are shown still, with no animation. */}
+      <div className="mt-16 flex flex-col items-center gap-6">
+        <div aria-hidden="true" className="h-[min(40vw,220px)] w-[min(40vw,220px)] rounded-full bg-[radial-gradient(circle_at_35%_30%,#2a0e15,#000_72%)]" />
+        <p className="rounded-[14px] bg-[#141414] px-5 py-3 font-sans text-lg font-light text-[#F3EDE0]/90">Avengers, assembled? Let&apos;s go.</p>
+      </div>
       <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3">
         {PROJECTS.map((project) => (
           <Link key={project.href} href={project.href} className="group block">
@@ -285,9 +290,9 @@ export default function ScrollRings() {
   const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-  const drawT = useTransform(scrollYProgress, (p) => ease(clamp01((p - 0.04) / 0.12)));
-  const shrinkT = useTransform(scrollYProgress, (p) => ease(clamp01((p - 0.16) / 0.08)));
-  const travelT = useTransform(scrollYProgress, (p) => ease(clamp01((p - 0.22) / 0.2)));
+  const drawT = useTransform(smoothProgress, (p) => ease(clamp01((p - 0.04) / 0.12)));
+  const shrinkT = useTransform(smoothProgress, (p) => ease(clamp01((p - 0.16) / 0.08)));
+  const travelT = useTransform(smoothProgress, (p) => ease(clamp01((p - 0.22) / 0.2)));
 
   const morphLeft = useTransform([drawT, shrinkT, travelT], ([d, sh, tr]: number[]) => {
     const toDot = geo.startX + geo.w0 - geo.dot;
@@ -311,21 +316,21 @@ export default function ScrollRings() {
   const morphRadius = useTransform(shrinkT, (sh) => `${999 * sh}px`);
   // Once the dot has landed, the orb's visor and eyes fade in on it before it breaks apart.
   // The visor and eyes fade out before the fill, so the wine fill returns clean.
-  const orbT = useTransform(scrollYProgress, [0.4, 0.44, 0.46, 0.49], [0, 1, 0, 0], { clamp: true });
+  const orbT = useTransform(smoothProgress, [0.32, 0.42, 0.53, 0.59], [0, 1, 1, 0], { clamp: true });
   // The wine field arrives as the circle reaches full size, so the two never show muddied together.
-  const fillT = useTransform(scrollYProgress, [0.78, 0.84], [0, 1], { clamp: true });
+  const fillT = useTransform(smoothProgress, [0.7, 0.8], [0, 1], { clamp: true });
   // As the prompt lands, the orb hops once, as if it has just spotted the reader.
   // The hop peaks while the wink holds, so the two read as one beat.
-  const hopY = useTransform(scrollYProgress, [0.40, 0.43, 0.46, 0.49], [0, -10, 0, 0], { clamp: true });
+  const hopY = useTransform(smoothProgress, [0.42, 0.46, 0.5, 0.54], [0, -10, 0, 0], { clamp: true });
   // A quick wink just before the orb breaks apart.
   // The left eye closes into a deliberate arch and holds for a beat, then reopens.
   // The swap is a hard cut, so the eye and the arch never show together.
-  const pillT = useTransform(scrollYProgress, [0.41, 0.4105, 0.44, 0.4405], [1, 0, 0, 1], { clamp: true });
-  const archT = useTransform(scrollYProgress, [0.41, 0.4105, 0.44, 0.4405], [0, 1, 1, 0], { clamp: true });
+  const pillT = useTransform(smoothProgress, [0.46, 0.4605, 0.49, 0.4905], [1, 0, 0, 1], { clamp: true });
+  const archT = useTransform(smoothProgress, [0.46, 0.4605, 0.49, 0.4905], [0, 1, 1, 0], { clamp: true });
   // The dark body fades in as the wine line settles into the orb.
-  const darkT = useTransform(scrollYProgress, [0.38, 0.42], [0, 1], { clamp: true });
+  const darkT = useTransform(smoothProgress, [0.3, 0.4], [0, 1], { clamp: true });
   // The fill uses the shared easing curve. The landing wobble is layered on separately below.
-  const morphScale = useTransform(scrollYProgress, (p) => {
+  const morphScale = useTransform(smoothProgress, (p) => {
     // One continuous ease from the held orb to the full-size field, so the growth never stalls or jumps.
     if (p < 0.64) return 1;
     if (p < 0.8) return 1 + easeInOut((p - 0.64) / 0.16) * (DISK_FILL - 1);
@@ -333,21 +338,21 @@ export default function ScrollRings() {
   });
   // The dot turns semi-transparent while it waits for the prompt, then fades as it breaks into fragments.
   // It returns as a solid wine fill once the sphere has been held.
-  const discOpacity = useTransform(scrollYProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 1, 1, 1], { clamp: true });
+  const discOpacity = useTransform(smoothProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 1, 1, 1], { clamp: true });
   // The neuron orb takes over the dark orb once the visor and prompt have faded.
   // It stays through the growth, so the black circle grows with the network, and fades into the fill.
   // The dots settle in during the hold, travel with the circle as it grows, and dissolve into the wine field.
-  const neuronT = useTransform(scrollYProgress, [0.46, 0.52, 0.66, 0.72], [0, 1, 1, 0], { clamp: true });
-  const textOpacity = useTransform(scrollYProgress, [0.24, 0.3], [1, 0], { clamp: true });
-  const scaffoldOpacity = useTransform(scrollYProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
-  const scaffoldScale = useTransform(scrollYProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
+  const neuronT = useTransform(smoothProgress, [0.52, 0.58, 0.62, 0.7], [0, 1, 1, 0], { clamp: true });
+  const textOpacity = useTransform(smoothProgress, [0.24, 0.3], [1, 0], { clamp: true });
+  const scaffoldOpacity = useTransform(smoothProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
+  const scaffoldScale = useTransform(smoothProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
   // The prompt appears under the held orb, then fades as the orb breaks apart.
-  const promptOpacity = useTransform(scrollYProgress, [0.42, 0.45, 0.49, 0.53], [0, 1, 1, 0], { clamp: true });
+  const promptOpacity = useTransform(smoothProgress, [0.36, 0.44, 0.52, 0.6], [0, 1, 1, 0], { clamp: true });
 
   if (reduced) return <StaticRings />;
 
   return (
-    <div id="selected-work" ref={ref} className="relative h-[700vh] bg-[#F3EDE0] text-[#1A1A1A]">
+    <div id="selected-work" ref={ref} className="relative h-[560vh] bg-[#F3EDE0] text-[#1A1A1A]">
       <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden">
         <motion.div
           className="absolute inset-x-0 top-[22vh] px-6 text-center font-serif font-light leading-[1] text-[clamp(2.75rem,7vw,7rem)]"
