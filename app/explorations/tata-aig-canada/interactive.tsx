@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 
 // Brass line across the top that fills as the reader scrolls.
@@ -50,7 +51,7 @@ export function RouteNav({ stops }: { stops: { days: string; place: string }[] }
   return (
     <nav
       aria-label="Route"
-      className="ocean-tile sticky top-16 z-40 -mx-[16px] overflow-x-auto px-[16px] py-3 backdrop-blur md:-mx-0 md:px-0"
+      className="z-40 overflow-x-auto rounded-3xl bg-[#03263D]/70 px-4 py-3 backdrop-blur-sm md:sticky md:top-16"
     >
       <ol className="flex flex-wrap gap-2">
         {stops.map((stop, i) => (
@@ -394,8 +395,9 @@ export function Underwater() {
   );
 }
 
-export type TimelineDay = { day: string; added: string; note: string };
-export type TimelineThread = { label: string; from: number; to: number; color: string };
+export type TimelineTag = { label: string; href: string };
+export type TimelineDay = { day: string; added: string; note: string; tags?: TimelineTag[] };
+export type TimelineThread = { label: string; from: number; to: number; color: string; href: string };
 
 // Eight day nodes. Hover, tap or use the arrow keys to move between days, or press Play to tour them.
 // A marker slides to the selected day, the threads running through it grow to full, and the panel
@@ -405,6 +407,24 @@ const pad = (n: number | string) => String(n).padStart(2, "0");
 export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: TimelineThread[] }) {
   const [selected, setSelected] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [returnY, setReturnY] = useState<number | null>(null);
+
+  // Jump to the section that explains a tag, and remember where the reader was.
+  const jump = (href: string) => {
+    const target = document.querySelector(href);
+    if (!target) return;
+    setReturnY(window.scrollY);
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    // Show-and-tell cue: a faint gold glow around the section that explains the tag.
+    target.classList.add("section-cue");
+    window.setTimeout(() => target.classList.remove("section-cue"), 2800);
+  };
+
+  const back = () => {
+    if (returnY === null) return;
+    window.scrollTo({ top: returnY, behavior: "smooth" });
+    setReturnY(null);
+  };
   const dayRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const cols = days.length;
   const current = days[selected];
@@ -449,21 +469,21 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
   return (
     <div onKeyDown={onKeyDown}>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-fg/60">
+        <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg/60">
           Day {selected + 1} of {cols}
         </p>
         <button
           type="button"
           onClick={togglePlay}
           aria-label={playing ? "Pause the tour of the days" : "Play the tour of the days"}
-          className="rounded-full border border-[#C9A46A]/50 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C9A46A] transition-colors hover:bg-[#C9A46A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A46A]"
+          className="rounded-full border border-[#C9A46A]/50 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[#C9A46A] transition-colors hover:bg-[#C9A46A]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A46A]"
         >
           {playing ? "Pause" : "Play the days"}
         </button>
       </div>
 
       <div className="mt-4 overflow-x-auto pb-4 pt-4">
-        <div className="relative sm:min-w-[560px]">
+        <div className="relative min-[600px]:min-w-[560px]">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute top-[-14px] h-1.5 w-1.5 rounded-full bg-[#C9A46A] transition-[left] duration-500 ease-out"
@@ -491,13 +511,13 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
                 >
                   <span
                     className={`font-mono text-2xl font-light leading-none tabular-nums transition-all duration-500 sm:text-4xl md:text-5xl ${
-                      on ? "text-fg" : "text-fg/20 group-hover:text-fg/40"
+                      on ? "text-fg" : "text-fg/35 group-hover:text-fg/55"
                     }`}
                   >
                     {pad(d.day)}
                   </span>
                   <span
-                    className={`mt-3 hidden font-sans text-xs font-semibold leading-snug transition-colors duration-300 sm:block ${
+                    className={`mt-3 hidden font-sans text-xs font-semibold leading-snug transition-colors duration-300 min-[600px]:block ${
                       on ? "text-[#C9A46A]" : "text-fg/40"
                     }`}
                   >
@@ -529,7 +549,7 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
                         <span aria-hidden="true" className="thread-sheen absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/70 to-transparent" />
                       )}
                     </span>
-                    <span className="mt-2 block whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: t.color }}>
+                    <span className="mt-2 block whitespace-nowrap font-mono text-xs uppercase tracking-[0.14em]" style={{ color: t.color }}>
                       {t.label}
                     </span>
                   </span>
@@ -549,23 +569,36 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
           <p className="font-mono text-6xl font-light leading-none tabular-nums text-[#C9A46A] md:text-7xl">{pad(current.day)}</p>
           <div>
             <p className="font-sans text-base font-semibold text-fg md:text-lg">{current.added}</p>
-            <p className="mt-2 font-sans text-base font-light leading-relaxed text-justify text-fg/80">{current.note}</p>
+            <p className="mt-2 font-sans text-base font-light leading-relaxed text-left md:text-justify text-fg/80">{current.note}</p>
           </div>
         </div>
-        {activeThreads.length > 0 && (
+        {(current.tags?.length ?? 0) > 0 && (
           <div className="mt-5 flex flex-wrap gap-2">
-            {activeThreads.map((t) => (
-              <span
-                key={t.label}
-                className="rounded-full border px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em]"
-                style={{ borderColor: t.color, color: t.color }}
+            {(current.tags ?? []).map((tag) => (
+              <button
+                key={tag.label}
+                type="button"
+                onClick={() => jump(tag.href)}
+                className="rounded-full border border-fg/40 px-3 py-1 font-mono text-xs uppercase tracking-[0.12em] text-fg/80 transition-colors hover:border-[#C9A46A] hover:text-[#C9A46A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A46A]"
               >
-                {t.label}
-              </span>
+                {tag.label} ↗
+              </button>
             ))}
           </div>
         )}
       </div>
+
+      {returnY !== null &&
+        createPortal(
+          <button
+            type="button"
+            onClick={back}
+            className="fixed bottom-6 right-6 z-50 rounded-full border border-[#C9A46A] bg-[#03263D]/95 px-5 py-2 font-mono text-xs uppercase tracking-[0.14em] text-[#C9A46A] shadow-lg backdrop-blur focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C9A46A]"
+          >
+            ↩ Back to the timeline
+          </button>,
+          document.body
+        )}
 
       <style>{`
         @keyframes timeline-in { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: none } }
@@ -573,9 +606,11 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
         @keyframes thread-sheen { from { left: -40% } to { left: 110% } }
         .thread-bar { animation: thread-grow 0.9s ease-out both }
         .thread-sheen { animation: thread-sheen 2.4s linear infinite }
+        @keyframes section-cue-glow { 0%, 100% { background-color: rgba(201,164,106,0) } 25%, 70% { background-color: rgba(201,164,106,0.22) } }
+        .section-cue { animation: section-cue-glow 2.8s ease-in-out both; border-radius: 0.25rem; box-decoration-break: clone; -webkit-box-decoration-break: clone }
         .timeline-panel { animation: timeline-in 0.5s ease-out }
         @media (prefers-reduced-motion: reduce) {
-          .timeline-panel, .thread-bar, .thread-sheen { animation: none }
+          .timeline-panel, .thread-bar, .thread-sheen, .section-cue { animation: none }
         }
       `}</style>
     </div>

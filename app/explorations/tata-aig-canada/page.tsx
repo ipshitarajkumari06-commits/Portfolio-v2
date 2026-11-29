@@ -18,7 +18,7 @@ const OCEAN: CSSProperties = {
     "radial-gradient(ellipse at 50% 0%, rgba(14,77,100,0.6), transparent 60%), repeating-radial-gradient(circle at 30% 20%, rgba(168,220,224,0.035) 0 1px, transparent 1px 7px)",
 };
 
-const BODY = "font-sans text-justify hyphens-auto text-lg font-light leading-relaxed text-fg/95 md:text-xl [text-shadow:0_1px_12px_rgba(3,38,61,0.6)]";
+const BODY = "font-sans text-left md:text-justify hyphens-auto text-lg font-light leading-relaxed text-fg/95 md:text-xl [text-shadow:0_1px_12px_rgba(3,38,61,0.6)]";
 const LABEL = "inline-flex items-center gap-2 rounded-full border border-[#A8DCE0]/40 bg-[#03263D]/40 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.14em] text-[#A8DCE0]";
 // One tile treatment for every card: frosted glass that lifts on hover.
 const TILE = "ocean-tile rounded-3xl border border-white/10 p-6 backdrop-blur-md transition-colors duration-500 hover:border-[#A8DCE0]/50 md:p-8";
@@ -48,22 +48,24 @@ function Figure({ src, alt, caption, contain, width, height }: { src: string; al
 }
 
 // What the trip added to each day's experience, beyond the itinerary.
+const ENCHANT_LINE = "At the “Enchant US” wall, each guest pressed a thumb print in the shade of their choice, and the prints together made up the wall.";
+
 const DAYS = [
-  { day: "1", added: "The welcome gala, Eras of Cinema", note: "Each group danced out an era, from the 70s to the 2000s. Branded coaches and a welcome kit came earlier that day" },
-  { day: "2", added: "The burger challenge", note: "Burger flags and venue branding at Hard Rock Café" },
-  { day: "3", added: "Table-mat games", note: "Tata AIG branding at Boston Pizza, and a flag on the jet boat" },
-  { day: "4", added: "A trivia book in the air", note: "Quizzes and puzzles on the flight, then a live set at dinner" },
-  { day: "5", added: "The Halloween gala, Lost Lake games", note: "Tug of war, Hula Hoop and live Jenga at the picnic. The Halloween night had a Best Dressed costume contest, a Monster Freeze dance, a Mummy Challenge and a Trick or Treat Relay" },
-  { day: "6", added: "Game-a-thon games night", note: "Name That Tune, Minute to Win It and Bluff Master" },
-  { day: "7", added: "The pre-Diwali farewell", note: "The farewell dinner called for festive best, from sarees to Indo-western fusion. A fashion show, a dance showdown and a live set in the Westin Bayshore ballroom" },
-  { day: "8", added: "The bumper prize", note: "Passport stamps, a last-day draw and the Enchant US wall prints" },
+  { day: "1", added: "The welcome gala, Eras of Cinema", note: "Each group danced out an era, from the 70s to the 2000s, under a Bollywood and Hollywood theme", tags: [{ label: "The Enchant US wall", href: "#enchant-wall" }] },
+  { day: "2", added: "The burger challenge", note: "At Hard Rock Café" },
+  { day: "3", added: "Table-mat games", note: "Played at Boston Pizza" },
+  { day: "4", added: "A trivia book in the air", note: "Comic-style pages on Vancouver, with quizzes and puzzles, then a live set at dinner" },
+  { day: "5", added: "The Halloween gala, Lost Lake games", note: "Tug of war, Hula Hoop and live Jenga at Lost Lake. The Halloween night had a Best Dressed costume contest, a Monster Freeze dance, a Mummy Challenge and a Trick or Treat Relay" },
+  { day: "6", added: "Final game-a-thon night", note: "Minute to Win It and Bluff Master" },
+  { day: "7", added: "The pre-Diwali farewell", note: "Festive best, from sarees to Indo-western fusion, then a fashion show, a dance showdown and a live set in the Westin Bayshore ballroom" },
+  { day: "8", added: "The bumper prize", note: "The last-day draw for everyone who collected stamps, and the passport to take home as a souvenir" },
 ];
 
 // Threads that run across several days, shown under the day nodes.
 const THREADS = [
-  { label: "The game-a-thon", from: 0, to: 6, color: "#C9A46A" },
-  { label: "The passport", from: 0, to: 7, color: "#A8DCE0" },
-  { label: "The photo and reel challenge", from: 0, to: 6, color: "#E7D7B8" },
+  { label: "The game-a-thon", from: 0, to: 5, color: "#C9A46A", href: "#stop-0" },
+  { label: "The photo and reel challenge", from: 0, to: 6, color: "#E7D7B8", href: "#whole-trip" },
+  { label: "The passport", from: 0, to: 7, color: "#A8DCE0", href: "#stop-3" },
 ];
 
 export default function TataAigCanadaPage() {
@@ -95,7 +97,7 @@ export default function TataAigCanadaPage() {
         <section className="mt-section">
           <ScrollWords
             text={c.answer}
-            className="max-w-6xl font-sans text-4xl font-semibold leading-[1.05] tracking-tight text-left sm:text-justify hyphens-auto md:text-7xl"
+            className="max-w-6xl font-sans text-4xl font-semibold leading-[1.05] tracking-tight text-left sm:text-left md:text-justify hyphens-auto md:text-7xl"
           />
         </section>
 
@@ -167,41 +169,33 @@ export default function TataAigCanadaPage() {
               </SpotCard>
             ))}
 
-            <SpotCard className={`${TILE} md:col-span-3`}>
+            <SpotCard className={`${TILE} md:col-span-6`}>
               <p className={LABEL}>The role</p>
               {c.role.map((p) => (
                 <p key={p} className={`${BODY} mt-6`}>{p}</p>
               ))}
             </SpotCard>
-
-            <SpotCard className={`${TILE} flex items-center md:col-span-3`}>
-              <ScrollWords text={c.contrast} className="font-serif text-3xl font-light leading-tight tracking-tight text-justify hyphens-auto md:text-5xl" />
-            </SpotCard>
           </div>
         </section>
 
         {/* Arrival */}
-        <section className="mt-section">
+        <section id="arrival" className="mt-section scroll-mt-28">
           <SpotCard className={`${TILE} md:p-14`}>
             <p className={LABEL}>Arrival</p>
             {c.arrival.map((p) => (
-              <p key={p} className={`${BODY} mt-6 max-w-4xl`}>{p}</p>
+              <p key={p} className={`${BODY} mt-6 max-w-4xl`}>
+                {p.includes(ENCHANT_LINE) ? (
+                  <>
+                    {p.split(ENCHANT_LINE)[0]}
+                    <span id="enchant-wall" className="rounded-sm">{ENCHANT_LINE}</span>
+                    {p.split(ENCHANT_LINE)[1]}
+                  </>
+                ) : (
+                  p
+                )}
+              </p>
             ))}
           </SpotCard>
-        </section>
-
-        {/* Whole-trip threads */}
-        <section className="mt-4 grid gap-4 md:grid-cols-2">
-          {c.throughout.map((thread) => (
-            <Reveal key={thread.label}>
-              <SpotCard className={`${TILE} h-full`}>
-                <p className={LABEL}>{thread.label}</p>
-                {thread.paragraphs.map((p) => (
-                  <p key={p} className={`${BODY} mt-6`}>{p}</p>
-                ))}
-              </SpotCard>
-            </Reveal>
-          ))}
         </section>
 
         {/* Journey: a sticky route on the left, the stops on the right */}
@@ -225,7 +219,7 @@ export default function TataAigCanadaPage() {
               </div>
             </div>
 
-            <div className="mt-16 md:mt-0">
+            <div className="mt-16 rounded-3xl bg-[#03263D]/70 p-6 backdrop-blur-sm md:mt-0 md:p-10">
               {c.journey.map((stop, i) => (
                 <article key={stop.days} id={`stop-${i}`} className="scroll-mt-44 border-t border-white/10 py-14 first:pt-12">
                   <p className="font-mono text-[13px] uppercase tracking-[0.2em] text-[#C9A46A]">{stop.days}</p>
@@ -238,7 +232,7 @@ export default function TataAigCanadaPage() {
                     return (
                       <Reveal key={text}>
                         {emphasis ? (
-                          <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-justify hyphens-auto md:text-3xl">{text}</p>
+                          <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-left md:text-justify hyphens-auto md:text-3xl">{text}</p>
                         ) : (
                           <p className={`${BODY} mt-6`}>{text}</p>
                         )}
@@ -265,7 +259,7 @@ export default function TataAigCanadaPage() {
                     ))}
                   {stop.close && (
                     <Reveal>
-                      <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-justify hyphens-auto md:text-3xl">{stop.close}</p>
+                      <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-left md:text-justify hyphens-auto md:text-3xl">{stop.close}</p>
                     </Reveal>
                   )}
                 </article>
@@ -274,10 +268,24 @@ export default function TataAigCanadaPage() {
           </div>
         </section>
 
+        {/* Whole-trip threads */}
+        <section id="whole-trip" className="mt-section scroll-mt-28 grid gap-4 md:grid-cols-2">
+          {c.throughout.map((thread) => (
+            <Reveal key={thread.label}>
+              <SpotCard className={`${TILE} h-full`}>
+                <p className={LABEL}>{thread.label}</p>
+                {thread.paragraphs.map((p) => (
+                  <p key={p} className={`${BODY} mt-6`}>{p}</p>
+                ))}
+              </SpotCard>
+            </Reveal>
+          ))}
+        </section>
+
         {/* Trade-off */}
         <section className="mt-section">
           <SpotCard className={`${TILE} md:p-14`}>
-            <p className="font-sans text-2xl leading-snug text-fg text-justify hyphens-auto md:text-4xl">{c.tradeOff}</p>
+            <p className="font-sans text-2xl leading-snug text-fg text-left md:text-justify hyphens-auto md:text-4xl">{c.tradeOff}</p>
           </SpotCard>
         </section>
 
@@ -285,8 +293,9 @@ export default function TataAigCanadaPage() {
         <section className="mt-section pb-section">
           <ScrollWords
             text={c.thesis}
-            className="font-sans text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-left sm:text-justify hyphens-auto md:text-8xl"
+            className="font-sans text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-left sm:text-left md:text-justify hyphens-auto md:text-8xl"
           />
+          <p className={`${BODY} mx-auto mt-12 max-w-2xl`}>{c.outcome}</p>
         </section>
       </Container>
       </SeaBackdrop>
