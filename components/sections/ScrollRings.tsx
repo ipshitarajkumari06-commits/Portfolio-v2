@@ -52,17 +52,20 @@ const CARD_W = 42;
 const GAP = 4;
 const STEP = CARD_W + GAP;
 
-// Maps scroll progress to a card position. Holds at 0 until FOCUS_HOLD, then
-// eases in and out (smoothstep) so the gallery starts and settles gently.
-// Snap-hold: the ring rests on each card for REST of every step, then glides to the next.
+// Maps scroll progress to a card position. Holds at 0 until FOCUS_HOLD, then glides card to card over two rounds.
+// Each card rests for REST of its step, then the ring glides to the next with a smootherstep ease,
+// which has no sudden start or stop, so the movement reads as smooth.
 const REST = 0.5;
 const LAPS = 2;
+function glide(u: number) {
+  return u * u * u * (u * (u * 6 - 15) + 10);
+}
 function travelPos(p: number) {
   const t = Math.min(Math.max((p - FOCUS_HOLD) / (1 - FOCUS_HOLD), 0), 1);
   const s = Math.min(t * N * LAPS, N * LAPS - 1e-9);
   const k = Math.floor(s);
   const u = Math.max((s - k - REST) / (1 - REST), 0);
-  return k + u * u * (3 - 2 * u);
+  return k + glide(u);
 }
 
 // Distance from a card to the centre, wrapped onto the ring so the sequence
