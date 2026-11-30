@@ -60,18 +60,18 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           </ul>
         </section>
 
-        <section className="mt-16">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-70">Mood board</p>
-          <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
-            {c.images.length
-              ? c.images.map((src) => (
-                  <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
-                    <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
-                  </div>
-                ))
-              : null}
-          </div>
-        </section>
+        {c.images.length > 0 && (
+          <section className="mt-16">
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-70">Mood board</p>
+            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
+              {c.images.map((src) => (
+                <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
+                  <Image src={src} alt="" fill sizes="(min-width: 768px) 33vw, 50vw" className="object-cover" />
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         <p className="mt-16 font-mono text-[11px] opacity-60">Draft copy, pending approval. Concept only, not executed.</p>
       </div>
