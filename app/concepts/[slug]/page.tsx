@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { concepts } from "@/lib/collections/concepts";
+import BackPrompt from "@/components/collections/BackPrompt";
 
 // Concept notes. Each one is reached by clicking the concept panel on the homepage.
 // Copy is DRAFT until the author approves it.
@@ -72,6 +73,11 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
             </div>
           </section>
         )}
+
+        {/* Back returns to the concepts section; next is a placeholder until the next section is built. */}
+        <div className="mt-16">
+          <BackPrompt question="Back to the concepts section?" back="/#concepts" next="/contact" previous="/?case=tata-one-world#selected-work" />
+        </div>
 
         <p className="mt-16 font-mono text-[11px] opacity-60">Draft copy, pending approval. Concept only, not executed.</p>
       </div>
