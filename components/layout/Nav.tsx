@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { concepts } from "@/lib/collections/concepts";
 
 const LINKS = [
   { label: "Explorations", href: "/#selected-work" },
@@ -10,6 +12,10 @@ const LINKS = [
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  // Concept notes have their own background, so the header takes that page's text colour.
+  const slug = pathname.match(/^\/concepts\/([^/]+)/)?.[1];
+  const tone = concepts.find((c) => c.slug === slug)?.tone;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -28,6 +34,7 @@ export default function Nav() {
         <Link
           href="/"
           className="-my-3 py-3 font-serif text-lg tracking-tight text-fg transition-opacity hover:opacity-70"
+          style={tone ? { color: tone.fg } : undefined}
           aria-label="Ipshita Rajkumari — home"
         >
           IR
@@ -38,6 +45,7 @@ export default function Nav() {
             <Link
               key={link.href}
               href={link.href}
+              style={tone ? { color: tone.fg, opacity: 0.85 } : undefined}
               className="-my-3 py-3 font-sans text-[12px] uppercase tracking-[0.1em] text-fg/70 transition-colors hover:text-fg sm:text-[13px] sm:tracking-[0.14em]"
             >
               {link.label}

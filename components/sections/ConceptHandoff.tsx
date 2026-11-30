@@ -40,26 +40,37 @@ function PanelContent({ c }: { c: Concept }) {
     <div className="absolute inset-0 flex flex-col justify-start gap-8 p-6 sm:p-10">
       <div className="max-w-[34rem]">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.label}</p>
-        <p className="mt-3 font-serif text-[clamp(28px,5vw,72px)] font-light leading-[1]" style={{ color: c.tone.accent, textWrap: "balance" }}>
-          {c.client}
-        </p>
+        {!c.nameInArtwork && (
+          <p className="mt-3 font-serif text-[clamp(28px,5vw,72px)] font-light leading-[1]" style={{ color: c.tone.accent, textWrap: "balance" }}>
+            {c.client}
+          </p>
+        )}
         <p className="mt-5 font-serif text-[clamp(20px,2.4vw,32px)] font-light leading-[1.2]">“{c.quote}”</p>
       </div>
-      {/* Mood board from the PPT decks fills the rest of the panel. On phones the panel is narrow, so it shows from small tablet widths up. */}
-      <div className="hidden min-h-0 max-w-[34rem] flex-1 flex-col sm:flex">
-        <div className="grid min-h-0 flex-1 grid-cols-3 grid-rows-2 gap-2" aria-hidden="true">
-          {[0, 1, 2, 3, 4, 5].map((k) =>
-            c.images[k] ? (
-              <div key={k} className="relative min-h-0 overflow-hidden rounded-[6px]">
-                <Image src={c.images[k]} alt="" fill sizes="(min-width: 1024px) 14vw, 25vw" className="object-cover" />
-              </div>
-            ) : (
-              <div key={k} className="min-h-0 rounded-[6px]" style={{ background: c.tone.fg, opacity: 0.12 + k * 0.04 }} />
-            ),
-          )}
+      {/* The homepage panel shows the client logo full bleed: edge to edge across the panel, below the copy. Concept notes keep the mood board. */}
+      {c.artwork ? (
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[40%]">
+          <Image src={c.artwork} alt={`${c.client} key art`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain" />
         </div>
-        <p className="mt-4 font-mono text-[11px] opacity-60">Draft copy, pending approval.</p>
-      </div>
+      ) : c.logo ? (
+        <div
+          role="img"
+          aria-label={`${c.client} logo`}
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[40%] overflow-hidden"
+          style={{
+            backgroundColor: c.tone.accent,
+            WebkitMaskImage: `url(${c.logo})`,
+            maskImage: `url(${c.logo})`,
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+            // Bleed: the logo runs the full panel width. A square mark stays whole, fitted inside the area.
+            WebkitMaskSize: c.logoFit === "contain" ? "contain" : "100% auto",
+            maskSize: c.logoFit === "contain" ? "contain" : "100% auto",
+          }}
+        />
+      ) : null}
     </div>
   );
 }
@@ -145,7 +156,7 @@ export default function ConceptHandoff({
       {/* The box the drum's card sits in. The accordion panels and the shared card both live here. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[12vh] top-[96px] z-20 overflow-hidden">
         {concepts.map((c, i) => (
-          <AccordionPanel key={c.client} c={c} i={i} pos={pos} h={h} active={active} />
+          <AccordionPanel key={c.slug} c={c} i={i} pos={pos} h={h} active={active} />
         ))}
 
         <motion.div
