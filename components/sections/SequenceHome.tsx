@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, MotionValue, motionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { hero, intro } from "@/lib/content";
 
@@ -27,18 +27,19 @@ function Name() {
   );
 }
 
+// The wine tint is a colour blend on every width, so phones match desktop exactly.
 function Silhouette({ progress }: { progress?: MotionValue<number> }) {
-  const litOpacity = useTransform(progress ?? noProgress, [0.62, 0.78], [0, 1], { clamp: true });
+  const litOpacity = useTransform(progress ?? noProgress, [0.8, 0.94], [0, 1], { clamp: true });
   const litTint = useTransform(litOpacity, [0, 1], [0, 0.6]);
   return (
     <div className="pointer-events-none absolute inset-0 z-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/personal/silhouette-hd.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-top lg:object-[50%_27%]" />
-      <div className="absolute inset-0 bg-[#6B1E2E] mix-blend-color opacity-60" />
+      <img src="/images/personal/silhouette-hd.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_27%]" />
+      <div className="absolute inset-0 bg-[#6B1E2E] opacity-60 mix-blend-color" />
       <motion.img
         src="/images/personal/light-profile-hd.jpg"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-top lg:object-[50%_27%]"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_27%]"
         style={{ opacity: progress ? litOpacity : 1 }}
       />
       <motion.div className="absolute inset-0 bg-[#6B1E2E] mix-blend-color" style={{ opacity: progress ? litTint : 0.6 }} />
@@ -53,10 +54,40 @@ export default function SequenceHome() {
   const [typed, setTyped] = useState(0);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setTyped(Math.floor(Math.min(p / 0.5, 1) * TOTAL));
+    setTyped(Math.floor(Math.min(p / 0.72, 1) * TOTAL));
   });
 
-  const clearOpacity = useTransform(scrollYProgress, [0.56, 0.68], [1, 0]);
+  // Once the whole text is typed and scrolling has stopped for a moment, pause and then scroll on to the next section.
+  // Only once per visit. A key press or a scroll that's still going restarts the pause.
+  const autoScrolled = useRef(false);
+  useEffect(() => {
+    if (reduced || typed < TOTAL || autoScrolled.current) return;
+    const el = ref.current;
+    if (!el) return;
+    let timer = 0;
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", arm);
+      window.removeEventListener("keydown", cancel);
+    };
+    const cancel = () => window.clearTimeout(timer);
+    function arm() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        autoScrolled.current = true;
+        cleanup();
+        const top = el!.getBoundingClientRect().top + window.scrollY + el!.offsetHeight;
+        // Only move on if the reader is still in this section. Never pull them back up.
+        if (window.scrollY < top - 4) window.scrollTo({ top, behavior: "smooth" });
+      }, 1800);
+    }
+    arm();
+    window.addEventListener("scroll", arm, { passive: true });
+    window.addEventListener("keydown", cancel);
+    return cleanup;
+  }, [typed, reduced]);
+
+  const clearOpacity = useTransform(scrollYProgress, [0.78, 0.9], [1, 0]);
 
   let remaining = typed;
   const shown = LINES.map((line) => {
@@ -87,7 +118,7 @@ export default function SequenceHome() {
   }
 
   return (
-    <div ref={ref} className="relative h-[170vh]" style={{ background: WINE }}>
+    <div ref={ref} className="relative h-[260vh]" style={{ background: WINE }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <Silhouette progress={scrollYProgress} />
         <Name />
