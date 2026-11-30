@@ -455,7 +455,8 @@ export default function ScrollRings() {
 
   return (
     <div id="selected-work" ref={ref} className="relative bg-[#F3EDE0] text-[#1A1A1A]" style={{ height: `${TOTAL_VH * 100}vh` }}>
-      <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden">
+      {/* overflow-clip, not hidden: a hidden box can be scrolled by focus or scrollIntoView, which cropped the concept panels under the header. */}
+      <div ref={stageRef} className="sticky top-0 h-screen overflow-clip">
         <motion.div
           className="absolute inset-x-0 top-[22vh] px-6 text-center font-serif font-light leading-[1] text-[clamp(2.75rem,7vw,7rem)]"
           style={{ opacity: textOpacity }}
