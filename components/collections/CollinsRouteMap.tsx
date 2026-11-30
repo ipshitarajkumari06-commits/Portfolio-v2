@@ -48,7 +48,7 @@ export default function CollinsRouteMap({ routes }: { routes: Route[] }) {
   return (
     <div className="flex h-full flex-col">
       <div
-        className="relative h-[300px] w-full md:h-[300px]"
+        className="relative h-[300px] w-full [overflow-x:clip] md:h-[300px]"
         style={{ perspective: 900 }}
         onPointerMove={reduce ? undefined : onPointerMove}
         onPointerLeave={reduce ? undefined : onPointerLeave}
