@@ -78,3 +78,8 @@ html.home-theme ::selection {
   background: rgb(var(--fg));
   color: rgb(var(--bg));
 }
+
+/* Arriving from a case page's "take me back": show the selected-work cards straight away, not the hero above them. */
+html[data-land="work"] #home-hero {
+  display: none;
+}

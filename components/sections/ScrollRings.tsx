@@ -18,8 +18,26 @@ import { hero } from "@/lib/content";
 import OrbPrompt from "@/components/sections/OrbPrompt";
 import NeuronOrb from "@/components/sections/NeuronOrb";
 import { CHANNELS, type Channel } from "@/components/collections/PlatformMarks";
+import ConceptHandoff from "@/components/sections/ConceptHandoff";
+import { concepts } from "@/lib/collections/concepts";
 
 const WINE = "#6B1E2E";
+// The section is the drum (460vh, up to the first card landing), then the two-round card glide (TRAVEL_VH),
+// then a 100vh handoff where the card lands on the first concept, then one 1vh scroll step per further concept.
+// DRUM_SHARE maps scroll to drum progress (1 = 460vh), so the orb sequence keeps its original timing.
+const CONCEPT_COUNT = concepts.length;
+const DRUM_VH = 4.6;
+// Progress at which the circle has resolved and the first card (BMW) is centred.
+// The gallery travels from here to the end, so the first card holds focus first.
+const FOCUS_HOLD = 0.76;
+// Scroll given to the two-round glide, from the first card landing. Long enough that each card can be seen and picked.
+const TRAVEL_VH = 2.5;
+// Where the glide ends and the concept handoff begins, in screens of scroll.
+const GLIDE_END_VH = FOCUS_HOLD * DRUM_VH + TRAVEL_VH;
+const TOTAL_VH = GLIDE_END_VH + 1 + CONCEPT_COUNT;
+const SPAN_VH = TOTAL_VH - 1;
+const DRUM_SHARE = DRUM_VH / SPAN_VH;
+const clampUnit = (t: number) => Math.min(Math.max(t, 0), 1);
 // One easing curve for every stage of the sequence: the dot, the rings and the fill.
 const easeInOut = (t: number) => {
   const c = Math.min(Math.max(t, 0), 1);
@@ -27,10 +45,6 @@ const easeInOut = (t: number) => {
 };
 // Fill scale, sized so the disc still covers the stage now that it rests at the innermost ring's size (32%, not 44%).
 const DISK_FILL = 16.5;
-// Progress at which the circle has resolved and the first card (BMW) is centred.
-// The gallery travels from here to the end, so the first card holds focus first.
-const FOCUS_HOLD = 0.76;
-
 const PROJECTS: { client: string; label: string; title: string; href: string; image: string | null; channels?: Channel[]; lead?: boolean }[] = [
   { client: "JioHotstar", label: "Narrative", title: "How do you build anticipation for a story without giving the story away?", href: "/explorations/pritam-pedro", image: "/images/pritam-pedro/series-poster.jpg", lead: true },
   { client: "Collins Aerospace", label: "Event", title: "How do you unveil a building and host a supplier base in one event?", href: "/explorations/collins-aerospace", image: "/images/collins-aerospace/aircraft-timeline.jpg", lead: true },
@@ -68,9 +82,13 @@ const LAPS = 2;
 function glide(u: number) {
   return u * u * u * (u * (u * 6 - 15) + 10);
 }
-function travelPos(p: number) {
-  const t = Math.min(Math.max((p - FOCUS_HOLD) / (1 - FOCUS_HOLD), 0), 1);
-  const s = Math.min(t * N * LAPS, N * LAPS - 1e-9);
+// The glide's length in drum-progress units: the glide runs from the first card landing for TRAVEL_VH of scroll.
+const TRAVEL_SPAN = TRAVEL_VH / DRUM_VH;
+// The glide makes two rounds, then stops on the card the reader came from (finalIdx, 0 by default).
+function travelPos(p: number, finalIdx: number) {
+  const steps = N * LAPS + finalIdx;
+  const t = Math.min(Math.max((p - FOCUS_HOLD) / TRAVEL_SPAN, 0), 1);
+  const s = Math.min(t * steps, steps - 1e-9);
   const k = Math.floor(s);
   const u = Math.max((s - k - REST) / (1 - REST), 0);
   return k + glide(u);
@@ -78,8 +96,8 @@ function travelPos(p: number) {
 
 // Distance from a card to the centre, wrapped onto the ring so the sequence
 // runs first to last and then back to the first, with no gap or jump.
-function ringOffset(p: number, index: number) {
-  const d = travelPos(p) - index;
+function ringOffset(p: number, index: number, finalIdx: number) {
+  const d = travelPos(p, finalIdx) - index;
   return d - N * Math.round(d / N);
 }
 
@@ -90,20 +108,22 @@ function Card({
   index,
   progress,
   radius,
+  finalIdx,
 }: {
   project: (typeof PROJECTS)[number];
   index: number;
   progress: MotionValue<number>;
   radius: MotionValue<number>;
+  finalIdx: MotionValue<number>;
 }) {
   // The cards sit on a drum (a circle seen from the front, as in the reference pin): each card's angle
   // comes from its place in the ring, so the centre card faces the viewer and the others turn away and recede.
-  const angle = (p: number) => (ringOffset(p, index) * ARC_DEG * Math.PI) / 180;
-  const signed = useTransform(progress, (p) => Math.max(-1.5, Math.min(1.5, ringOffset(p, index))));
+  const angle = (p: number) => (ringOffset(p, index, finalIdx.get()) * ARC_DEG * Math.PI) / 180;
+  const signed = useTransform(progress, (p) => Math.max(-1.5, Math.min(1.5, ringOffset(p, index, finalIdx.get()))));
   const dist = useTransform(signed, (v) => Math.abs(v));
   const x = useTransform([progress, radius], ([p, r]: number[]) => r * Math.sin(angle(p)));
   const z = useTransform([progress, radius], ([p, r]: number[]) => r * (Math.cos(angle(p)) - 1));
-  const rotateY = useTransform(progress, (p) => -ringOffset(p, index) * ARC_DEG);
+  const rotateY = useTransform(progress, (p) => -ringOffset(p, index, finalIdx.get()) * ARC_DEG);
   const shadow = useTransform(dist, (d) => `0 ${Math.round(30 - 14 * Math.min(d, 1))}px ${Math.round(60 - 20 * Math.min(d, 1))}px rgba(0,0,0,${(0.5 - 0.25 * Math.min(d, 1)).toFixed(2)})`);
   // Neighbours shrink and dim more, so the focused card reads first (as in the streaming-bar pin).
   const scale = useTransform(dist, (d) => 1 - 0.22 * Math.min(d, 1));
@@ -111,7 +131,7 @@ function Card({
   const arch = useTransform(dist, (d) => `${-9 * (1 - Math.min(d, 1) ** 2)}vh`);
   // Cards further round the drum than the visible arc fade out, so none show through from the back.
   const opacity = useTransform(progress, (p) => {
-    const raw = Math.abs(ringOffset(p, index));
+    const raw = Math.abs(ringOffset(p, index, finalIdx.get()));
     const base = 1 - 0.6 * Math.min(raw, 1);
     const fade = Math.min(1, Math.max(0, (2.6 - raw) / 0.6));
     return base * fade;
@@ -202,7 +222,7 @@ function Portal({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-function Gallery({ progress }: { progress: MotionValue<number> }) {
+function Gallery({ progress, finalIdx }: { progress: MotionValue<number>; finalIdx: MotionValue<number> }) {
   // Distance between neighbouring cards in px, kept in sync with the window size.
   const radius = useMotionValue(0);
   useLayoutEffect(() => {
@@ -232,7 +252,7 @@ function Gallery({ progress }: { progress: MotionValue<number> }) {
       </motion.h2>
       <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }}>
         {PROJECTS.map((project, i) => (
-          <Card key={project.href} project={project} index={i} progress={progress} radius={radius} />
+          <Card key={project.href} project={project} index={i} progress={progress} radius={radius} finalIdx={finalIdx} />
         ))}
       </div>
     </motion.div>
@@ -287,6 +307,18 @@ export default function ScrollRings() {
   const live = useInView(ref, { margin: "0px 0px -10% 0px" });
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.6 });
+  // Drum progress (0 to 1 over the drum's own scroll) and the handoff progress (0 to 1 over the last 100vh).
+  const drumProgress = useTransform(smoothProgress, (p) => p / DRUM_SHARE);
+  const handoff = useTransform(smoothProgress, (p) => clampUnit(p * SPAN_VH - GLIDE_END_VH));
+  // Which concept is in focus, as a continuous position (0 = Elle, 1 = the next one, ...).
+  const conceptPos = useTransform(smoothProgress, (p) => Math.min(Math.max(p * SPAN_VH - (GLIDE_END_VH + 1), 0), CONCEPT_COUNT - 1));
+  const galleryFade = useTransform(handoff, (h) => 1 - clampUnit(h / 0.12));
+  // The selected-work cards stay hidden through the opening headline and the orb, and fade in as the gallery opens.
+  const galleryIn = useTransform(drumProgress, [0.66, 0.74], [0, 1], { clamp: true });
+  const galleryOpacity = useTransform([galleryFade, galleryIn], ([a, b]: number[]) => a * b);
+  // Where the glide stops: the card the reader came from, or the first card.
+  const finalIdx = useMotionValue(0);
+  const [landIdx, setLandIdx] = useState(0);
   const [geo, setGeo] = useState({ startX: 0, baseline: 0, w0: 0, dot: 0, endX: 0, endY: 0, end: 0 });
 
   useLayoutEffect(() => {
@@ -320,24 +352,49 @@ export default function ScrollRings() {
 
   // Arriving from a "back to selected work" link lands on the cards, not the
   // top of the scene. FOCUS_HOLD is where the first card sits centred in the gallery.
+  // "#concepts" lands on the first concept (Elle), centred.
   useEffect(() => {
-    if (window.location.hash !== "#selected-work") return;
-    const timer = window.setTimeout(() => {
+    const hash = window.location.hash;
+    if (hash !== "#selected-work" && hash !== "#concepts") return;
+    // "?case=<slug>" comes from a case page's "take me back": the glide ends on that case, and the landing is there.
+    const slug = new URLSearchParams(window.location.search).get("case");
+    const idx = slug ? PROJECTS.findIndex((p) => p.href === `/explorations/${slug}`) : -1;
+    const k = idx > 0 ? idx : 0;
+    finalIdx.set(k);
+    setLandIdx(k);
+    const share =
+      hash === "#concepts"
+        ? (GLIDE_END_VH + 1) / SPAN_VH
+        : k > 0
+          ? (FOCUS_HOLD + TRAVEL_SPAN) * DRUM_SHARE
+          : FOCUS_HOLD * DRUM_SHARE;
+    // Place the smoothed progress at the landing straight away, so the page doesn't sweep through
+    // the orb and drum stages on the way down.
+    smoothProgress.jump(share);
+    // The router scrolls to the section's top after this runs, so the landing is re-applied a few times
+    // over the first second. A real scroll by the reader still wins once it is far from the target.
+    const started = Date.now();
+    const land = () => {
       const el = ref.current;
       if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY + FOCUS_HOLD * (el.offsetHeight - window.innerHeight);
-      window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
-    }, 60);
-    return () => window.clearTimeout(timer);
+      const top = el.getBoundingClientRect().top + window.scrollY + share * (el.offsetHeight - window.innerHeight);
+      if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+    };
+    const timers = [60, 250, 600, 1000].map((ms) =>
+      window.setTimeout(() => {
+        if (Date.now() - started < 1200) land();
+      }, ms),
+    );
+    return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
 
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
-  const drawT = useTransform(smoothProgress, (p) => ease(clamp01((p - 0.04) / 0.12)));
-  const shrinkT = useTransform(smoothProgress, (p) => ease(clamp01((p - 0.16) / 0.08)));
-  const travelT = useTransform(smoothProgress, (p) => ease(clamp01((p - 0.22) / 0.2)));
+  const drawT = useTransform(drumProgress, (p) => ease(clamp01((p - 0.04) / 0.12)));
+  const shrinkT = useTransform(drumProgress, (p) => ease(clamp01((p - 0.16) / 0.08)));
+  const travelT = useTransform(drumProgress, (p) => ease(clamp01((p - 0.22) / 0.2)));
 
   const morphLeft = useTransform([drawT, shrinkT, travelT], ([d, sh, tr]: number[]) => {
     const toDot = geo.startX + geo.w0 - geo.dot;
@@ -361,21 +418,21 @@ export default function ScrollRings() {
   const morphRadius = useTransform(shrinkT, (sh) => `${999 * sh}px`);
   // Once the dot has landed, the orb's visor and eyes fade in on it before it breaks apart.
   // The visor and eyes fade out before the fill, so the wine fill returns clean.
-  const orbT = useTransform(smoothProgress, [0.32, 0.42, 0.53, 0.59], [0, 1, 1, 0], { clamp: true });
+  const orbT = useTransform(drumProgress, [0.32, 0.42, 0.53, 0.59], [0, 1, 1, 0], { clamp: true });
   // The wine field arrives as the circle reaches full size, so the two never show muddied together.
-  const fillT = useTransform(smoothProgress, [0.7, 0.8], [0, 1], { clamp: true });
+  const fillT = useTransform(drumProgress, [0.7, 0.8], [0, 1], { clamp: true });
   // As the prompt lands, the orb hops once, as if it has just spotted the reader.
   // The hop peaks while the wink holds, so the two read as one beat.
-  const hopY = useTransform(smoothProgress, [0.42, 0.46, 0.5, 0.54], [0, -10, 0, 0], { clamp: true });
+  const hopY = useTransform(drumProgress, [0.42, 0.46, 0.5, 0.54], [0, -10, 0, 0], { clamp: true });
   // A quick wink just before the orb breaks apart.
   // The left eye closes into a deliberate arch and holds for a beat, then reopens.
   // The swap is a hard cut, so the eye and the arch never show together.
-  const pillT = useTransform(smoothProgress, [0.46, 0.4605, 0.49, 0.4905], [1, 0, 0, 1], { clamp: true });
-  const archT = useTransform(smoothProgress, [0.46, 0.4605, 0.49, 0.4905], [0, 1, 1, 0], { clamp: true });
+  const pillT = useTransform(drumProgress, [0.46, 0.4605, 0.49, 0.4905], [1, 0, 0, 1], { clamp: true });
+  const archT = useTransform(drumProgress, [0.46, 0.4605, 0.49, 0.4905], [0, 1, 1, 0], { clamp: true });
   // The dark body fades in as the wine line settles into the orb.
-  const darkT = useTransform(smoothProgress, [0.3, 0.4], [0, 1], { clamp: true });
+  const darkT = useTransform(drumProgress, [0.3, 0.4], [0, 1], { clamp: true });
   // The fill uses the shared easing curve. The landing wobble is layered on separately below.
-  const morphScale = useTransform(smoothProgress, (p) => {
+  const morphScale = useTransform(drumProgress, (p) => {
     // One continuous ease from the held orb to the full-size field, so the growth never stalls or jumps.
     if (p < 0.64) return 1;
     if (p < 0.8) return 1 + easeInOut((p - 0.64) / 0.16) * (DISK_FILL - 1);
@@ -383,21 +440,21 @@ export default function ScrollRings() {
   });
   // The dot turns semi-transparent while it waits for the prompt, then fades as it breaks into fragments.
   // It returns as a solid wine fill once the sphere has been held.
-  const discOpacity = useTransform(smoothProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 1, 1, 1], { clamp: true });
+  const discOpacity = useTransform(drumProgress, [0.4, 0.43, 0.46, 0.5, 0.7, 0.72], [1, 1, 1, 1, 1, 1], { clamp: true });
   // The neuron orb takes over the dark orb once the visor and prompt have faded.
   // It stays through the growth, so the black circle grows with the network, and fades into the fill.
   // The dots settle in during the hold, travel with the circle as it grows, and dissolve into the wine field.
-  const neuronT = useTransform(smoothProgress, [0.52, 0.58, 0.62, 0.7], [0, 1, 1, 0], { clamp: true });
-  const textOpacity = useTransform(smoothProgress, [0.24, 0.3], [1, 0], { clamp: true });
-  const scaffoldOpacity = useTransform(smoothProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
-  const scaffoldScale = useTransform(smoothProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
+  const neuronT = useTransform(drumProgress, [0.52, 0.58, 0.62, 0.7], [0, 1, 1, 0], { clamp: true });
+  const textOpacity = useTransform(drumProgress, [0.24, 0.3], [1, 0], { clamp: true });
+  const scaffoldOpacity = useTransform(drumProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
+  const scaffoldScale = useTransform(drumProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
   // The prompt appears under the held orb, then fades as the orb breaks apart.
-  const promptOpacity = useTransform(smoothProgress, [0.36, 0.44, 0.52, 0.6], [0, 1, 1, 0], { clamp: true });
+  const promptOpacity = useTransform(drumProgress, [0.36, 0.44, 0.52, 0.6], [0, 1, 1, 0], { clamp: true });
 
   if (reduced) return <StaticRings />;
 
   return (
-    <div id="selected-work" ref={ref} className="relative h-[560vh] bg-[#F3EDE0] text-[#1A1A1A]">
+    <div id="selected-work" ref={ref} className="relative bg-[#F3EDE0] text-[#1A1A1A]" style={{ height: `${TOTAL_VH * 100}vh` }}>
       <div ref={stageRef} className="sticky top-0 h-screen overflow-hidden">
         <motion.div
           className="absolute inset-x-0 top-[22vh] px-6 text-center font-serif font-light leading-[1] text-[clamp(2.75rem,7vw,7rem)]"
@@ -470,8 +527,11 @@ export default function ScrollRings() {
           </motion.div>
         </div>
 
-        <Portal progress={smoothProgress} />
-        <Gallery progress={smoothProgress} />
+        <Portal progress={drumProgress} />
+        <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity }}>
+          <Gallery progress={drumProgress} finalIdx={finalIdx} />
+        </motion.div>
+        <ConceptHandoff h={handoff} pos={conceptPos} project={PROJECTS[landIdx]} concepts={concepts} />
       </div>
     </div>
   );

@@ -27,18 +27,19 @@ function Name() {
   );
 }
 
+// The wine tint is a colour blend on every width, so phones match desktop exactly.
 function Silhouette({ progress }: { progress?: MotionValue<number> }) {
   const litOpacity = useTransform(progress ?? noProgress, [0.8, 0.94], [0, 1], { clamp: true });
   const litTint = useTransform(litOpacity, [0, 1], [0, 0.6]);
   return (
     <div className="pointer-events-none absolute inset-0 z-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/personal/silhouette-hd.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-top lg:object-[50%_27%]" />
-      <div className="absolute inset-0 bg-[#6B1E2E] mix-blend-color opacity-60" />
+      <img src="/images/personal/silhouette-hd.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_27%]" />
+      <div className="absolute inset-0 bg-[#6B1E2E] opacity-60 mix-blend-color" />
       <motion.img
         src="/images/personal/light-profile-hd.jpg"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-top lg:object-[50%_27%]"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_27%]"
         style={{ opacity: progress ? litOpacity : 1 }}
       />
       <motion.div className="absolute inset-0 bg-[#6B1E2E] mix-blend-color" style={{ opacity: progress ? litTint : 0.6 }} />
