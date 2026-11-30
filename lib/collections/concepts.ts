@@ -36,7 +36,7 @@ export const concepts: Concept[] = [
     structure: "A pre-launch event built around a Slam Book passport and a classroom screening.",
     narrative: "Elle arrives as a student, not a star. Mumbai's campuses write her welcome.",
     highlights: ["Slam Book passport", "Classroom screening", "Pre-launch for a YA series"],
-    artwork: "/images/concepts/elle-key-art-uncropped.webp",
+    artwork: "/images/concepts/elle-key-art-transparent.webp",
     images: [],
     tone: { bg: "#F4C6D6", fg: "#1F1F1C", accent: "#B0306A" },
   },
