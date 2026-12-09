@@ -76,36 +76,77 @@ const SCRAP_CSS = `
 const HSBC_CSS = `
 .hsbc-page {
   overflow-x: clip;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='90.00' height='103.92' viewBox='0 0 90.00 103.92'><polygon points='25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00 -0.00,-30.00' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='25.98,36.96 25.98,66.96 0.00,81.96 -25.98,66.96 -25.98,36.96 -0.00,21.96' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='25.98,88.92 25.98,118.92 0.00,133.92 -25.98,118.92 -25.98,88.92 -0.00,73.92' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='115.98,-15.00 115.98,15.00 90.00,30.00 64.02,15.00 64.02,-15.00 90.00,-30.00' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='115.98,36.96 115.98,66.96 90.00,81.96 64.02,66.96 64.02,36.96 90.00,21.96' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='115.98,88.92 115.98,118.92 90.00,133.92 64.02,118.92 64.02,88.92 90.00,73.92' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='70.98,10.98 70.98,40.98 45.00,55.98 19.02,40.98 19.02,10.98 45.00,-4.02' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='70.98,62.94 70.98,92.94 45.00,107.94 19.02,92.94 19.02,62.94 45.00,47.94' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/></svg>") !important;
+  background-size: 90px 103.92px;
+  animation: hsbc-drift 60s linear infinite;
+}
+@keyframes hsbc-drift {
+  from { background-position: 0 0; }
+  to { background-position: 90px 103.92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hsbc-page { animation: none; }
+}
+.hsbc-page p[class*="font-serif"] {
+  font-family: inherit !important;
+  font-weight: 700;
+  color: #1A1A1A !important;
+}
+.hsbc-page p,
+.hsbc-page li {
+  text-align: left !important;
+  font-family: inherit !important;
 }
 .hsbc-page header {
-  padding-top: 24px;
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-top: 0 !important;
+  padding: 120px max(24px, calc(50vw - 416px)) 104px;
+  background-color: #DB0011;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 160 140'><path d='M80 4 L154 46 L154 94 L80 136 L6 94 L6 46 Z' fill='none' stroke='%23FFFFFF' stroke-opacity='0.14' stroke-width='2'/></svg>");
+  background-size: 120px 104px;
+  color: #FFFFFF;
 }
 .hsbc-page header::before {
   content: "";
   display: block;
-  width: 56px;
-  height: 49px;
-  background: #DB0011;
+  width: 64px;
+  height: 56px;
+  background: #FFFFFF;
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  margin-bottom: 28px;
+  margin-bottom: 32px;
 }
 .hsbc-page header h1 {
-  color: #1A1A1A !important;
-  font-size: clamp(52px, 8vw, 96px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
+  color: #FFFFFF !important;
+  font-family: inherit !important;
+  font-size: clamp(64px, 11vw, 136px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
 }
 .hsbc-page header p {
-  color: #1A1A1A;
+  color: #FFFFFF !important;
+}
+.hsbc-page header p:nth-of-type(1) {
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  margin-top: 32px;
+}
+.hsbc-page header p:nth-of-type(2) {
+  font-size: 18px;
+  margin-top: 12px;
 }
 .hsbc-page header .coke-tag {
   display: inline-block;
-  background: none;
+  background: #FFFFFF;
   color: #DB0011;
-  padding: 0;
-  border-radius: 0;
-  font-weight: 600;
-  margin-bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  font-weight: 700;
+  margin-bottom: 16px;
 }
 .hsbc-page section {
   position: relative;
@@ -117,16 +158,31 @@ const HSBC_CSS = `
   padding: 36px 0 36px 220px;
   color: #1A1A1A;
 }
-.hsbc-page section > p:first-child {
+.hsbc-page section.grid {
+  display: block;
+  padding: 0;
+  border: none;
+}
+.hsbc-page section.grid > div {
+  position: relative;
+  border-top: 1px solid #D9D6D2;
+  padding: 36px 0 36px 220px;
+}
+.hsbc-page section > p:first-child,
+.hsbc-page section.grid > div > p:first-child {
   position: absolute;
   left: 0;
   top: 36px;
   width: 190px;
   color: #DB0011;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+.hsbc-page section p {
+  font-size: 17px;
+  line-height: 1.7;
 }
 .hsbc-page li {
   border-top-color: #D9D6D2 !important;
@@ -142,10 +198,16 @@ const HSBC_CSS = `
   clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
 }
 @media (max-width: 640px) {
-  .hsbc-page section {
+  .hsbc-page header {
+    padding: 80px 24px 72px;
+    background-size: 90px 78px;
+  }
+  .hsbc-page section,
+  .hsbc-page section.grid > div {
     padding: 28px 0;
   }
-  .hsbc-page section > p:first-child {
+  .hsbc-page section > p:first-child,
+  .hsbc-page section.grid > div > p:first-child {
     position: static;
     width: auto;
     margin-bottom: 12px;
