@@ -30,7 +30,7 @@ export type Concept = {
   // One paragraph walking the experience from pre-event to post-screening. When set, it replaces the mood board sections.
   walkthrough?: string;
   // "scrapbook" lays the note out as a 90s notebook with tape, polaroids and sticky notes.
-  style?: "scrapbook" | "cocacola";
+  style?: "scrapbook" | "cocacola" | "hsbc";
   // Locked copy changes only when the author explicitly asks.
   locked?: boolean;
   moodBoard: MoodMoment[];
@@ -88,7 +88,7 @@ export const concepts: Concept[] = [
     logo: "/images/concepts/logos/coca-cola-rallies.png",
     nameInArtwork: true,
     theme: { names: ["BELIEVE", "BECOME EXCELLENCE"], why: "BELIEVE was proposed as the theme of the rally, the one word on the merchandise wall and in the Believe Jackpot. BECOME EXCELLENCE was proposed as the second theme, carried by the Who will you BE? question.", translation: ["The Believe Jackpot slot and the crate wall in the merchandise zone would carry BELIEVE into the venue.", "The Who will you BE? question would open the day at check-in, so the team would carry BECOME EXCELLENCE from the first scan."] },
-    walkthrough: "The rally was proposed to open on one question: who will you BE? Check-in was designed to prompt that question, with guests scanning a QR code at a locker so their badge printed with their avatar, as a call-up to the team. From there, guests would head into the event.\n\nBottlers would walk into the main stage through a human tunnel of cheerleaders, the sales team's own champions taking the field. Leaders would then take the stage as coaches, with call-and-response 'We believe' chants building to one shout from the whole room. Off the stage, in the merchandise zone, a wall of Coca-Cola crates would sit under the word BELIEVE, with the Believe Jackpot slot landing on the same word. A photo op would ask guests to lift a symbol of power, with 'Snap it. Share it. Unleash it.', so each photo becomes something the team shares.\n\nSport would run through the breaks: football dribbles, kabaddi lunges, cricket swings and boxing jabs as the Power Play Moves, and the Reflex Challenge testing speed on glowing targets, each game ending with a shareable GIF. In the conference breaker session, a mentalist would make predictions come true on stage, so the audience would feel belief, not only hear it. The rally would close on that GIF.",
+    walkthrough: "The rally would open on one question: who will you BE? Check-in was designed to prompt that question, with guests scanning a QR code at a locker so their badge printed with their avatar, as a call-up to the team. From there, guests would head into the main event.\n\nBottlers would walk into the main stage through a human tunnel of cheerleaders, the sales team's own champions. Leaders would then take the stage as coaches, with call-and-response 'We believe' chants building to one shout from the whole room. Off the stage, in the merchandise zone, a wall of Coca-Cola crates would sit under the word BELIEVE, with the Believe Jackpot slot landing on the same word. A photo op would ask guests to lift a symbol of power, with 'Snap it. Share it. Unleash it.', so each photo becomes something the team shares.\n\nSport would run through the breaks: football dribbles, kabaddi lunges, cricket swings and boxing jabs as the Power Play Moves, and the Reflex Challenge testing speed on glowing targets, each game ending with a shareable GIF. In the conference breaker session, a mentalist would make predictions come true on stage, so the audience would feel belief, not only hear it. The rally would close on that GIF.",
     style: "cocacola",
     moodBoard: [
       { images: ["/images/concepts/rallies/concept.webp", "/images/concepts/rallies/anthem-of-unity.webp"] },
@@ -110,12 +110,22 @@ export const concepts: Concept[] = [
     title: "How do you announce a bank in a city that runs on speed?",
     quote: "Time is Money. Now it's HSBC Time.",
     structure: "A city launch in Surat was proposed, followed by an everyday experience programme for HSBC ONE customers.",
-    narrative: "In a city that runs on speed, the launch was designed to be quick, clear and personal.",
+    narrative: "In a city that runs on speed, the launch was designed to be quick, clear and personal: a visible arrival in Surat, then everyday value for HSBC ONE customers.",
     highlights: ["City launch in Surat", "HSBC ONE programme", "Time is Money line"],
     logo: "/images/concepts/logos/hsbc.png",
     nameInArtwork: true,
+    theme: {
+      names: ["HSBC Time"],
+      why: "HSBC Time was proposed as the theme of the launch, taken from the line Time is Money. Now it's HSBC Time, because time is the currency of a city that runs on speed.",
+      translation: [
+        "The countdown hourglass was proposed to run the days to the opening, with the sand completing its flow on launch day.",
+        "After launch, HSBC ONE was proposed to carry the same idea through the pods, the cookies and the Grow Lounge, where time spent with the bank would show results.",
+      ],
+    },
+    walkthrough: "The launch was proposed to begin with a countdown. A large hourglass in HSBC's hexagon shape would stand at high-footfall business districts and landmarks across Surat, with real sand running down to the branch opening. On the final day, the sand would finish its flow and reveal the branch announcement.\n\nAround it, city moments would build the buzz. A dinner suspended above the city would seat a limited number of guests each evening, and small-group talks over chai would bring finance to invited guests from trusted voices. A red and white staircase would rise toward an infinity visual, with a photo opportunity at the top and the line: your journey starts here.\n\nOnce the branch opened, HSBC ONE would show its value in daily life. Private work pods would sit in high-mobility zones for customers to take meetings, and a branded shuttle would connect corporate parks to metro stations. A giant cookie jar would dispense a cookie with a financial tip and a QR code to book a consultation.\n\nA large origami wall in red and white would rearrange into messages such as Invest, Grow, Protect and Expand. At the Grow Lounge, guests would receive seed paper or grow kits as a sign of financial growth. A short film festival would screen stories of people who made big financial bets, and HSBC ONEderland would become an immersive world for customers over time.",
     moodBoard: [],
-    tone: { bg: "#DB0011", fg: "#FFFFFF", accent: "#FFFFFF" },
+    style: "hsbc",
+    tone: { bg: "#F7F5F2", fg: "#1A1A1A", accent: "#DB0011" },
   },
   {
     slug: "tea",

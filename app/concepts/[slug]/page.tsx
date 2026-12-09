@@ -73,6 +73,86 @@ const SCRAP_CSS = `
 `;
 
 // The Coca-Cola layout: the brand red as the rule and tag colour, on the brand's cream ground. Used only where a concept sets style: "cocacola".
+const HSBC_CSS = `
+.hsbc-page {
+  overflow-x: clip;
+}
+.hsbc-page header {
+  padding-top: 24px;
+}
+.hsbc-page header::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 49px;
+  background: #DB0011;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  margin-bottom: 28px;
+}
+.hsbc-page header h1 {
+  color: #1A1A1A !important;
+  font-size: clamp(52px, 8vw, 96px);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+.hsbc-page header p {
+  color: #1A1A1A;
+}
+.hsbc-page header .coke-tag {
+  display: inline-block;
+  background: none;
+  color: #DB0011;
+  padding: 0;
+  border-radius: 0;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+.hsbc-page section {
+  position: relative;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #D9D6D2;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 36px 0 36px 220px;
+  color: #1A1A1A;
+}
+.hsbc-page section > p:first-child {
+  position: absolute;
+  left: 0;
+  top: 36px;
+  width: 190px;
+  color: #DB0011;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hsbc-page li {
+  border-top-color: #D9D6D2 !important;
+}
+.hsbc-page li::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #DB0011;
+  margin-right: 12px;
+  vertical-align: middle;
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+@media (max-width: 640px) {
+  .hsbc-page section {
+    padding: 28px 0;
+  }
+  .hsbc-page section > p:first-child {
+    position: static;
+    width: auto;
+    margin-bottom: 12px;
+  }
+}
+`;
+
 const COKE_CSS = `
 .coke-page::before {
   content: "";
@@ -190,20 +270,23 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
 
   const scrap = c.style === "scrapbook";
   const coke = c.style === "cocacola";
+  const hsbc = c.style === "hsbc";
+  const themed = coke || hsbc;
   const label = "font-mono text-[11px] uppercase tracking-[0.14em] opacity-70";
 
   return (
     <main
-      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : "min-h-screen"}
+      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : "min-h-screen"}
       style={scrap ? { color: c.tone.fg } : { background: c.tone.bg, color: c.tone.fg }}
     >
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
       {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
+      {hsbc && <style dangerouslySetInnerHTML={{ __html: HSBC_CSS }} />}
       <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-28 sm:px-12">
-        <header className={coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"}>
+        <header className={themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"}>
           {scrap ? (
             <span className="scrap-tape font-mono text-[11px] uppercase tracking-[0.14em]">{c.label}</span>
-          ) : coke ? (
+          ) : themed ? (
             <span className="coke-tag font-mono text-[11px] uppercase tracking-[0.14em]">{c.label}</span>
           ) : (
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.label}</p>
@@ -215,7 +298,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           <p className="mt-6 font-serif text-[clamp(18px,2vw,24px)] font-light leading-snug opacity-90">{c.title}</p>
         </header>
 
-        <section className={coke ? "mx-auto mt-16 grid w-full max-w-[52rem] gap-10 md:grid-cols-2" : "mt-16 grid gap-10 md:grid-cols-2"}>
+        <section className={themed ? "mx-auto mt-16 grid w-full max-w-[52rem] gap-10 md:grid-cols-2" : "mt-16 grid gap-10 md:grid-cols-2"}>
           <div className={scrap ? "scrap-paper" : ""} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.6deg)" } : undefined}>
             <p className={label}>Structure</p>
             <p className="mt-3 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.structure}</p>
@@ -226,7 +309,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section className={coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16"}>
+        <section className={themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16"}>
           <p className={label}>Highlights</p>
           {scrap ? (
             <ul className="mt-4 grid gap-6 sm:grid-cols-2">
@@ -249,7 +332,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
 
         {/* The theme names, why they were chosen, and where they carry through the experience. */}
         {c.theme && (
-          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.4deg)" } : undefined}>
+          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.4deg)" } : undefined}>
             {c.theme.images && (
               <div className={scrap ? "mb-10 grid grid-cols-1 gap-8 sm:grid-cols-2" : "mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2"}>
                 {c.theme.images.map((src, i) =>
@@ -284,10 +367,10 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
 
         {/* The walkthrough reads as one note; its pictures sit below as polaroids. */}
         {c.walkthrough && (
-          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
+          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
             <p className={label}>Walkthrough</p>
             <p className="mt-4 whitespace-pre-line text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
-            <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : coke ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
+            <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : themed ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
               {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
                   <div key={i} className="scrap-polaroid" style={{ transform: `rotate(${POLAROID_TILTS[i % POLAROID_TILTS.length]}deg)` }}>
@@ -298,9 +381,9 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
                     </div>
                   </div>
                 ) : (
-                  <div key={i} className={coke ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
+                  <div key={i} className={themed ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
                     <ZoomPicture src={src} alt={`${c.client} concept image`} fit={fit}>
-                        <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={coke ? "object-contain p-3" : src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
+                        <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={themed ? "object-contain p-3" : src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
                       </ZoomPicture>
                   </div>
                 ),
