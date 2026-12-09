@@ -31,6 +31,8 @@ export type Concept = {
   walkthrough?: string;
   // "scrapbook" lays the note out as a 90s notebook with tape, polaroids and sticky notes.
   style?: "scrapbook" | "cocacola";
+  // Locked copy changes only when the author explicitly asks.
+  locked?: boolean;
   moodBoard: MoodMoment[];
   tone: { bg: string; fg: string; accent: string };
 };
@@ -71,6 +73,7 @@ export const concepts: Concept[] = [
       { images: ["/images/concepts/elle/runway-elle-o-mumbai.webp", "/images/concepts/elle/cheer-o-meter.webp"] },
       { images: ["/images/concepts/elle/elle-kit.webp"] },
     ],
+    locked: true,
     tone: { bg: "#F4C6D6", fg: "#1F1F1C", accent: "#B0306A" },
   },
   {
@@ -225,6 +228,7 @@ export const concepts: Concept[] = [
       { images: ["/images/concepts/ahm/flashmob.webp"], fit: "contain" },
       { images: ["/images/concepts/ahm/all-in-rewind.webp"], fit: "contain" },
     ],
+    locked: true,
     tone: { bg: "#F5F2EE", fg: "#1A1A1A", accent: "#E8001C" },
   },
 ];
