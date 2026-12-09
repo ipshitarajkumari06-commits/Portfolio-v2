@@ -79,7 +79,7 @@ const HSBC_CSS = `
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='90.00' height='103.92' viewBox='0 0 90.00 103.92'><polygon points='25.98,-15.00 25.98,15.00 0.00,30.00 -25.98,15.00 -25.98,-15.00 -0.00,-30.00' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='25.98,36.96 25.98,66.96 0.00,81.96 -25.98,66.96 -25.98,36.96 -0.00,21.96' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='25.98,88.92 25.98,118.92 0.00,133.92 -25.98,118.92 -25.98,88.92 -0.00,73.92' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='115.98,-15.00 115.98,15.00 90.00,30.00 64.02,15.00 64.02,-15.00 90.00,-30.00' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='115.98,36.96 115.98,66.96 90.00,81.96 64.02,66.96 64.02,36.96 90.00,21.96' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='115.98,88.92 115.98,118.92 90.00,133.92 64.02,118.92 64.02,88.92 90.00,73.92' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='70.98,10.98 70.98,40.98 45.00,55.98 19.02,40.98 19.02,10.98 45.00,-4.02' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/><polygon points='70.98,62.94 70.98,92.94 45.00,107.94 19.02,92.94 19.02,62.94 45.00,47.94' fill='none' stroke='%23DB0011' stroke-opacity='0.09' stroke-width='1.2'/></svg>") !important;
   background-size: 90px 103.92px;
-  animation: hsbc-drift 60s linear infinite;
+  animation: hsbc-drift 24s linear infinite;
 }
 @keyframes hsbc-drift {
   from { background-position: 0 0; }
