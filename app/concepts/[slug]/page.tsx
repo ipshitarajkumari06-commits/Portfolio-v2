@@ -74,9 +74,18 @@ const SCRAP_CSS = `
 
 // The Coca-Cola layout: the brand red as the rule and tag colour, on the brand's cream ground. Used only where a concept sets style: "cocacola".
 const COKE_CSS = `
+.coke-page::before {
+  content: "";
+  display: block;
+  height: 8px;
+  background: #E8001C;
+}
 .coke-page section {
-  border-top: 4px solid #E8001C;
-  padding-top: 24px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border-top: 6px solid #E8001C;
+  box-shadow: 0 10px 30px rgba(232, 0, 28, 0.08);
+  padding: 28px;
 }
 .coke-page h1,
 .coke-page h2 {
@@ -86,10 +95,79 @@ const COKE_CSS = `
   display: inline-block;
   background: #E8001C;
   color: #FFFFFF;
-  padding: 4px 12px;
+  padding: 6px 14px;
+  border-radius: 999px;
 }
 .coke-page li {
   border-top-color: #E8001C !important;
+  font-weight: 500;
+}
+.coke-page [class*="aspect-"] {
+  background: #FFFFFF;
+  border-radius: 10px;
+}
+.coke-page header {
+  background: #E8001C;
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 48px 36px;
+}
+.coke-page header h1,
+.coke-page header p {
+  color: #FFFFFF !important;
+}
+.coke-page header .coke-tag {
+  background: #FFFFFF;
+  color: #E8001C;
+}
+.coke-page section > p:first-child {
+  color: #E8001C;
+  font-weight: 600;
+}
+.coke-page li::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #E8001C;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+.coke-page {
+  background-color: #000 !important;
+  color: #FFFFFF !important;
+}
+.coke-page section {
+  color: #1A1A1A;
+}
+.coke-page {
+  position: relative;
+  overflow-x: hidden;
+}
+.coke-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id=%22g0%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g3%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g4%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2282.9%22 cy=%2299.0%22 r=%225.8%22 fill=%22url(%23g0)%22/%3E%3Cellipse cx=%2280.4%22 cy=%2296.3%22 rx=%221.8%22 ry=%221.0%22 transform=%22rotate(-35 80.4 96.3)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2285.2%22 cy=%22101.4%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2284.8%22 cy=%2291.2%22 r=%224.8%22 fill=%22url(%23g1)%22/%3E%3Cellipse cx=%2282.8%22 cy=%2289.0%22 rx=%221.5%22 ry=%220.8%22 transform=%22rotate(-35 82.8 89.0)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2286.8%22 cy=%2293.2%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2242.7%22 cy=%2291.8%22 r=%224.9%22 fill=%22url(%23g2)%22/%3E%3Cellipse cx=%2240.6%22 cy=%2289.5%22 rx=%221.6%22 ry=%220.8%22 transform=%22rotate(-35 40.6 89.5)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2244.7%22 cy=%2293.8%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22133.9%22 cy=%2229.1%22 r=%223.9%22 fill=%22url(%23g3)%22/%3E%3Cellipse cx=%22132.3%22 cy=%2227.3%22 rx=%221.3%22 ry=%220.7%22 transform=%22rotate(-35 132.3 27.3)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22135.5%22 cy=%2230.8%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2228.6%22 cy=%22136.4%22 r=%225.1%22 fill=%22url(%23g4)%22/%3E%3Cellipse cx=%2226.5%22 cy=%22134.1%22 rx=%221.6%22 ry=%220.9%22 transform=%22rotate(-35 26.5 134.1)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2230.6%22 cy=%22138.6%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cdefs%3E%3CradialGradient id=%22g0%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g3%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g4%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.45%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.17%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2229.2%22 cy=%22236.1%22 r=%2213.8%22 fill=%22url(%23g0)%22/%3E%3Cellipse cx=%2223.4%22 cy=%22229.7%22 rx=%224.4%22 ry=%222.3%22 transform=%22rotate(-35 23.4 229.7)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2234.7%22 cy=%22241.9%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22163.9%22 cy=%22155.4%22 r=%228.9%22 fill=%22url(%23g1)%22/%3E%3Cellipse cx=%22160.1%22 cy=%22151.3%22 rx=%222.9%22 ry=%221.5%22 transform=%22rotate(-35 160.1 151.3)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22167.4%22 cy=%22159.2%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2223.3%22 cy=%22136.2%22 r=%228.4%22 fill=%22url(%23g2)%22/%3E%3Cellipse cx=%2219.8%22 cy=%22132.4%22 rx=%222.7%22 ry=%221.4%22 transform=%22rotate(-35 19.8 132.4)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2226.6%22 cy=%22139.8%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2261.8%22 cy=%2273.2%22 r=%228.2%22 fill=%22url(%23g3)%22/%3E%3Cellipse cx=%2258.4%22 cy=%2269.5%22 rx=%222.6%22 ry=%221.4%22 transform=%22rotate(-35 58.4 69.5)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2265.1%22 cy=%2276.7%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22122.8%22 cy=%22118.1%22 r=%2211.0%22 fill=%22url(%23g4)%22/%3E%3Cellipse cx=%22118.2%22 cy=%22113.0%22 rx=%223.5%22 ry=%221.9%22 transform=%22rotate(-35 118.2 113.0)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22127.2%22 cy=%22122.7%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'%3E%3Cdefs%3E%3CradialGradient id=%22g0%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.45%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.17%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.45%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.17%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.45%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.17%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%22326.4%22 cy=%22216.5%22 r=%2229.7%22 fill=%22url(%23g0)%22/%3E%3Cellipse cx=%22314.0%22 cy=%22202.8%22 rx=%229.5%22 ry=%225.0%22 transform=%22rotate(-35 314.0 202.8)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22338.3%22 cy=%22229.0%22 r=%222.1%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22209.9%22 cy=%22265.2%22 r=%2227.5%22 fill=%22url(%23g1)%22/%3E%3Cellipse cx=%22198.4%22 cy=%22252.6%22 rx=%228.8%22 ry=%224.7%22 transform=%22rotate(-35 198.4 252.6)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22220.9%22 cy=%22276.8%22 r=%221.9%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22134.6%22 cy=%22379.2%22 r=%2233.9%22 fill=%22url(%23g2)%22/%3E%3Cellipse cx=%22120.3%22 cy=%22363.6%22 rx=%2210.9%22 ry=%225.8%22 transform=%22rotate(-35 120.3 363.6)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22148.2%22 cy=%22393.5%22 r=%222.4%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3C/svg%3E");
+  background-size: 180px 180px, 260px 260px, 420px 420px;
+  animation: coke-fizz 14s linear infinite;
+}
+.coke-page > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes coke-fizz {
+  from { background-position: 0 0, 0 0, 0 0; }
+  to { background-position: 0 -900px, 0 -1040px, 0 -840px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .coke-page::after { animation: none; }
 }
 `;
 
@@ -122,7 +200,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
       {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
       <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-28 sm:px-12">
-        <header className="mt-16 max-w-[52rem]">
+        <header className={coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"}>
           {scrap ? (
             <span className="scrap-tape font-mono text-[11px] uppercase tracking-[0.14em]">{c.label}</span>
           ) : coke ? (
@@ -137,7 +215,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           <p className="mt-6 font-serif text-[clamp(18px,2vw,24px)] font-light leading-snug opacity-90">{c.title}</p>
         </header>
 
-        <section className="mt-16 grid gap-10 md:grid-cols-2">
+        <section className={coke ? "mx-auto mt-16 grid w-full max-w-[52rem] gap-10 md:grid-cols-2" : "mt-16 grid gap-10 md:grid-cols-2"}>
           <div className={scrap ? "scrap-paper" : ""} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.6deg)" } : undefined}>
             <p className={label}>Structure</p>
             <p className="mt-3 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.structure}</p>
@@ -148,7 +226,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           </div>
         </section>
 
-        <section className="mt-16">
+        <section className={coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16"}>
           <p className={label}>Highlights</p>
           {scrap ? (
             <ul className="mt-4 grid gap-6 sm:grid-cols-2">
@@ -171,7 +249,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
 
         {/* The theme names, why they were chosen, and where they carry through the experience. */}
         {c.theme && (
-          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.4deg)" } : undefined}>
+          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.4deg)" } : undefined}>
             {c.theme.images && (
               <div className={scrap ? "mb-10 grid grid-cols-1 gap-8 sm:grid-cols-2" : "mb-10 grid grid-cols-1 gap-3 sm:grid-cols-2"}>
                 {c.theme.images.map((src, i) =>
@@ -206,10 +284,10 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
 
         {/* The walkthrough reads as one note; its pictures sit below as polaroids. */}
         {c.walkthrough && (
-          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
+          <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : coke ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
             <p className={label}>Walkthrough</p>
             <p className="mt-4 whitespace-pre-line text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
-            <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
+            <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : coke ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
               {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
                   <div key={i} className="scrap-polaroid" style={{ transform: `rotate(${POLAROID_TILTS[i % POLAROID_TILTS.length]}deg)` }}>
@@ -220,9 +298,9 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
                     </div>
                   </div>
                 ) : (
-                  <div key={i} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
+                  <div key={i} className={coke ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
                     <ZoomPicture src={src} alt={`${c.client} concept image`} fit={fit}>
-                        <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
+                        <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={coke ? "object-contain p-3" : src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
                       </ZoomPicture>
                   </div>
                 ),
