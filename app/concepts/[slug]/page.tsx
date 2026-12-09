@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { concepts } from "@/lib/collections/concepts";
 import BackPrompt from "@/components/collections/BackPrompt";
+import ZoomPicture from "@/components/collections/ZoomPicture";
 
 // Concept notes. Each one is reached by clicking the concept panel on the homepage.
 // Copy is DRAFT until the author approves it.
@@ -71,6 +72,27 @@ const SCRAP_CSS = `
 }
 `;
 
+// The Coca-Cola layout: the brand red as the rule and tag colour, on the brand's cream ground. Used only where a concept sets style: "cocacola".
+const COKE_CSS = `
+.coke-page section {
+  border-top: 4px solid #E8001C;
+  padding-top: 24px;
+}
+.coke-page h1,
+.coke-page h2 {
+  color: #E8001C !important;
+}
+.coke-tag {
+  display: inline-block;
+  background: #E8001C;
+  color: #FFFFFF;
+  padding: 4px 12px;
+}
+.coke-page li {
+  border-top-color: #E8001C !important;
+}
+`;
+
 const POLAROID_TILTS = [-2, 1.5, -1, 2, -1.5, 1];
 
 export function generateStaticParams() {
@@ -89,18 +111,22 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
   if (!c) notFound();
 
   const scrap = c.style === "scrapbook";
+  const coke = c.style === "cocacola";
   const label = "font-mono text-[11px] uppercase tracking-[0.14em] opacity-70";
 
   return (
     <main
-      className={scrap ? "scrap-lines min-h-screen" : "min-h-screen"}
+      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : "min-h-screen"}
       style={scrap ? { color: c.tone.fg } : { background: c.tone.bg, color: c.tone.fg }}
     >
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
+      {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
       <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-28 sm:px-12">
         <header className="mt-16 max-w-[52rem]">
           {scrap ? (
             <span className="scrap-tape font-mono text-[11px] uppercase tracking-[0.14em]">{c.label}</span>
+          ) : coke ? (
+            <span className="coke-tag font-mono text-[11px] uppercase tracking-[0.14em]">{c.label}</span>
           ) : (
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.label}</p>
           )}
@@ -127,7 +153,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           {scrap ? (
             <ul className="mt-4 grid gap-6 sm:grid-cols-2">
               {c.highlights.map((h, i) => (
-                <li key={h} className="scrap-sticky font-sans text-[16px]" style={{ transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)` }}>
+                <li key={h} className="scrap-sticky text-justify font-sans text-[16px]" style={{ transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)` }}>
                   {h}
                 </li>
               ))}
@@ -135,7 +161,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           ) : (
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {c.highlights.map((h) => (
-                <li key={h} className="border-t pt-3 font-sans text-[16px]" style={{ borderColor: `${c.tone.fg}33` }}>
+                <li key={h} className="border-t pt-3 text-justify font-sans text-[16px]" style={{ borderColor: `${c.tone.fg}33` }}>
                   {h}
                 </li>
               ))}
@@ -178,50 +204,29 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           </section>
         )}
 
-        {/* The walkthrough reads as one note; its images sit below as polaroids. Other concepts keep the moment-by-moment mood board. */}
+        {/* The walkthrough reads as one note; its pictures sit below as polaroids. */}
         {c.walkthrough && (
           <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
             <p className={label}>Walkthrough</p>
             <p className="mt-4 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
             <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
-              {c.moodBoard.flatMap((m) => m.images).map((src, i) =>
+              {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
                   <div key={i} className="scrap-polaroid" style={{ transform: `rotate(${POLAROID_TILTS[i % POLAROID_TILTS.length]}deg)` }}>
                     <div className="relative aspect-[4/3] overflow-hidden">
-                      <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={src.includes("stage-elle-o-gate") ? "object-contain" : "object-cover"} />
+                      <ZoomPicture src={src} alt={`${c.client} concept image`} fit={fit}>
+                        <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
+                      </ZoomPicture>
                     </div>
                   </div>
                 ) : (
                   <div key={i} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
-                    <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={src.includes("stage-elle-o-gate") ? "object-contain" : "object-cover"} />
+                    <ZoomPicture src={src} alt={`${c.client} concept image`} fit={fit}>
+                        <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
+                      </ZoomPicture>
                   </div>
                 ),
               )}
-            </div>
-          </section>
-        )}
-
-        {!c.walkthrough && c.moodBoard.length > 0 && (
-          <section className="mt-16">
-            <p className={label}>Mood board</p>
-            <div className="mt-6 grid gap-12">
-              {c.moodBoard.map((m) => (
-                <div key={m.moment}>
-                  <h2 className="font-serif text-[clamp(24px,3vw,36px)] font-light leading-tight" style={{ color: c.tone.accent }}>
-                    {m.moment}
-                  </h2>
-                  <p className="mt-3 max-w-[40rem] text-justify font-sans text-[16px] leading-relaxed opacity-90">{m.why}</p>
-                  {m.images.length > 0 && (
-                    <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
-                      {m.images.map((src) => (
-                        <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
-                          <Image src={src} alt={`${m.moment}, ${c.client}`} fill sizes="(min-width: 768px) 33vw, 50vw" className={m.fit === "contain" ? "object-contain" : "object-cover"} />
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              ))}
             </div>
           </section>
         )}
