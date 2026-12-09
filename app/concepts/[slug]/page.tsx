@@ -231,7 +231,6 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           <BackPrompt question="Want to see more of the concepts, or move on to the next section?" back="/#concepts" next="/contact" previous="/?case=tata-one-world#selected-work" />
         </div>
 
-        <p className="mt-16 font-mono text-[11px] opacity-60">Draft copy, pending approval. Concept only, not executed.</p>
       </div>
     </main>
   );
