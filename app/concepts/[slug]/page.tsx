@@ -208,7 +208,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
         {c.walkthrough && (
           <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
             <p className={label}>Walkthrough</p>
-            <p className="mt-4 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
+            <p className="mt-4 whitespace-pre-line text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
             <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
               {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
