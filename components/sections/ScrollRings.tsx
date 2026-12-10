@@ -317,7 +317,14 @@ export default function ScrollRings() {
   const galleryIn = useTransform(drumProgress, [0.66, 0.74], [0, 1], { clamp: true });
   const galleryOpacity = useTransform([galleryFade, galleryIn], ([a, b]: number[]) => a * b);
   // Once the gallery has faded out it must stop taking clicks, or it covers the concept panels beneath it.
-  const galleryVisibility = useTransform(galleryOpacity, (o) => (o > 0.01 ? "visible" : "hidden"));
+  // `inert` removes it from hit-testing and keyboard focus while it stays rendered exactly as before.
+  const [galleryInert, setGalleryInert] = useState(false);
+  // Only the concept handoff hides the gallery (galleryFade reaches 0 at handoff 0.12), so key off that alone.
+  useEffect(() => {
+    const sync = (h: number) => setGalleryInert(h >= 0.12);
+    sync(handoff.get());
+    return handoff.on("change", sync);
+  }, [handoff]);
   // Where the glide stops: the card the reader came from, or the first card.
   const finalIdx = useMotionValue(0);
   const [landIdx, setLandIdx] = useState(0);
@@ -531,9 +538,11 @@ export default function ScrollRings() {
         </div>
 
         <Portal progress={drumProgress} />
-        <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity, visibility: galleryVisibility }}>
-          <Gallery progress={drumProgress} finalIdx={finalIdx} />
-        </motion.div>
+        <div className="absolute inset-0" inert={galleryInert}>
+          <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity }}>
+            <Gallery progress={drumProgress} finalIdx={finalIdx} />
+          </motion.div>
+        </div>
         <ConceptHandoff h={handoff} pos={conceptPos} project={PROJECTS[landIdx]} concepts={concepts} />
       </div>
     </div>
