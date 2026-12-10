@@ -243,6 +243,49 @@ const HIBIKI_BG = [
   "/images/concepts/hibiki/kiyomizu.jpg",
 ];
 
+const WALK_CSS = `
+.hibiki-walk-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.hibiki-walk-more {
+  display: none;
+}
+.hibiki-walk-more .less {
+  display: none;
+}
+.hibiki-walk-toggle:checked ~ .hibiki-walk-more .more {
+  display: none;
+}
+.hibiki-walk-toggle:checked ~ .hibiki-walk-more .less {
+  display: inline;
+}
+@media (max-width: 640px) {
+  .hibiki-walk-more {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 1px solid #B3261E;
+    color: #B3261E;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hibiki-walk-toggle:not(:checked) ~ p.whitespace-pre-line {
+    max-height: 13em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  .hibiki-walk-toggle:not(:checked) ~ div.grid {
+    display: none;
+  }
+}
+`;
+
 const HIBIKI_CSS = `
 .hibiki-page {
   background-image: radial-gradient(circle at 85% 0%, rgba(201, 164, 106, 0.12), transparent 45%), linear-gradient(180deg, #2A4159 0%, #1B2D40 100%) !important;
@@ -332,46 +375,6 @@ const HIBIKI_CSS = `
   }
   .hibiki-page section:has(p.whitespace-pre-line) div.grid > div {
     aspect-ratio: 1 / 1;
-  }
-}
-.hibiki-walk-toggle {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.hibiki-walk-more {
-  display: none;
-}
-.hibiki-walk-more .less {
-  display: none;
-}
-.hibiki-walk-toggle:checked ~ .hibiki-walk-more .more {
-  display: none;
-}
-.hibiki-walk-toggle:checked ~ .hibiki-walk-more .less {
-  display: inline;
-}
-@media (max-width: 640px) {
-  .hibiki-walk-more {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 10px 18px;
-    border: 1px solid #B3261E;
-    color: #B3261E;
-    font-family: monospace;
-    font-size: 12px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  .hibiki-walk-toggle:not(:checked) ~ p.whitespace-pre-line {
-    max-height: 13em;
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(#000 55%, transparent);
-    mask-image: linear-gradient(#000 55%, transparent);
-  }
-  .hibiki-walk-toggle:not(:checked) ~ div.grid {
-    display: none;
   }
 }
 @counter-style hibiki-numeral {
@@ -845,6 +848,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
       {hsbc && <style dangerouslySetInnerHTML={{ __html: HSBC_CSS }} />}
       {tea && <style dangerouslySetInnerHTML={{ __html: TEA_CSS }} />}
       {hibiki && <style dangerouslySetInnerHTML={{ __html: HIBIKI_CSS }} />}
+      <style dangerouslySetInnerHTML={{ __html: WALK_CSS }} />
       {hibiki && (
         <span aria-hidden="true" className="hibiki-bg">
           {HIBIKI_BG.map((src, i) => (
@@ -953,15 +957,13 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
         {/* The walkthrough reads as one note; its pictures sit below as polaroids. */}
         {c.walkthrough && (
           <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
-            {hibiki && <input type="checkbox" id="hibiki-walk-toggle" className="hibiki-walk-toggle" />}
+            <input type="checkbox" id="hibiki-walk-toggle" className="hibiki-walk-toggle" />
             <p className={label}>Walkthrough</p>
             <p className="mt-4 whitespace-pre-line text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
-            {hibiki && (
-              <label htmlFor="hibiki-walk-toggle" className="hibiki-walk-more">
+                          <label htmlFor="hibiki-walk-toggle" className="hibiki-walk-more">
                 <span className="more">Read more</span>
                 <span className="less">Show less</span>
               </label>
-            )}
             <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : themed ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
               {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
