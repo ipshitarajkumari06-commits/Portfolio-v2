@@ -316,6 +316,8 @@ export default function ScrollRings() {
   // The selected-work cards stay hidden through the opening headline and the orb, and fade in as the gallery opens.
   const galleryIn = useTransform(drumProgress, [0.66, 0.74], [0, 1], { clamp: true });
   const galleryOpacity = useTransform([galleryFade, galleryIn], ([a, b]: number[]) => a * b);
+  // Once the gallery has faded out it must stop taking clicks, or it covers the concept panels beneath it.
+  const galleryVisibility = useTransform(galleryOpacity, (o) => (o > 0.01 ? "visible" : "hidden"));
   // Where the glide stops: the card the reader came from, or the first card.
   const finalIdx = useMotionValue(0);
   const [landIdx, setLandIdx] = useState(0);
@@ -529,7 +531,7 @@ export default function ScrollRings() {
         </div>
 
         <Portal progress={drumProgress} />
-        <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity }}>
+        <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity, visibility: galleryVisibility }}>
           <Gallery progress={drumProgress} finalIdx={finalIdx} />
         </motion.div>
         <ConceptHandoff h={handoff} pos={conceptPos} project={PROJECTS[landIdx]} concepts={concepts} />
