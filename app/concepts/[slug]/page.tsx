@@ -235,6 +235,335 @@ const TEA_CSS = `
 }
 `;
 
+const HIBIKI_BG = [
+  "/images/concepts/hibiki/fuji-dusk.jpg",
+  "/images/concepts/hibiki/fuji-dawn.jpg",
+  "/images/concepts/hibiki/torii.jpg",
+  "/images/concepts/hibiki/sakura-train.jpg",
+  "/images/concepts/hibiki/kiyomizu.jpg",
+];
+
+const HIBIKI_CSS = `
+.hibiki-page {
+  background-image: radial-gradient(circle at 85% 0%, rgba(201, 164, 106, 0.12), transparent 45%), linear-gradient(180deg, #2A4159 0%, #1B2D40 100%) !important;
+  overflow-x: clip;
+}
+.hibiki-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+.hibiki-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover, cover;
+  background-position: center, center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: hibiki-slide 40s ease-in-out infinite, drift-zoom 40s ease-in-out infinite alternate;
+}
+.hibiki-petals {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+.hibiki-petals-far {
+  background-image: radial-gradient(ellipse 4px 2.5px at 40px 30px, rgba(255, 214, 228, 0.55), transparent 70%), radial-gradient(ellipse 3px 2px at 170px 110px, rgba(255, 210, 225, 0.45), transparent 70%), radial-gradient(ellipse 4px 2.5px at 250px 220px, rgba(255, 214, 228, 0.5), transparent 70%), radial-gradient(ellipse 3px 2px at 110px 260px, rgba(255, 205, 222, 0.4), transparent 70%), radial-gradient(ellipse 3px 2px at 300px 60px, rgba(255, 210, 225, 0.45), transparent 70%);
+  background-size: 320px 320px;
+  animation: petal-far 36s linear infinite;
+}
+.hibiki-petals-near {
+  background-image: radial-gradient(ellipse 7px 4px at 60px 80px, rgba(255, 196, 218, 0.8), transparent 70%), radial-gradient(ellipse 6px 4px at 300px 200px, rgba(255, 190, 215, 0.75), transparent 70%), radial-gradient(ellipse 7px 4px at 420px 380px, rgba(255, 200, 220, 0.8), transparent 70%), radial-gradient(ellipse 5px 3px at 150px 380px, rgba(255, 196, 218, 0.7), transparent 70%);
+  background-size: 480px 480px;
+  animation: petal-near 26s linear infinite;
+}
+@keyframes hibiki-slide {
+  0% { opacity: 0; }
+  5% { opacity: 1; }
+  20% { opacity: 1; }
+  25% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes drift-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+@keyframes petal-far {
+  from { background-position: 0 0; }
+  to { background-position: 320px 320px; }
+}
+@keyframes petal-near {
+  from { background-position: 0 0; }
+  to { background-position: 480px 480px; }
+}
+  to { background-position: 240px 240px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hibiki-slide { animation: none; opacity: 0; }
+  .hibiki-slide:first-child { opacity: 1; }
+  .hibiki-petals-far, .hibiki-petals-near { animation: none; }
+}
+.hibiki-page p.font-mono {
+  font-size: 13px !important;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.7);
+}
+.hibiki-page header h1 {
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+.hibiki-page header p.mt-8,
+.hibiki-page header p.mt-6 {
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+}
+.hibiki-page section p.font-sans {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.hibiki-page section:has(p.whitespace-pre-line) p.font-mono,
+.hibiki-page section:has(p.whitespace-pre-line) p.font-sans {
+  text-shadow: none;
+}
+.hibiki-page section:has(p.whitespace-pre-line) div.grid {
+  gap: 8px;
+}
+@media (max-width: 640px) {
+  .hibiki-page section:has(p.whitespace-pre-line) div.grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hibiki-page section:has(p.whitespace-pre-line) div.grid > div {
+    aspect-ratio: 1 / 1;
+  }
+}
+.hibiki-walk-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.hibiki-walk-more {
+  display: none;
+}
+.hibiki-walk-more .less {
+  display: none;
+}
+.hibiki-walk-toggle:checked ~ .hibiki-walk-more .more {
+  display: none;
+}
+.hibiki-walk-toggle:checked ~ .hibiki-walk-more .less {
+  display: inline;
+}
+@media (max-width: 640px) {
+  .hibiki-walk-more {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 18px;
+    border: 1px solid #B3261E;
+    color: #B3261E;
+    font-family: monospace;
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hibiki-walk-toggle:not(:checked) ~ p.whitespace-pre-line {
+    max-height: 13em;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  .hibiki-walk-toggle:not(:checked) ~ div.grid {
+    display: none;
+  }
+}
+@counter-style hibiki-numeral {
+  system: japanese-informal;
+  suffix: " ";
+}
+.hibiki-page > div {
+  position: relative;
+  z-index: 1;
+}
+.hibiki-page header {
+  position: relative;
+  padding-top: 40px;
+}
+.hibiki-page header::after {
+  content: "響";
+  position: absolute;
+  top: 36px;
+  right: 0;
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #B3261E;
+  color: #F3EDE0;
+  font-family: serif;
+  font-size: 26px;
+  box-shadow: inset 0 0 0 3px #B3261E, inset 0 0 0 4px rgba(243, 237, 224, 0.5);
+}
+.hibiki-page header::before {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 1px;
+  background: #C9A46A;
+  margin-bottom: 28px;
+}
+.hibiki-page h1 {
+  color: #C9A46A !important;
+  font-size: clamp(60px, 10vw, 140px);
+  letter-spacing: 0.02em;
+  line-height: 0.95;
+  font-weight: 300;
+}
+.hibiki-page header p.mt-8 {
+  font-style: italic;
+  max-width: 30ch;
+  border-left: 1px solid #C9A46A;
+  padding-left: 20px;
+}
+.hibiki-page header p.mt-6 {
+  opacity: 0.8;
+}
+.hibiki-page section {
+  margin-top: 72px !important;
+  border-top: 1px solid rgba(201, 164, 106, 0.3);
+  padding: 28px 28px 32px;
+  border-radius: 4px;
+  background: rgba(16, 28, 42, 0.6);
+  backdrop-filter: blur(8px) saturate(1.2);
+  -webkit-backdrop-filter: blur(6px) saturate(1.2);
+}
+.hibiki-page section > div {
+  padding: 4px 0;
+}
+.hibiki-page section p.font-sans {
+  line-height: 1.85;
+}
+.hibiki-page p.font-mono {
+  color: #C9A46A;
+  letter-spacing: 0.18em;
+  opacity: 1 !important;
+}
+.hibiki-page section p.mt-4.font-serif {
+  color: #C9A46A !important;
+}
+.hibiki-page section img {
+  border-radius: 6px;
+  box-shadow: 0 0 0 8px #161F29, 0 0 0 9px rgba(201, 164, 106, 0.4);
+}
+.hibiki-page section:has(ul.mt-4) {
+  border-top: 0;
+  padding: 0;
+  background: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.hibiki-page ul.mt-4 {
+  counter-reset: hl;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.hibiki-page ul.mt-4 li {
+  counter-increment: hl;
+  list-style: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+  padding: 24px 22px;
+  margin: 0;
+  color: #1F3347;
+  background: #EFE6D2 !important;
+  border: 1px solid rgba(31, 51, 71, 0.15) !important;
+  border-top: 3px solid #B3261E !important;
+  box-shadow: inset 0 0 0 5px #EFE6D2, inset 0 0 0 6px rgba(179, 38, 30, 0.35);
+}
+.hibiki-page ul.mt-4 li:nth-child(even) {
+  background: #D7E5E1 !important;
+  border-top-color: #2F6B69 !important;
+}
+.hibiki-page ul.mt-4 li:nth-child(even)::before {
+  color: #2F6B69;
+}
+.hibiki-page ul.mt-4 li::before {
+  content: counter(hl, hibiki-numeral);
+  display: block;
+  position: static;
+  width: auto;
+  height: auto;
+  background: none;
+  border-radius: 0;
+  transform: none;
+  color: #B3261E;
+  font-family: serif;
+  font-size: 34px;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.hibiki-page section:has(p.whitespace-pre-line) {
+  background-color: #F3EDE0;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.55  0 0 0 0 0.45  0 0 0 0 0.3  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  color: #1E2A36;
+  border: 0;
+  border-radius: 2px;
+  padding: 56px 48px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(179, 38, 30, 0.12);
+}
+.hibiki-page section:has(p.whitespace-pre-line)::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #B3261E 0 48px, transparent 48px);
+  margin-bottom: 32px;
+}
+.hibiki-page section:has(p.whitespace-pre-line) p.font-mono {
+  display: inline-block;
+  background: #B3261E;
+  color: #F3EDE0;
+  padding: 6px 14px;
+  border-radius: 0;
+}
+.hibiki-page p.whitespace-pre-line {
+  color: #1E2A36;
+  border-left: 2px solid #B3261E;
+  padding-left: 24px;
+  line-height: 1.95;
+  opacity: 1 !important;
+}
+.hibiki-page p.whitespace-pre-line::first-letter {
+  color: #B3261E;
+  font-family: serif;
+  font-size: 2.6em;
+  float: left;
+  line-height: 0.9;
+  padding: 6px 10px 0 0;
+}
+.hibiki-page section:has(p.whitespace-pre-line) div.grid > div {
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 10px 24px rgba(30, 42, 54, 0.2);
+}
+@media (min-width: 768px) {
+  .hibiki-page section > div > p.font-mono {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    justify-self: start;
+    padding: 14px 8px;
+    border-radius: 0;
+  }
+}
+@media (max-width: 640px) {
+  .hibiki-page h1 { font-size: 60px; }
+  .hibiki-page section:has(p.whitespace-pre-line) { padding: 32px 22px; }
+  .hibiki-page section > div { padding: 2px 0; }
+}
+`;
+
 const HSBC_CSS = `
 .hsbc-page {
   overflow-x: clip;
@@ -503,17 +832,35 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
   const hsbc = c.style === "hsbc";
   const themed = coke || hsbc;
   const tea = c.slug === "tea";
+  const hibiki = c.slug === "hibikki";
   const label = "font-mono text-[11px] uppercase tracking-[0.14em] opacity-70";
 
   return (
     <main
-      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : tea ? "tea-page min-h-screen" : "min-h-screen"}
+      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : tea ? "tea-page min-h-screen" : hibiki ? "hibiki-page min-h-screen" : "min-h-screen"}
       style={scrap ? { color: c.tone.fg } : { background: c.tone.bg, color: c.tone.fg }}
     >
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
       {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
       {hsbc && <style dangerouslySetInnerHTML={{ __html: HSBC_CSS }} />}
       {tea && <style dangerouslySetInnerHTML={{ __html: TEA_CSS }} />}
+      {hibiki && <style dangerouslySetInnerHTML={{ __html: HIBIKI_CSS }} />}
+      {hibiki && (
+        <span aria-hidden="true" className="hibiki-bg">
+          {HIBIKI_BG.map((src, i) => (
+            <span
+              key={src}
+              className="hibiki-slide"
+              style={{
+                backgroundImage: `linear-gradient(rgba(27, 45, 64, 0.3), rgba(27, 45, 64, 0.45)), url("${src}")`,
+                animationDelay: `${i * 8}s, ${i * 8}s`,
+              }}
+            />
+          ))}
+          <span className="hibiki-petals hibiki-petals-far" />
+          <span className="hibiki-petals hibiki-petals-near" />
+        </span>
+      )}
       <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-28 sm:px-12">
         <header className={themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"}>
           {scrap ? (
@@ -606,8 +953,15 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
         {/* The walkthrough reads as one note; its pictures sit below as polaroids. */}
         {c.walkthrough && (
           <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
+            {hibiki && <input type="checkbox" id="hibiki-walk-toggle" className="hibiki-walk-toggle" />}
             <p className={label}>Walkthrough</p>
             <p className="mt-4 whitespace-pre-line text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
+            {hibiki && (
+              <label htmlFor="hibiki-walk-toggle" className="hibiki-walk-more">
+                <span className="more">Read more</span>
+                <span className="less">Show less</span>
+              </label>
+            )}
             <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : themed ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
               {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
