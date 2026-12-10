@@ -729,6 +729,9 @@ const COKE_CSS = `
   box-shadow: 0 10px 30px rgba(232, 0, 28, 0.08);
   padding: 28px;
 }
+.coke-page .coke-tag {
+  font-size: 13px !important;
+}
 .coke-page p.font-mono {
   font-size: 13px !important;
 }
