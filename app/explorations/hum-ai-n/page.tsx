@@ -36,7 +36,7 @@ export default function HumAiNPage() {
     <Container className="py-[clamp(4rem,10vh,7rem)]">
       {/* Header — intentionally withholds the strategic question. Tata
           Motors is built around discovery: the notebook sequence earns
-          "What makes this Tata Motors?" as a realization. Stating it in
+          "What makes this Tata Motors?" as a realisation. Stating it in
           the hero would spoil that behavioural language, so this project
           is the deliberate exception to the portfolio's information
           hierarchy (project → discipline → question). */}
