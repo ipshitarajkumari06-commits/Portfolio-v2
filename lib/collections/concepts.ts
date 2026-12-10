@@ -37,6 +37,8 @@ export type Concept = {
   tone: { bg: string; fg: string; accent: string };
   // The client's brand colours for the homepage panel only. Falls back to tone when omitted; the concept page keeps tone.
   brand?: { bg: string; fg: string; accent: string };
+  // Lifts the homepage artwork off the panel's bottom edge, so a round mark is not cropped.
+  artworkInset?: boolean;
 };
 
 export const concepts: Concept[] = [
@@ -130,6 +132,8 @@ export const concepts: Concept[] = [
     ],
     
     tone: { bg: "#2F4A2E", fg: "#EFE6CF", accent: "#D8B765" },
+    brand: { bg: "#F5F2EE", fg: "#1A1A1A", accent: "#2F4A2E" },
+    artworkInset: true,
   },
   {
     slug: "hsbc",

@@ -54,7 +54,7 @@ function PanelContent({ c }: { c: Concept }) {
       </div>
       {/* The homepage panel shows the client logo full bleed: edge to edge across the panel, below the copy. Concept notes keep the mood board. */}
       {c.artwork ? (
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-[54%]">
+        <div className={c.artworkInset ? "pointer-events-none absolute inset-x-[10%] bottom-[8%] top-[50%]" : "pointer-events-none absolute inset-x-0 bottom-0 top-[54%]"}>
           <Image src={c.artwork} alt={`${c.client} key art`} fill sizes="(min-width: 1024px) 60vw, 100vw" className="object-contain" />
         </div>
       ) : c.logo ? (
