@@ -77,7 +77,7 @@ export default function BackPrompt({
           <button
             type="button"
             onClick={() => answer(next, "take me to the next section", "Taking you to the next section.")}
-            className="rounded-full border border-fg/25 px-6 py-3 font-sans text-[15px] text-fg/80 transition-colors hover:border-fg hover:text-fg"
+            className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
           >
             Take me to the next section
           </button>
@@ -85,7 +85,7 @@ export default function BackPrompt({
             <button
               type="button"
               onClick={() => answer(previous, "take me to the selected work", "Taking you to the selected work.")}
-              className="rounded-full border border-fg/25 px-6 py-3 font-sans text-[15px] text-fg/80 transition-colors hover:border-fg hover:text-fg"
+              className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
             >
               Take me to the selected work
             </button>
