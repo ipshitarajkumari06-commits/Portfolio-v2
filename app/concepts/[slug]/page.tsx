@@ -73,6 +73,168 @@ const SCRAP_CSS = `
 `;
 
 // The Coca-Cola layout: the brand red as the rule and tag colour, on the brand's cream ground. Used only where a concept sets style: "cocacola".
+const TEA_CSS = `
+.tea-page {
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.75  0 0 0 0 0.45  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"), linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 100%), radial-gradient(circle at 88% 4%, rgba(216, 183, 101, 0.2), transparent 42%) !important;
+  overflow-x: clip;
+}
+.tea-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/images/concepts/tea/tea-glass.jpg");
+  background-size: cover;
+  background-position: center;
+  mix-blend-mode: soft-light;
+  opacity: 0.45;
+}
+.tea-page header {
+  padding-top: 40px;
+}
+.tea-page h1 {
+  color: #D8B765 !important;
+  font-size: clamp(64px, 11vw, 150px);
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+.tea-page header p.mt-8 {
+  font-style: italic;
+  max-width: 28ch;
+  border-left: 2px solid #D8B765;
+  padding-left: 20px;
+}
+.tea-page header p.mt-6 {
+  opacity: 0.85;
+}
+.tea-page section {
+  background: rgba(38, 58, 37, 0.92);
+  border: 1px solid rgba(216, 183, 101, 0.22);
+  border-radius: 24px;
+  padding: 36px 40px;
+  margin-top: 28px !important;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.85  0 0 0 0 0.75  0 0 0 0 0.45  0 0 0 0.09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  background-color: rgba(38, 58, 37, 0.92);
+}
+.tea-page p.font-mono {
+  display: inline-block;
+  color: #2F4A2E;
+  background: #D8B765;
+  opacity: 1;
+  letter-spacing: 0.16em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-top: 0;
+}
+.tea-page section > div {
+  display: grid;
+  grid-template-columns: minmax(150px, 200px) 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 18px 0;
+  border-top: 1px solid rgba(216, 183, 101, 0.2);
+}
+.tea-page section > div:first-child {
+  border-top: 0;
+}
+.tea-page section > div > p.font-mono {
+  justify-self: start;
+}
+.tea-page section p.font-sans {
+  line-height: 1.8;
+}
+.tea-page section:has(ul.mt-4) {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+}
+.tea-page ul.mt-4 {
+  counter-reset: hl;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+}
+.tea-page ul.mt-4 li {
+  counter-increment: hl;
+  list-style: none;
+  background: rgba(20, 34, 20, 0.22) !important;
+  border: 0 !important;
+  border-top: 2px solid #D8B765 !important;
+  border-radius: 4px;
+  padding: 24px 22px 26px;
+  margin: 0;
+  color: #F5EEDC;
+  display: flex;
+  flex-direction: column;
+  min-height: 170px;
+}
+.tea-page ul.mt-4 li::before {
+  content: counter(hl, decimal-leading-zero);
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: #D8B765;
+  font-family: serif;
+  font-size: 44px;
+  font-weight: 300;
+  line-height: 1;
+  margin-bottom: 18px;
+  transform: none;
+}
+.tea-page section p.mt-4.font-serif {
+  color: #D8B765 !important;
+}
+.tea-page ul.mt-5 li {
+  border-top-color: rgba(216, 183, 101, 0.3) !important;
+  padding-left: 22px;
+}
+.tea-page li {
+  position: relative;
+}
+.tea-page ul.mt-5 li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.1em;
+  width: 8px;
+  height: 8px;
+  background: #D8B765;
+  transform: rotate(45deg);
+}
+.tea-page p.whitespace-pre-line {
+  border-left: 2px solid rgba(216, 183, 101, 0.5);
+  padding-left: 24px;
+  line-height: 1.95;
+  opacity: 1 !important;
+}
+.tea-page p.whitespace-pre-line::first-letter {
+  color: #D8B765;
+  font-family: serif;
+  font-size: 2.6em;
+  float: left;
+  line-height: 0.9;
+  padding: 6px 10px 0 0;
+}
+.tea-page section img {
+  border: 0;
+  border-radius: 14px;
+}
+@media (max-width: 640px) {
+  .tea-page section { padding: 26px 22px; }
+  .tea-page header { padding: 90px 24px 80px; }
+  .tea-page h1 { font-size: 60px; }
+  .tea-page section > div { grid-template-columns: 1fr; gap: 10px; }
+}
+`;
+
 const HSBC_CSS = `
 .hsbc-page {
   overflow-x: clip;
@@ -340,16 +502,18 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
   const coke = c.style === "cocacola";
   const hsbc = c.style === "hsbc";
   const themed = coke || hsbc;
+  const tea = c.slug === "tea";
   const label = "font-mono text-[11px] uppercase tracking-[0.14em] opacity-70";
 
   return (
     <main
-      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : "min-h-screen"}
+      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : tea ? "tea-page min-h-screen" : "min-h-screen"}
       style={scrap ? { color: c.tone.fg } : { background: c.tone.bg, color: c.tone.fg }}
     >
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
       {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
       {hsbc && <style dangerouslySetInnerHTML={{ __html: HSBC_CSS }} />}
+      {tea && <style dangerouslySetInnerHTML={{ __html: TEA_CSS }} />}
       <div className="mx-auto w-full max-w-[1200px] px-6 pb-24 pt-28 sm:px-12">
         <header className={themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"}>
           {scrap ? (
