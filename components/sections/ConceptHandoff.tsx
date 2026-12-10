@@ -35,13 +35,18 @@ function panelBox(d: number) {
 type Project = { client: string; label: string; title: string; image: string | null };
 
 // The copy and title of a concept. Used both inside the active panel and inside the card that becomes it.
+// The homepage panel uses the client's brand palette when it has one; the concept page keeps tone.
+function panelTone(c: Concept) {
+  return c.brand ?? c.tone;
+}
+
 function PanelContent({ c }: { c: Concept }) {
   return (
     <div className="absolute inset-0 flex flex-col justify-start gap-8 p-6 sm:p-10">
       <div className="max-w-[34rem]">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.label}</p>
         {!c.nameInArtwork && (
-          <p className="mt-3 font-serif text-[clamp(28px,5vw,72px)] font-light leading-[1]" style={{ color: c.tone.accent, textWrap: "balance" }}>
+          <p className="mt-3 font-serif text-[clamp(28px,5vw,72px)] font-light leading-[1]" style={{ color: panelTone(c).accent, textWrap: "balance" }}>
             {c.client}
           </p>
         )}
@@ -58,7 +63,7 @@ function PanelContent({ c }: { c: Concept }) {
           aria-label={`${c.client} logo`}
           className="pointer-events-none absolute inset-x-0 bottom-0 top-[40%] overflow-hidden"
           style={{
-            backgroundColor: c.tone.accent,
+            backgroundColor: panelTone(c).accent,
             WebkitMaskImage: `url(${c.logo})`,
             maskImage: `url(${c.logo})`,
             WebkitMaskRepeat: "no-repeat",
@@ -87,12 +92,12 @@ function AccordionPanel({ c, i, pos, h, active }: { c: Concept; i: number; pos: 
   return (
     <motion.div
       className="pointer-events-none absolute bottom-0 top-0 overflow-hidden"
-      style={{ left, width, opacity: panelOpacity, background: c.tone.bg, color: c.tone.fg }}
+      style={{ left, width, opacity: panelOpacity, background: panelTone(c).bg, color: panelTone(c).fg }}
     >
       {/* Slim panels show the client name vertically. */}
       <motion.span
         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rotate-180 font-serif text-[clamp(18px,2vw,28px)] font-light [writing-mode:vertical-rl]"
-        style={{ opacity: slimOpacity, color: c.tone.accent }}
+        style={{ opacity: slimOpacity, color: panelTone(c).accent }}
       >
         {c.client}
       </motion.span>
@@ -137,7 +142,7 @@ export default function ConceptHandoff({
   const top = useTransform(h, (t) => lerpCss(startTop, "0px", t));
   const width = useTransform(h, (t) => lerpCss(CARD_W, endWidth, t));
   const height = useTransform(h, (t) => lerpCss(CARD_H, "100%", t));
-  const bg = useTransform(h, [0, 1], [CREAM, concepts[0].tone.bg]);
+  const bg = useTransform(h, [0, 1], [CREAM, panelTone(concepts[0]).bg]);
   // Hidden until the handoff begins, so no card shows over the selected-work headline; gone once the concept has taken over.
   const sharedOpacity = useTransform(h, (t) => (t >= 1 ? 0 : clamp01(t / 0.05)));
   // Pritam's copy hands over to Elle's copy while the card is still moving, so the card is never blank.
@@ -177,7 +182,7 @@ export default function ConceptHandoff({
           </motion.div>
 
           {/* Elle: the first concept's copy, appearing as the card settles into its panel. */}
-          <motion.div className="absolute inset-0" style={{ opacity: contentOpacity, color: concepts[0].tone.fg }}>
+          <motion.div className="absolute inset-0" style={{ opacity: contentOpacity, color: panelTone(concepts[0]).fg }}>
             <PanelContent c={concepts[0]} />
           </motion.div>
         </motion.div>

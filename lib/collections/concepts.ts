@@ -35,6 +35,8 @@ export type Concept = {
   locked?: boolean;
   moodBoard: MoodMoment[];
   tone: { bg: string; fg: string; accent: string };
+  // The client's brand colours for the homepage panel only. Falls back to tone when omitted; the concept page keeps tone.
+  brand?: { bg: string; fg: string; accent: string };
 };
 
 export const concepts: Concept[] = [
@@ -102,6 +104,32 @@ export const concepts: Concept[] = [
     ],
     
     tone: { bg: "#F5F2EE", fg: "#1A1A1A", accent: "#E8001C" },
+    brand: { bg: "#F40009", fg: "#FFFFFF", accent: "#FFFFFF" },
+  },
+  {
+    slug: "tea",
+    client: "Tea Board India",
+    label: "Exhibition",
+    title: "How do you tell a state's tea story in one walkable place?",
+    quote: "In Assam, tea is not just a product. It's an emotion.",
+    structure: "A heritage exposition in Guwahati, designed to be walked zone by zone.",
+    narrative: "Visitors were designed to move from leaf to cup, with the state's story unfolding one zone at a time.",
+    highlights: ["Monumental teacup", "Walkable zones", "Heritage exposition"],
+    artwork: "/images/concepts/tea-board-logo-transparent.png",
+    nameInArtwork: true,
+    theme: { names: ["Symbol of Assam's Heritage"], why: "Symbol of Assam's Heritage was proposed as the theme, with SAH turning Assam's tea legacy into a walkable celebration.", translation: [] },
+    walkthrough: "The opening act was proposed as a sand artist depicting Assam's 200-year tea legacy in moving sand, so art would carry the story before the first speech. Visitors were designed to enter past towering jaapis, bamboo installations and rhino sculptures, the symbols of Assam's identity. SAH was proposed to turn that legacy into a walkable celebration: the SAH mark and the monumental teacup at the centre would carry the story, with its LED screen cycling through history, women's empowerment, sustainability and global impact. A life-size sculpture of a woman plucking tea leaves was proposed to anchor the thematic installations, with panels on women's empowerment, tea tribe culture and sustainable practices around her, so the people who grow the tea would sit at the centre of the story. Traditional Assamese motifs were designed to run through the auditorium, and gamusa-inspired table runners to dress the food hangar. The Tea Trade Pavilion was proposed to show the journey from garden to cup, with the Two Leaves Lounge and the tasting zone letting guests taste it, and teapot installations pouring tea mid-air, so the story would end in the cup. Each evening was proposed as a chapter of Assam's living culture, from Sattriya and Bihu to Jhumur and Bhortal, so the culture would be shared rather than displayed.",
+    moodBoard: [
+      { images: ["/images/concepts/tea/key-visual.webp", "/images/concepts/tea/heritage-anchor.webp"] },
+      { images: ["/images/concepts/tea/legacy-zone.webp"] },
+      { images: ["/images/concepts/tea/thematic-installations.webp"] },
+      { images: ["/images/concepts/tea/auditorium-motifs.webp", "/images/concepts/tea/gamusa-runners.webp"] },
+      { images: ["/images/concepts/tea/garden-to-cup.webp", "/images/concepts/tea/two-leaves-lounge.webp", "/images/concepts/tea/teapot-installation.webp", "/images/concepts/tea/tea-tasting.webp"] },
+      { images: ["/images/concepts/tea/sand-artist.webp"] },
+      { images: ["/images/concepts/tea/cultural-evening.webp"] },
+    ],
+    
+    tone: { bg: "#2F4A2E", fg: "#EFE6CF", accent: "#D8B765" },
   },
   {
     slug: "hsbc",
@@ -137,57 +165,7 @@ export const concepts: Concept[] = [
     ],
     style: "hsbc",
     tone: { bg: "#F7F5F2", fg: "#1A1A1A", accent: "#DB0011" },
-  },
-  {
-    slug: "tea",
-    client: "Tea Board India",
-    label: "Exhibition",
-    title: "How do you tell a state's tea story in one walkable place?",
-    quote: "In Assam, tea is not just a product. It's an emotion.",
-    structure: "A heritage exposition in Guwahati, designed to be walked zone by zone.",
-    narrative: "Visitors were designed to move from leaf to cup, with the state's story unfolding one zone at a time.",
-    highlights: ["Monumental teacup", "Walkable zones", "Heritage exposition"],
-    artwork: "/images/concepts/tea-board-logo-transparent.png",
-    nameInArtwork: true,
-    theme: { names: ["Symbol of Assam's Heritage"], why: "Symbol of Assam's Heritage was proposed as the theme, with SAH turning Assam's tea legacy into a walkable celebration.", translation: [] },
-    walkthrough: "The opening act was proposed as a sand artist depicting Assam's 200-year tea legacy in moving sand, so art would carry the story before the first speech. Visitors were designed to enter past towering jaapis, bamboo installations and rhino sculptures, the symbols of Assam's identity. SAH was proposed to turn that legacy into a walkable celebration: the SAH mark and the monumental teacup at the centre would carry the story, with its LED screen cycling through history, women's empowerment, sustainability and global impact. A life-size sculpture of a woman plucking tea leaves was proposed to anchor the thematic installations, with panels on women's empowerment, tea tribe culture and sustainable practices around her, so the people who grow the tea would sit at the centre of the story. Traditional Assamese motifs were designed to run through the auditorium, and gamusa-inspired table runners to dress the food hangar. The Tea Trade Pavilion was proposed to show the journey from garden to cup, with the Two Leaves Lounge and the tasting zone letting guests taste it, and teapot installations pouring tea mid-air, so the story would end in the cup. Each evening was proposed as a chapter of Assam's living culture, from Sattriya and Bihu to Jhumur and Bhortal, so the culture would be shared rather than displayed.",
-    moodBoard: [
-      { images: ["/images/concepts/tea/key-visual.webp", "/images/concepts/tea/heritage-anchor.webp"] },
-      { images: ["/images/concepts/tea/legacy-zone.webp"] },
-      { images: ["/images/concepts/tea/thematic-installations.webp"] },
-      { images: ["/images/concepts/tea/auditorium-motifs.webp", "/images/concepts/tea/gamusa-runners.webp"] },
-      { images: ["/images/concepts/tea/garden-to-cup.webp", "/images/concepts/tea/two-leaves-lounge.webp", "/images/concepts/tea/teapot-installation.webp", "/images/concepts/tea/tea-tasting.webp"] },
-      { images: ["/images/concepts/tea/sand-artist.webp"] },
-      { images: ["/images/concepts/tea/cultural-evening.webp"] },
-    ],
-    
-    tone: { bg: "#2F4A2E", fg: "#EFE6CF", accent: "#D8B765" },
-  },
-  {
-    slug: "hilti",
-    client: "Hilti",
-    label: "Kick Off",
-    title: "How do you turn a kick-off into a team that goes beyond its limits?",
-    quote: "True greatness is defined by surpassing yourself.",
-    structure: "A three-day kick-off for 1,200 people at Hyatt Regency, Manesar, was proposed, built on the UNLIMIT idea: Beyond Infinity.",
-    narrative: "The gathering was designed to move from mastering limits to going beyond them. Every space was proposed to push past the boundary, from the locker room entrance to the final moment, and to ask the team to rewrite the playbook itself.",
-    highlights: ["UNLIMIT: Beyond Infinity", "1,200 guests", "Black Mirror-inspired game in the pre-function area"],
-    logo: "/images/concepts/logos/hilti.png",
-    nameInArtwork: true,
-    theme: { names: ["UNLIMIT: Beyond Infinity"], why: "UNLIMIT: Beyond Infinity was proposed as the theme, with every space pushing past the boundary of the kick-off.", translation: [] },
-    walkthrough: "Guests were proposed to pick up a personal badge from a wall rather than a desk. Each badge was designed around the guest's interests, so the first thing they received would start a conversation. A walkway tunnel of plasma screens and mirrors was proposed to show the year's milestones, with live photos taken as guests walked through, so the team would be in the story from the entrance. The pre-function area was designed to carry UNLIMIT: the words, the games and the photo ops would push each guest past the boundary. In the Black Mirror-inspired game, guests were proposed to catch words and type the first word that came to mind, with a live leaderboard turning it into a test of agility and focus. On the way in, guests would see their own photos on the main screen, and the room would welcome each person by name before the first word was spoken. Every guest, in red and white gloves, was proposed to form the word UNLIMIT in one photo, so the message would be made by the team rather than shown to it. Teams were meant to earn their moment on stage through the Cheer Meter, which would measure the loudest room in real time. The gala night was designed as a rock concert with its own stage and look, so the celebration would be as bold as the message.",
-    moodBoard: [
-      { images: ["/images/concepts/hilti/badge-wall.webp", "/images/concepts/hilti/badge-wall-guests.webp"] },
-      { images: ["/images/concepts/hilti/walkway-tunnel.webp"] },
-      { images: ["/images/concepts/hilti/pfa.webp"] },
-      { images: ["/images/concepts/hilti/unlimit-catch.webp", "/images/concepts/hilti/unlimit-wordplay.webp"] },
-      { images: ["/images/concepts/hilti/welcome-spotlight.webp"] },
-      { images: ["/images/concepts/hilti/group-formation.webp"] },
-      { images: ["/images/concepts/hilti/cheer-meter.webp"] },
-      { images: ["/images/concepts/hilti/gala-rock.webp"] },
-    ],
-    
-    tone: { bg: "#CC0000", fg: "#FFFFFF", accent: "#FFFFFF" },
+    brand: { bg: "#DB0011", fg: "#FFFFFF", accent: "#FFFFFF" },
   },
   {
     slug: "hibikki",
@@ -217,6 +195,32 @@ export const concepts: Concept[] = [
       { images: ["/images/concepts/hibiki/s31-36.webp", "/images/concepts/hibiki/s31-37.webp", "/images/concepts/hibiki/s31-38.webp", "/images/concepts/hibiki/s31-39.webp"] },
     ],
     tone: { bg: "#1E2A36", fg: "#F3EDE0", accent: "#C9A46A" },
+  },
+  {
+    slug: "hilti",
+    client: "Hilti",
+    label: "Kick Off",
+    title: "How do you turn a kick-off into a team that goes beyond its limits?",
+    quote: "True greatness is defined by surpassing yourself.",
+    structure: "A three-day kick-off for 1,200 people at Hyatt Regency, Manesar, was proposed, built on the UNLIMIT idea: Beyond Infinity.",
+    narrative: "The gathering was designed to move from mastering limits to going beyond them. Every space was proposed to push past the boundary, from the locker room entrance to the final moment, and to ask the team to rewrite the playbook itself.",
+    highlights: ["UNLIMIT: Beyond Infinity", "1,200 guests", "Black Mirror-inspired game in the pre-function area"],
+    logo: "/images/concepts/logos/hilti.png",
+    nameInArtwork: true,
+    theme: { names: ["UNLIMIT: Beyond Infinity"], why: "UNLIMIT: Beyond Infinity was proposed as the theme, with every space pushing past the boundary of the kick-off.", translation: [] },
+    walkthrough: "Guests were proposed to pick up a personal badge from a wall rather than a desk. Each badge was designed around the guest's interests, so the first thing they received would start a conversation. A walkway tunnel of plasma screens and mirrors was proposed to show the year's milestones, with live photos taken as guests walked through, so the team would be in the story from the entrance. The pre-function area was designed to carry UNLIMIT: the words, the games and the photo ops would push each guest past the boundary. In the Black Mirror-inspired game, guests were proposed to catch words and type the first word that came to mind, with a live leaderboard turning it into a test of agility and focus. On the way in, guests would see their own photos on the main screen, and the room would welcome each person by name before the first word was spoken. Every guest, in red and white gloves, was proposed to form the word UNLIMIT in one photo, so the message would be made by the team rather than shown to it. Teams were meant to earn their moment on stage through the Cheer Meter, which would measure the loudest room in real time. The gala night was designed as a rock concert with its own stage and look, so the celebration would be as bold as the message.",
+    moodBoard: [
+      { images: ["/images/concepts/hilti/badge-wall.webp", "/images/concepts/hilti/badge-wall-guests.webp"] },
+      { images: ["/images/concepts/hilti/walkway-tunnel.webp"] },
+      { images: ["/images/concepts/hilti/pfa.webp"] },
+      { images: ["/images/concepts/hilti/unlimit-catch.webp", "/images/concepts/hilti/unlimit-wordplay.webp"] },
+      { images: ["/images/concepts/hilti/welcome-spotlight.webp"] },
+      { images: ["/images/concepts/hilti/group-formation.webp"] },
+      { images: ["/images/concepts/hilti/cheer-meter.webp"] },
+      { images: ["/images/concepts/hilti/gala-rock.webp"] },
+    ],
+    
+    tone: { bg: "#CC0000", fg: "#FFFFFF", accent: "#FFFFFF" },
   },
   {
     slug: "coca-cola-ahm",
@@ -251,5 +255,6 @@ export const concepts: Concept[] = [
     ],
     locked: true,
     tone: { bg: "#F5F2EE", fg: "#1A1A1A", accent: "#E8001C" },
+    brand: { bg: "#F40009", fg: "#FFFFFF", accent: "#FFFFFF" },
   },
 ];
