@@ -729,13 +729,16 @@ const COKE_CSS = `
   box-shadow: 0 10px 30px rgba(232, 0, 28, 0.08);
   padding: 28px;
 }
+.coke-page p.font-mono {
+  font-size: 13px !important;
+}
 .coke-page h1,
 .coke-page h2 {
-  color: #E8001C !important;
+  color: #B8001A !important;
 }
 .coke-tag {
   display: inline-block;
-  background: #E8001C;
+  background: #B8001A;
   color: #FFFFFF;
   padding: 6px 14px;
   border-radius: 999px;
@@ -760,10 +763,10 @@ const COKE_CSS = `
 }
 .coke-page header .coke-tag {
   background: #FFFFFF;
-  color: #E8001C;
+  color: #B8001A;
 }
 .coke-page section > p:first-child {
-  color: #E8001C;
+  color: #B8001A;
   font-weight: 600;
 }
 .coke-page li::before {
@@ -787,12 +790,18 @@ const COKE_CSS = `
   position: relative;
   overflow-x: hidden;
 }
+.coke-page > * {
+  position: relative;
+  z-index: 1;
+}
 .coke-page::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   z-index: 0;
+  filter: blur(2px) saturate(1.15);
+  opacity: 0.9;
   background-image:
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cdefs%3E%3CradialGradient id=%22g0%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g3%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g4%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.50%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.19%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2282.9%22 cy=%2299.0%22 r=%225.8%22 fill=%22url(%23g0)%22/%3E%3Cellipse cx=%2280.4%22 cy=%2296.3%22 rx=%221.8%22 ry=%221.0%22 transform=%22rotate(-35 80.4 96.3)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2285.2%22 cy=%22101.4%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2284.8%22 cy=%2291.2%22 r=%224.8%22 fill=%22url(%23g1)%22/%3E%3Cellipse cx=%2282.8%22 cy=%2289.0%22 rx=%221.5%22 ry=%220.8%22 transform=%22rotate(-35 82.8 89.0)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2286.8%22 cy=%2293.2%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2242.7%22 cy=%2291.8%22 r=%224.9%22 fill=%22url(%23g2)%22/%3E%3Cellipse cx=%2240.6%22 cy=%2289.5%22 rx=%221.6%22 ry=%220.8%22 transform=%22rotate(-35 40.6 89.5)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2244.7%22 cy=%2293.8%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22133.9%22 cy=%2229.1%22 r=%223.9%22 fill=%22url(%23g3)%22/%3E%3Cellipse cx=%22132.3%22 cy=%2227.3%22 rx=%221.3%22 ry=%220.7%22 transform=%22rotate(-35 132.3 27.3)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22135.5%22 cy=%2230.8%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2228.6%22 cy=%22136.4%22 r=%225.1%22 fill=%22url(%23g4)%22/%3E%3Cellipse cx=%2226.5%22 cy=%22134.1%22 rx=%221.6%22 ry=%220.9%22 transform=%22rotate(-35 26.5 134.1)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2230.6%22 cy=%22138.6%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3C/svg%3E"),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cdefs%3E%3CradialGradient id=%22g0%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g1%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g2%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g3%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.54%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23FFFFFF%22 stop-opacity=%220.21%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22g4%22 cx=%2238%25%22 cy=%2232%25%22 r=%2272%25%22%3E%3Cstop offset=%220%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.02%22/%3E%3Cstop offset=%2262%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.06%22/%3E%3Cstop offset=%2288%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.45%22/%3E%3Cstop offset=%22100%25%22 stop-color=%22%23E8001C%22 stop-opacity=%220.17%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2229.2%22 cy=%22236.1%22 r=%2213.8%22 fill=%22url(%23g0)%22/%3E%3Cellipse cx=%2223.4%22 cy=%22229.7%22 rx=%224.4%22 ry=%222.3%22 transform=%22rotate(-35 23.4 229.7)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2234.7%22 cy=%22241.9%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22163.9%22 cy=%22155.4%22 r=%228.9%22 fill=%22url(%23g1)%22/%3E%3Cellipse cx=%22160.1%22 cy=%22151.3%22 rx=%222.9%22 ry=%221.5%22 transform=%22rotate(-35 160.1 151.3)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22167.4%22 cy=%22159.2%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2223.3%22 cy=%22136.2%22 r=%228.4%22 fill=%22url(%23g2)%22/%3E%3Cellipse cx=%2219.8%22 cy=%22132.4%22 rx=%222.7%22 ry=%221.4%22 transform=%22rotate(-35 19.8 132.4)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2226.6%22 cy=%22139.8%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%2261.8%22 cy=%2273.2%22 r=%228.2%22 fill=%22url(%23g3)%22/%3E%3Cellipse cx=%2258.4%22 cy=%2269.5%22 rx=%222.6%22 ry=%221.4%22 transform=%22rotate(-35 58.4 69.5)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%2265.1%22 cy=%2276.7%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3Ccircle cx=%22122.8%22 cy=%22118.1%22 r=%2211.0%22 fill=%22url(%23g4)%22/%3E%3Cellipse cx=%22118.2%22 cy=%22113.0%22 rx=%223.5%22 ry=%221.9%22 transform=%22rotate(-35 118.2 113.0)%22 fill=%22%23fff%22 fill-opacity=%220.9%22/%3E%3Ccircle cx=%22127.2%22 cy=%22122.7%22 r=%221.0%22 fill=%22%23fff%22 fill-opacity=%220.5%22/%3E%3C/svg%3E"),
