@@ -7,6 +7,8 @@ type Props = {
   opacity: MotionValue<number>;
   // The scroll progress of the orb sequence. The text starts once the orb has formed.
   progress: MotionValue<number>;
+  // Only the blue pill is offered (after a red pick, when the reader scrolls back up to the orb).
+  blueOnly?: boolean;
   // Called when a reader picks a pill, which releases the orb hold.
   onChoose?: () => void;
   // Called when the red pill is picked: the page then plays through to the gallery.
@@ -20,7 +22,7 @@ const LINE_TWO = "The choice is yours.";
 
 // Red pill: everything experiential. Blue pill: beyond experiential.
 // The three stages share one grid cell, so the box keeps the size of the pills throughout.
-export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stage?: Stage; onDark?: boolean; onChoose?: () => void; onRed?: () => void }) {
+export function PillChoice({ stage = 3, onDark = true, blueOnly = false, onChoose, onRed }: { stage?: Stage; onDark?: boolean; blueOnly?: boolean; onChoose?: () => void; onRed?: () => void }) {
   // Each pill is a domed, lit capsule: a top-to-bottom gradient, a specular rim, a thick base lip and a drop shadow.
   // Matte-lit capsules: a soft top-to-bottom shade in the site's wine and slate, a fine top rim and a thin base lip.
   const pill =
@@ -57,9 +59,11 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
         // The pills sit in their own row under "The choice is yours.", so the line stays in view.
         transition={{ duration: 0.6 }}
       >
-        <button type="button" onClick={goRed} tabIndex={showPills ? 0 : -1} className={pill} style={redFace}>
-          Red pill: Everything experiential
-        </button>
+        {!blueOnly && (
+          <button type="button" onClick={goRed} tabIndex={showPills ? 0 : -1} className={pill} style={redFace}>
+            Red pill: Everything experiential
+          </button>
+        )}
         <button type="button" onClick={goBlue} tabIndex={showPills ? 0 : -1} className={pill} style={blueFace}>
           Blue pill: Beyond experiential
         </button>
@@ -70,7 +74,7 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
 
 // The orb's intro. Once the orb has formed, the text plays on a timer while the orb holds:
 // "The choice is yours.", then the pills. It plays once.
-export default function OrbPrompt({ opacity, progress, onChoose, onRed }: Props) {
+export default function OrbPrompt({ opacity, progress, blueOnly = false, onChoose, onRed }: Props) {
   const [stage, setStage] = useState<Stage>(0);
   const started = useRef(false);
   const timers = useRef<number[]>([]);
@@ -106,7 +110,7 @@ export default function OrbPrompt({ opacity, progress, onChoose, onRed }: Props)
           className="absolute -inset-full bg-[conic-gradient(from_0deg,transparent_0deg,#C2566E_240deg,#F08AA0_330deg,transparent_360deg)] motion-safe:animate-[orb-spin_3s_linear_infinite]"
         />
         <div className="relative rounded-[14px] bg-[#141414] px-5 py-3.5">
-          <PillChoice stage={stage} onChoose={onChoose} onRed={onRed} />
+          <PillChoice stage={stage} blueOnly={blueOnly} onChoose={onChoose} onRed={onRed} />
         </div>
       </div>
     </motion.div>

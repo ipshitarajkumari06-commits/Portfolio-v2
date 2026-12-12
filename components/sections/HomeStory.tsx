@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import SequenceHome from "@/components/sections/SequenceHome";
 import ScrollRings from "@/components/sections/ScrollRings";
 import Brands from "@/components/sections/Brands";
+import BluePrompt from "@/components/sections/BluePrompt";
 import { hero } from "@/lib/content";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -42,6 +43,7 @@ export default function HomeStory() {
       </div>
       <ScrollRings />
       <Brands />
+      <BluePrompt />
 
 
     </>

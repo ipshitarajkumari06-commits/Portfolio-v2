@@ -468,6 +468,31 @@ export default function ScrollRings() {
   // Holds the orb at ORB_HOLD while no pill has been picked. A reader coming down from above stops there.
   // Once a pill is picked the hold is released, so scrolling continues as normal.
   const [pillChosen, setPillChosen] = useState(false);
+  // After a pick, scrolling back up to the hold brings the orb back with only the blue pill.
+  const [blueOnly, setBlueOnly] = useState(false);
+  // Once a pill is picked, scrolling back up to the orb hold re-engages the hold with the blue pill only.
+  useEffect(() => {
+    if (!pillChosen) return;
+    let maxY = window.scrollY;
+    const onScroll = () => {
+      const el = ref.current;
+      if (!el) return;
+      const y = window.scrollY;
+      maxY = Math.max(maxY, y);
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const holdY = top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
+      // maxY > holdY: the reader has gone past the hold. The red sequence keeps the page at the hold until it lands, so it isn't caught here.
+      if (maxY > holdY + 50 && y <= holdY + 2) {
+        autoP.set(-1);
+        orbReleased.set(0);
+        setBlueOnly(true);
+        setPillChosen(false);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pillChosen, autoP, orbReleased]);
+
   useEffect(() => {
     if (pillChosen) return;
     const holdPos = () => {
@@ -650,7 +675,7 @@ export default function ScrollRings() {
         </motion.div>
 
 
-        <OrbPrompt opacity={promptShown} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
+        <OrbPrompt opacity={promptShown} progress={drumProgress} blueOnly={blueOnly} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
 
         <div className="absolute left-1/2 top-1/2 h-[min(92vw,80vh,760px)] w-[min(92vw,80vh,760px)] -translate-x-1/2 -translate-y-1/2">
           <motion.div className="absolute inset-0" style={{ opacity: scaffoldOpacity, scale: scaffoldScale }}>
