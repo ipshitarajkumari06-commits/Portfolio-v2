@@ -14,9 +14,8 @@ type Props = {
 };
 
 // 0: nothing yet, 1: first line, 2: "The choice is yours.", 3: the pills.
-export type Stage = 0 | 1 | 2 | 3;
+export type Stage = 0 | 2 | 3;
 
-const LINE_ONE = "Two pills. No side effects. Mostly.";
 const LINE_TWO = "The choice is yours.";
 
 // Red pill: events. Blue pill: everything else.
@@ -48,9 +47,6 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
   };
   return (
     <div className="grid place-items-center gap-4">
-      <motion.p className={text} initial={false} animate={{ opacity: stage === 1 ? 1 : 0 }} transition={{ duration: 0.6 }} aria-hidden="true">
-        {LINE_ONE}
-      </motion.p>
       <motion.p className={text} initial={false} animate={{ opacity: stage === 2 || stage === 3 ? 1 : 0 }} transition={{ duration: 0.6 }} aria-hidden="true">
         {LINE_TWO}
       </motion.p>
@@ -73,7 +69,7 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
 }
 
 // The orb's intro. Once the orb has formed, the text plays on a timer while the orb holds:
-// "Two pills…", then "The choice is yours.", then the pills. It plays once.
+// "The choice is yours.", then the pills. It plays once.
 export default function OrbPrompt({ opacity, progress, onChoose, onRed }: Props) {
   const [stage, setStage] = useState<Stage>(0);
   const started = useRef(false);
@@ -84,9 +80,8 @@ export default function OrbPrompt({ opacity, progress, onChoose, onRed }: Props)
   useMotionValueEvent(progress, "change", (v) => {
     if (v < 0.499 || started.current) return;
     started.current = true;
-    timers.current.push(window.setTimeout(() => setStage(1), 0));
-    timers.current.push(window.setTimeout(() => setStage(2), 2600));
-    timers.current.push(window.setTimeout(() => setStage(3), 5400));
+    timers.current.push(window.setTimeout(() => setStage(2), 0));
+    timers.current.push(window.setTimeout(() => setStage(3), 2600));
   });
 
   useEffect(() => {
