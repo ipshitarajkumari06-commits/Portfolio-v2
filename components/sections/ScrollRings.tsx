@@ -165,7 +165,7 @@ function Card({
         >
           {project.image ? (
             <div className="relative h-[72%] w-full overflow-hidden" style={{ borderRadius: "14px" }}>
-              <Image src={project.image} alt="" fill quality={90} sizes="(min-width: 768px) 1600px, 100vw" className="object-cover" />
+              <Image src={project.image} alt="" fill unoptimized sizes="(min-width: 768px) 1600px, 100vw" className="object-cover" />
             </div>
           ) : (
             <div
@@ -286,7 +286,7 @@ function StaticRings() {
           <Link key={project.href} href={project.href} className="group block">
             {project.image ? (
               <div className="relative aspect-[4/3] w-full">
-                <Image src={project.image} alt="" fill quality={90} sizes="(min-width: 768px) 1600px, 100vw" className="object-cover" />
+                <Image src={project.image} alt="" fill unoptimized sizes="(min-width: 768px) 1600px, 100vw" className="object-cover" />
               </div>
             ) : (
               <div className="aspect-[4/3] w-full bg-[#1A1A1A]" />
@@ -323,7 +323,8 @@ export default function ScrollRings() {
   });
   // The concept handoff only starts once a pill is picked. Until then the orb hold blocks scrolling, but the smoothed
   // scroll can overshoot the hold, so without this the concept panels would start rolling in before the choice.
-  const handoff = useTransform([smoothProgress, orbReleased], ([p, r]: number[]) => (r ? clampUnit(p * SPAN_VH - GLIDE_END_VH) : 0));
+  // It also stays at 0 while the red sequence plays (autoP >= 0), so the concept card can't flash over the orb.
+  const handoff = useTransform([smoothProgress, orbReleased, autoP], ([p, r, a]: number[]) => (r && a < 0 ? clampUnit(p * SPAN_VH - GLIDE_END_VH) : 0));
   // Which concept is in focus, as a continuous position (0 = Elle, 1 = the next one, ...).
   const conceptPos = useTransform(smoothProgress, (p) => Math.min(Math.max(p * SPAN_VH - (GLIDE_END_VH + 1), 0), CONCEPT_COUNT - 1));
   const galleryFade = useTransform(handoff, (h) => 1 - clampUnit(h / 0.12));
@@ -413,6 +414,8 @@ export default function ScrollRings() {
 
   // After the red pill, the page plays itself from the orb through to the first gallery card, over about 7 seconds.
   // Each frame (orb, dissolve, wine glow, rings, card) follows the scroll, so the scroll drives the whole change.
+  // The hold stays locked while the red sequence plays on its own (the fallback), and is released once it lands.
+  const holdLock = useRef<"off" | "locked" | "done">("off");
   const playThrough = () => {
     const el = ref.current;
     if (!el) return;
@@ -447,6 +450,8 @@ export default function ScrollRings() {
       const now = performance.now() - t0;
       if (now >= end) {
         // Land the page on the card once, then hand the orb back to the scroll at the same position.
+        holdLock.current = "done";
+        setPillChosen(true);
         window.scrollTo({ top: toY(cardAt), behavior: "instant" as ScrollBehavior });
         smoothProgress.jump(cardAt * DRUM_SHARE);
         autoP.set(-1);
@@ -495,6 +500,7 @@ export default function ScrollRings() {
 
   useEffect(() => {
     if (pillChosen) return;
+    holdLock.current = "off";
     const holdPos = () => {
       const el = ref.current;
       if (!el) return null;
@@ -506,12 +512,32 @@ export default function ScrollRings() {
       const h = holdPos();
       return h !== null && window.scrollY >= h - 2;
     };
+    // Fallback for devices where the block doesn't catch a scroll: the reader is put back on the hold with both pills
+    // showing. If they still don't pick after a few seconds, the red sequence plays, so the transition,
+    // selected work, concepts and brands still follow.
+    let carried = false;
+    let carryTimer = 0;
     const onScroll = () => {
       const h = holdPos();
-      if (h !== null && window.scrollY > h) window.scrollTo({ top: h, behavior: "instant" as ScrollBehavior });
+      const raw = window.scrollY;
+      if (holdLock.current === "done" || h === null || raw <= h) return;
+      window.scrollTo({ top: h, behavior: "instant" as ScrollBehavior });
+      if (holdLock.current === "locked") return;
+      // A small overshoot is just snapped back. Only a scroll well past the hold counts as the block failing.
+      if (!carried && raw > h + 120) {
+        carried = true;
+        carryTimer = window.setTimeout(() => {
+          // Lock the hold, put the reader back on it, and play the red sequence. The lock lifts when it lands.
+          holdLock.current = "locked";
+          const at = holdPos();
+          if (at !== null) window.scrollTo({ top: at, behavior: "instant" as ScrollBehavior });
+          orbReleased.set(1);
+          playThrough();
+        }, 4000);
+      }
     };
     const onWheel = (e: WheelEvent) => {
-      if (e.deltaY > 0 && atHold()) e.preventDefault();
+      if (holdLock.current !== "done" && e.deltaY > 0 && atHold()) e.preventDefault();
     };
     let touchY = 0;
     const onTouchStart = (e: TouchEvent) => {
@@ -520,11 +546,11 @@ export default function ScrollRings() {
     const onTouchMove = (e: TouchEvent) => {
       const dy = touchY - e.touches[0].clientY;
       touchY = e.touches[0].clientY;
-      if (dy > 0 && atHold()) e.preventDefault();
+      if (holdLock.current !== "done" && dy > 0 && atHold()) e.preventDefault();
     };
     const onKey = (e: KeyboardEvent) => {
       const down = ["ArrowDown", "PageDown", "End", " "].includes(e.key);
-      if (down && atHold() && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
+      if (holdLock.current !== "done" && down && atHold() && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("wheel", onWheel, { passive: false });
@@ -532,6 +558,7 @@ export default function ScrollRings() {
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("keydown", onKey);
     return () => {
+      window.clearTimeout(carryTimer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);

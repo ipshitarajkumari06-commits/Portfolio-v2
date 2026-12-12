@@ -45,7 +45,7 @@ export function PillChoice({ stage = 3, onDark = true, blueOnly = false, onChoos
   };
   const goBlue = () => {
     onChoose?.();
-    document.getElementById("beyond-events")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.location.href = "/blue-pill";
   };
   return (
     <div className="grid place-items-center gap-4">
@@ -85,7 +85,7 @@ export default function OrbPrompt({ opacity, progress, blueOnly = false, onChoos
     if (v < 0.499 || started.current) return;
     started.current = true;
     timers.current.push(window.setTimeout(() => setStage(2), 0));
-    timers.current.push(window.setTimeout(() => setStage(3), 2600));
+    timers.current.push(window.setTimeout(() => setStage(3), 500));
   });
 
   useEffect(() => {
