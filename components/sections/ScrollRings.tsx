@@ -386,6 +386,9 @@ export default function ScrollRings() {
     const k = idx > 0 ? idx : 0;
     finalIdx.set(k);
     setLandIdx(k);
+    // Landing here means the reader has come to the cards, so the orb intro is skipped and the hold is released.
+    orbReleased.set(1);
+    setPillChosen(true);
     const share =
       hash === "#concepts"
         ? (GLIDE_END_VH + 1) / SPAN_VH
