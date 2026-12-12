@@ -1076,6 +1076,8 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           )}
           <p className="mt-8 font-serif text-[clamp(22px,3vw,36px)] font-light leading-[1.2]">“{c.quote}”</p>
           <p className="mt-6 font-serif text-[clamp(18px,2vw,24px)] font-light leading-snug opacity-90">{c.title}</p>
+          <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.discipline}</p>
+          <p className="mt-2 font-serif text-[clamp(18px,2vw,24px)] font-light leading-snug opacity-90">{c.answer}</p>
         </header>
 
         <section className={themed ? "mx-auto mt-16 grid w-full max-w-[52rem] gap-10 md:grid-cols-2" : "mt-16 grid gap-10 md:grid-cols-2"}>

@@ -51,6 +51,8 @@ function PanelContent({ c }: { c: Concept }) {
           </p>
         )}
         <p className="mt-5 font-serif text-[clamp(20px,2.4vw,32px)] font-light leading-[1.2]">“{c.quote}”</p>
+        <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.discipline}</p>
+        <p className="mt-2 font-serif text-[clamp(15px,1.4vw,18px)] font-light leading-snug opacity-90">{c.answer}</p>
       </div>
       {/* The homepage panel shows the client logo full bleed: edge to edge across the panel, below the copy. Concept notes keep the mood board. */}
       {c.artwork ? (

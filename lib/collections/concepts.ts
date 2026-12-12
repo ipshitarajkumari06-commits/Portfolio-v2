@@ -12,6 +12,10 @@ export type Concept = {
   label: string;
   title: string;
   quote: string;
+  // The discipline, as the case studies name it (for example "Experience Strategy").
+  discipline: string;
+  // The strategic idea in one line, as the case studies state it.
+  answer: string;
   structure: string;
   narrative: string;
   highlights: string[];
@@ -47,6 +51,8 @@ export const concepts: Concept[] = [
     label: "Event",
     title: "How do you turn a college prequel into a Mumbai moment?",
     quote: "Mumbai doesn't need to receive Elle Woods. Mumbai recognises her.",
+    discipline: "Experience Concept & Narrative",
+    answer: "A city built by outsiders could recognise Elle rather than be introduced to her.",
     structure: "A pre-launch homecoming was proposed, built on 90s college nostalgia: a dorm room before Harvard, a Slam Book passport and a screening.",
     narrative: "The launch was proposed to position Elle, the Prime Video prequel to Legally Blonde, as more than a show: a cross-generational icon for young women. The event was designed to frame her as a student on the way to stardom, and college nostalgia was set to hook guests who grew up on it. The quiz and photo ops were planned to draw in guests who never saw those references, so the room did not depend on memory. Guests were designed to take on a role in her college, from a confession to a vote to a stamp in the Slam Book, and leave with a passport worth sharing.",
     highlights: ["Slam Book passport", "Locker with live phones", "Orkut profile invite", "Screening of the show", "Elle-etude takeover", "Pre-launch for the series"],
@@ -85,6 +91,8 @@ export const concepts: Concept[] = [
     label: "Sales rallies",
     title: "How do you turn four cities into one rally for the sales team?",
     quote: "Who will you BE?",
+    discipline: "Event Design & Experience",
+    answer: "One question, asked on the first morning and carried through every city.",
     structure: "Sales rallies were proposed in Delhi, Hyderabad, Kolkata and Agra/Lucknow, for 900 people across four venues.",
     narrative: "BECOME EXCELLENCE asks each salesperson one question: who will you BE? The answer was proposed as belief, and the check-in scan was designed to prompt that question on the first morning.",
     highlights: ["Four cities, 900 people", "LED screens and main stage at every venue", "Who will you BE?"],
@@ -113,12 +121,14 @@ export const concepts: Concept[] = [
     label: "Exhibition",
     title: "How do you tell a state's tea story in one walkable place?",
     quote: "In Assam, tea is not just a product. It's an emotion.",
+    discipline: "Experience Strategy",
+    answer: "Visitors walk the state's tea story from leaf to cup, one zone at a time.",
     structure: "A heritage exposition in Guwahati was proposed, designed to be walked zone by zone.",
     narrative: "Visitors were designed to move from leaf to cup, with the story of Assam unfolding one zone at a time. The theme, Symbol of Assam's Heritage, was proposed to carry that story from the entrance arch to the Tea Trade Pavilion.",
     highlights: ["Monumental teacup", "Walkable zones", "Heritage exposition"],
     artwork: "/images/concepts/tea-board-logo-transparent.png",
     nameInArtwork: true,
-    theme: { names: ["Symbol of Assam's Heritage"], why: "The theme was proposed to turn the state's tea legacy into a shared celebration.", translation: [] },
+    theme: { names: ["Symbol of Assam's Heritage"], why: "The theme was proposed to turn the state's tea legacy into a shared celebration, carried from the entrance arch to the Tea Trade Pavilion.", translation: ["The entrance arch declared Assam rooted, warm and proud, with jaapis, bamboo installations and rhino sculptures as the symbols of the region's identity.", "The monumental teacup at the core was set to carry the account, its LED screen cycling through history, women's empowerment, sustainability and global impact.", "The Tea Trade Pavilion was proposed to show the journey from garden to cup, ending in stacked teacup sculptures."] },
     walkthrough: "The opening act kept the sand artist's form, with tea in place of sand, to depict Assam's 200-year history. Visitors were designed to pass an entrance arch that declared Assam rooted, warm and proud, then towering jaapis (traditional Assamese bamboo hats), bamboo installations and rhino sculptures, the symbols of the region's identity. Symbol of Assam's Heritage (SAH) was proposed to make that legacy something visitors walk through: the SAH mark and the monumental teacup at its core were set to carry the account, with its LED screen cycling through history, women's empowerment, sustainability and global impact.\n\nA life-size sculpture of a woman plucking tea leaves was proposed to anchor the thematic installations, with panels on women's empowerment, tea tribe culture and sustainable practices around her, placing the people who grow the tea at the centre of the narrative. Map installations were set to connect the state's local tradition to global influence, and a Legacy zone was designed to show the history of Assamese tea.\n\nTraditional Assamese motifs were designed to run through the auditorium, and gamusa-inspired table runners were set to dress the food hall, which was proposed as Taste of Assam, carrying the culinary soul of the land, the river and the tea gardens. A government hall was set to show key initiatives with their stats.\n\nThe Tea Trade Pavilion was proposed to show the journey from garden to cup, with the Two Leaves Lounge and the tasting zone letting guests taste it, teapot installations pouring tea mid-air, and stacked teacup sculptures, ending in the cup. Each performance was proposed as a chapter of the state's living culture, from Sattriya and Bihu to Jhumur and Bhortal, to share the culture rather than display it.",
     moodBoard: [
       { images: ["/images/concepts/tea/key-visual.webp"] },
@@ -141,6 +151,8 @@ export const concepts: Concept[] = [
     label: "City launch and product",
     title: "How do you make a bank impossible to ignore in a city that runs on speed?",
     quote: "Time is Money. Now it's HSBC Time.",
+    discipline: "Brand Strategy",
+    answer: "A countdown to a visible arrival in Surat, then everyday value that customers feel.",
     structure: "A city launch in Surat was proposed, followed by an everyday experience programme for HSBC ONE customers.",
     narrative: "The launch was proposed as a countdown to a visible arrival in Surat, then everyday value for HSBC ONE customers through private pods, a shuttle, a Grow Lounge and a cookie jar.",
     highlights: ["City launch in Surat", "HSBC ONE programme", "Time is Money line"],
@@ -177,12 +189,14 @@ export const concepts: Concept[] = [
     label: "HNI lifestyle event",
     title: "How do you invite a small circle of guests into a culture, not a product?",
     quote: "More than a Whisky. A pinnacle of Japanese Culture.",
+    discipline: "Experience Concept & Narrative",
+    answer: "Invite a small circle in, and reveal the craft one stage at a time.",
     structure: "A story-led evening was proposed for Mumbai, Delhi, Gurgaon and Bangalore, with 40 to 50 HNIs (high-net-worth individuals) at each.",
     narrative: "Entry was proposed as invitation only, with the evening as the reward. Each stage was designed to reveal a layer of the craft, from a shoji-inspired arrival to a neat sip of Hibiki Harmony.",
     highlights: ["Washi tunnel and koi bar", "24-light Heart of Harmony", "Three-note tasting: Yamazaki, Hakushu, Chita", "Kimono and calligraphy studio", "Kintsugi takeaway kit", "Controlled leaks, city pages and creator first looks"],
     logo: "/images/concepts/logos/hibiki.png",
     nameInArtwork: true,
-    theme: { names: ["From Space to Craft"], why: "From Space to Craft was proposed as the theme, revealing the layered artistry already inside Hibiki, one stage at a time.", translation: [] },
+    theme: { names: ["From Space to Craft"], why: "From Space to Craft was proposed as the theme, revealing the layered artistry already inside Hibiki, one stage at a time.", translation: ["The invite was designed as a whisky drop that resolves into the Hibiki cap.", "Arrival in a room of paper screens was planned to reveal the three pillars: the 24 facets, the calligraphy stroke and the floral motif.", "The bottle sat at the centre of twenty-four lights, one for each micro season, so one drink for all seasons was made visible.", "The three-note tasting ends with a neat sip of Harmony, so guests taste the story in order.", "The Kintsugi kit carried the idea of imperfection and harmony home."] },
     walkthrough: "Before the evenings, Hibiki's social media amplification was planned to build through controlled leaks: anonymous visuals of the washi tunnel, koi bar, 24-light harmony and golden sanctuary, and 5 to 8 second teasers. City-based social pages in Mumbai, Delhi, Gurgaon and Bangalore were proposed to carry the intrigue, and no ads were planned. Creators were to be given a discreet first look rather than an invite, so entry could not be bought or influenced.\n\nThe experience was proposed in two spatial moods, each reflecting a layer of Hibiki. The indoor space, set within the restaurant, was designed to hold light and shape sound, so the story was experienced in quiet intimacy. A curated space was proposed to release energy and open conversation, with hospitality reaching up to the sky.\n\nThe invite was designed as a cinematic whisky drop that resolves into the Hibiki cap, and as a luxury Japanese crane artwork reimagined as a shareable GIF wallpaper. Arrival, in a room of paper screens, was planned to reveal the brand's three pillars: the 24 facets, the calligraphy stroke and the floral motif. Three master blenders stand behind one timeless craft. A Legacy Wall was proposed to frame the room. Quiet came first, so the rest of the night was designed to feel earned.\n\nAt registration, guest cards were proposed to rest on wave-inspired trays across a touch-activated ripple table, with two robots serving a welcome drink. Above the desk, an origami Hibiki logo was designed to take shape in suspended paper. Sheer washi cloth overhead and ripples underfoot were proposed to begin the movement, with the hidden making coming into view. At the koi bar, still glass was designed to turn into moving water, showing that the blend is alive, not fixed. The bottle was proposed to sit at the centre of twenty-four lights, one for each micro season, so one drink for all seasons was planned to be made visible. An aroma wall was planned to reveal the spirit before the first sip. The three-note tasting was designed to move through Yamazaki, Hakushu and Chita, then end with a neat sip of Harmony, so the guest tastes the story in order.\n\nDinner was proposed as a ritual of its own, under flowing washi-like cloths: a fan-shaped food menu and a bar menu of 24 collectible cards, built with a food curator to fuse Indian and Japanese traditions. In the gold sanctuary, the full product line was designed to sit beside a kimono photo that places each guest inside the culture. In the studio, guests were proposed to become manga, with printed keepsakes, and to practise calligraphy on a personalised hand fan inspired by harmony, the seasons or their name, so making was designed to be something they did, not just saw. The evening was designed to close with a Kintsugi kit, the Japanese art of mending with gold, which was designed to carry the idea of imperfection and harmony home. Each city was proposed to follow the same arc, with the venue chosen for its own setting.",
     moodBoard: [
       { images: ["/images/concepts/hibiki/s27-35.webp"] },
@@ -205,6 +219,8 @@ export const concepts: Concept[] = [
     label: "Kick-off",
     title: "How do you turn a kick-off into a team that goes beyond its limits?",
     quote: "True greatness is defined by surpassing yourself.",
+    discipline: "Event Design & Experience",
+    answer: "Take the team from mastering its limits to going beyond them, starting before arrival.",
     structure: "A three-day kick-off for 1,200 people at Hyatt Regency, Manesar, was proposed, built on the UNLIMIT idea: Beyond Infinity.",
     narrative: "The gathering was shaped to move from mastering limits to going beyond them. The experience began before arrival, with emailers, a microsite and reel challenges, then took the same idea through every space, from the first badge to the final moment, asking the team to rewrite the playbook itself.",
     highlights: ["UNLIMIT: Beyond Infinity", "1,200 guests", "Pre-event microsite and challenges", "Tree of Fame and photo booths", "Gala night: rock concert or Met Gala"],
@@ -239,6 +255,8 @@ export const concepts: Concept[] = [
     label: "Annual employee meeting",
     title: "How do you make an annual meeting something people want to share?",
     quote: "To win today, we don't go halfway. We go All In.",
+    discipline: "Event Design & Experience",
+    answer: "Make All In something people want to share, in every space across three days.",
     structure: "A three-day annual employee meeting in Guwahati for the India and Southwest Asia region was proposed for 330+ guests.",
     narrative: "The meeting was designed around All In: everything, everywhere, all as one. Each space was proposed to give the three days a story worth telling, from the reels on the bus ride to the hotel welcome and the closing rewind.",
     highlights: ["Reels on wheels", "Starter-pack ID badges", "Bottle-shaped entrance arch", "Promoters with placards", "Tote bags in every room"],
