@@ -159,6 +159,13 @@ export default function ConceptHandoff({
       >
         {pad(active)} / {pad(n - 1)}
       </motion.div>
+      <motion.h2
+        className="pointer-events-none absolute bottom-[3vh] left-6 z-30 font-sans text-[11px] font-normal uppercase tracking-[0.16em] text-[#F3EDE0] sm:left-12"
+        style={{ opacity: useTransform(h, (t) => step(t, 0.9, 1)) }}
+      >
+        Selected Concepts
+        <span className="mt-2 block">Creative director</span>
+      </motion.h2>
 
       {/* The box the drum's card sits in. The accordion panels and the shared card both live here. */}
       <div className="pointer-events-none absolute inset-x-0 bottom-[12vh] top-[96px] z-20 overflow-hidden">

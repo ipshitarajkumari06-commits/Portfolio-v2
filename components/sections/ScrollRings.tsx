@@ -250,6 +250,7 @@ function Gallery({ progress, finalIdx }: { progress: MotionValue<number>; finalI
     <motion.div className="absolute inset-0 flex flex-col items-center justify-center" style={{ clipPath: galleryClip }}>
       <motion.h2 className="absolute bottom-[8vh] left-6 font-sans text-[11px] font-normal uppercase tracking-[0.16em] text-[#F3EDE0] sm:left-12" style={{ opacity: labelOpacity }}>
         Selected work
+        <span className="mt-2 block">Creative director</span>
       </motion.h2>
       <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }}>
         {PROJECTS.map((project, i) => (
@@ -474,7 +475,7 @@ export default function ScrollRings() {
       if (el) {
         const top = el.getBoundingClientRect().top + window.scrollY;
         const holdY = top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
-        if (lastY <= holdY && y > holdY && y < holdY + window.innerHeight) window.scrollTo({ top: holdY, behavior: "instant" as ScrollBehavior });
+        if (lastY <= holdY && y > holdY) window.scrollTo({ top: holdY, behavior: "instant" as ScrollBehavior });
       }
       lastY = window.scrollY;
     };
@@ -544,6 +545,8 @@ export default function ScrollRings() {
   const scaffoldScale = useTransform(drumProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
   // The prompt appears under the held orb, then fades as the orb breaks apart.
   const promptOpacity = useTransform(drumProgress, [0.38, 0.44, 0.5, 0.68], [0, 1, 1, 0], { clamp: true });
+  // The prompt (its line and pills) stays while the orb holds, and goes once a pill is picked (the orb sequence starts).
+  const promptShown = useTransform([promptOpacity, orbReleased], ([o, r]: number[]) => (r ? 0 : o));
 
   if (reduced) return <StaticRings />;
 
@@ -615,7 +618,7 @@ export default function ScrollRings() {
         </motion.div>
 
 
-        <OrbPrompt opacity={promptOpacity} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
+        <OrbPrompt opacity={promptShown} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
 
         <div className="absolute left-1/2 top-1/2 h-[min(92vw,80vh,760px)] w-[min(92vw,80vh,760px)] -translate-x-1/2 -translate-y-1/2">
           <motion.div className="absolute inset-0" style={{ opacity: scaffoldOpacity, scale: scaffoldScale }}>
