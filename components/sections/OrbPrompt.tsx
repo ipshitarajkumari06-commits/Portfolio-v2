@@ -18,7 +18,7 @@ export type Stage = 0 | 2 | 3;
 
 const LINE_TWO = "The choice is yours.";
 
-// Red pill: events. Blue pill: everything else.
+// Red pill: everything experiential. Blue pill: beyond experiential.
 // The three stages share one grid cell, so the box keeps the size of the pills throughout.
 export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stage?: Stage; onDark?: boolean; onChoose?: () => void; onRed?: () => void }) {
   // Each pill is a domed, lit capsule: a top-to-bottom gradient, a specular rim, a thick base lip and a drop shadow.
@@ -33,7 +33,7 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
   });
   // Wine for events, slate for everything else: both sit inside the site's palette.
   const redFace = pillFace("#A8374D", "#8E2B40", "#5E1828");
-  const blueFace = pillFace("#5E7F9E", "#3E5C7A", "#2A4159");
+  const blueFace = pillFace("#3F6A94", "#2D5179", "#1B3350");
   const text = `pointer-events-none font-serif text-[16px] font-light italic leading-none [grid-area:1/1] ${onDark ? "text-[#F3EDE0]/90" : "text-[#1A1A1A]/80"}`;
   const showPills = stage === 3;
   // Red carries on into the events work. Blue skips to the next non-event section, which is not built yet.
@@ -58,10 +58,10 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
         transition={{ duration: 0.6 }}
       >
         <button type="button" onClick={goRed} tabIndex={showPills ? 0 : -1} className={pill} style={redFace}>
-          Red pill: events
+          Red pill: Everything experiential
         </button>
         <button type="button" onClick={goBlue} tabIndex={showPills ? 0 : -1} className={pill} style={blueFace}>
-          Blue pill: everything else
+          Blue pill: Beyond experiential
         </button>
       </motion.div>
     </div>
@@ -98,7 +98,7 @@ export default function OrbPrompt({ opacity, progress, onChoose, onRed }: Props)
       className="absolute left-1/2 top-[calc(50%+min(92vw,80vh,760px)*0.16+32px)] z-20 w-max max-w-[92vw] -translate-x-1/2"
       style={{ opacity, pointerEvents: pointer }}
     >
-      <div className="relative overflow-hidden rounded-2xl p-px shadow-[0_0_3px_rgba(240,138,160,0.6),0_0_8px_rgba(220,90,120,0.35)]">
+      <div className="relative overflow-hidden rounded-2xl p-px shadow-[0_0_2px_rgba(240,138,160,0.3)]">
         <style>{`@keyframes orb-spin { to { transform: rotate(360deg); } }`}</style>
         {/* A bright rose line that runs round the box */}
         <div
