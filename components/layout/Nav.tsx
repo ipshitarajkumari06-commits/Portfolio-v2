@@ -7,7 +7,7 @@ import { concepts } from "@/lib/collections/concepts";
 
 const LINKS = [
   { label: "Experiential", href: "/#selected-work" },
-  { label: "Beyond experiential", href: "/blue-pill" },
+  { label: "Beyond", href: "/blue-pill" },
   { label: "Contact", href: "/contact" },
 ];
 
