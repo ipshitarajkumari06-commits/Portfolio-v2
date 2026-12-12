@@ -544,6 +544,8 @@ export default function ScrollRings() {
   const scaffoldScale = useTransform(drumProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
   // The prompt appears under the held orb, then fades as the orb breaks apart.
   const promptOpacity = useTransform(drumProgress, [0.38, 0.44, 0.5, 0.68], [0, 1, 1, 0], { clamp: true });
+  // Once a pill is picked, the orb prompt (its line and pills) is gone for good, so it can't show behind the gallery.
+  const promptShown = useTransform([promptOpacity, orbReleased], ([o, r]: number[]) => (r ? 0 : o));
 
   if (reduced) return <StaticRings />;
 
@@ -615,7 +617,7 @@ export default function ScrollRings() {
         </motion.div>
 
 
-        <OrbPrompt opacity={promptOpacity} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
+        <OrbPrompt opacity={promptShown} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
 
         <div className="absolute left-1/2 top-1/2 h-[min(92vw,80vh,760px)] w-[min(92vw,80vh,760px)] -translate-x-1/2 -translate-y-1/2">
           <motion.div className="absolute inset-0" style={{ opacity: scaffoldOpacity, scale: scaffoldScale }}>
@@ -628,7 +630,7 @@ export default function ScrollRings() {
             <Gallery progress={drumProgress} finalIdx={finalIdx} />
           </motion.div>
         </div>
-        <ConceptHandoff h={handoff} pos={conceptPos} project={PROJECTS[landIdx]} concepts={concepts} />
+        {/* The Elle concept handoff is kept out of the events section; concepts live on their own pages. */}
       </div>
     </div>
   );
