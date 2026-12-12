@@ -15,7 +15,7 @@ import {
   useTransform,
 } from "framer-motion";
 import { hero } from "@/lib/content";
-import OrbPrompt from "@/components/sections/OrbPrompt";
+import OrbPrompt, { PillChoice } from "@/components/sections/OrbPrompt";
 import NeuronOrb from "@/components/sections/NeuronOrb";
 import { CHANNELS, type Channel } from "@/components/collections/PlatformMarks";
 import ConceptHandoff from "@/components/sections/ConceptHandoff";
@@ -37,6 +37,8 @@ const GLIDE_END_VH = FOCUS_HOLD * DRUM_VH + TRAVEL_VH;
 const TOTAL_VH = GLIDE_END_VH + 1 + CONCEPT_COUNT;
 const SPAN_VH = TOTAL_VH - 1;
 const DRUM_SHARE = DRUM_VH / SPAN_VH;
+// The orb holds at this drum progress (its prompt fully shown) until a reader picks a pill.
+const ORB_HOLD = 0.5;
 const clampUnit = (t: number) => Math.min(Math.max(t, 0), 1);
 // One easing curve for every stage of the sequence: the dot, the rings and the fill.
 const easeInOut = (t: number) => {
@@ -248,7 +250,6 @@ function Gallery({ progress, finalIdx }: { progress: MotionValue<number>; finalI
     <motion.div className="absolute inset-0 flex flex-col items-center justify-center" style={{ clipPath: galleryClip }}>
       <motion.h2 className="absolute bottom-[8vh] left-6 font-sans text-[11px] font-normal uppercase tracking-[0.16em] text-[#F3EDE0] sm:left-12" style={{ opacity: labelOpacity }}>
         Selected work
-        <span className="mt-2 block font-normal normal-case tracking-[0.08em] text-[#F3EDE0]/70">Creative Director</span>
       </motion.h2>
       <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }}>
         {PROJECTS.map((project, i) => (
@@ -277,7 +278,7 @@ function StaticRings() {
       {/* Reduced motion: the orb and its prompt are shown still, with no animation. */}
       <div className="mt-16 flex flex-col items-center gap-6">
         <div aria-hidden="true" className="h-[min(40vw,220px)] w-[min(40vw,220px)] rounded-full bg-[radial-gradient(circle_at_35%_30%,#2a0e15,#000_72%)]" />
-        <p className="rounded-[14px] bg-[#141414] px-5 py-3 font-sans text-lg font-light text-[#F3EDE0]/90">Avengers, assembled? Let&apos;s go.</p>
+        <PillChoice onDark={false} />
       </div>
       <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3">
         {PROJECTS.map((project) => (
@@ -308,7 +309,13 @@ export default function ScrollRings() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.6 });
   // Drum progress (0 to 1 over the drum's own scroll) and the handoff progress (0 to 1 over the last 100vh).
-  const drumProgress = useTransform(smoothProgress, (p) => p / DRUM_SHARE);
+  // Until a pill is picked (orbReleased = 1), drum progress stops at ORB_HOLD however far the reader scrolls,
+  // so the orb and its text never move on past the hold.
+  const orbReleased = useMotionValue(0);
+  const drumProgress = useTransform([smoothProgress, orbReleased], ([p, r]: number[]) => {
+    const drum = p / DRUM_SHARE;
+    return r ? drum : Math.min(drum, ORB_HOLD);
+  });
   const handoff = useTransform(smoothProgress, (p) => clampUnit(p * SPAN_VH - GLIDE_END_VH));
   // Which concept is in focus, as a continuous position (0 = Elle, 1 = the next one, ...).
   const conceptPos = useTransform(smoothProgress, (p) => Math.min(Math.max(p * SPAN_VH - (GLIDE_END_VH + 1), 0), CONCEPT_COUNT - 1));
@@ -397,6 +404,26 @@ export default function ScrollRings() {
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
 
+  // Holds the orb at ORB_HOLD while no pill has been picked. A reader coming down from above stops there.
+  // Once a pill is picked the hold is released, so scrolling continues as normal.
+  const [pillChosen, setPillChosen] = useState(false);
+  useEffect(() => {
+    if (pillChosen) return;
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const el = ref.current;
+      const y = window.scrollY;
+      if (el) {
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        const holdY = top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
+        if (lastY <= holdY && y > holdY && y < holdY + window.innerHeight) window.scrollTo({ top: holdY, behavior: "instant" as ScrollBehavior });
+      }
+      lastY = window.scrollY;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [pillChosen]);
+
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const clamp01 = (t: number) => Math.min(Math.max(t, 0), 1);
   const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -458,7 +485,7 @@ export default function ScrollRings() {
   const scaffoldOpacity = useTransform(drumProgress, [0.42, 0.46, 0.7, 0.76], [0, 1, 1, 0], { clamp: true });
   const scaffoldScale = useTransform(drumProgress, [0.7, 0.76], [1, 0.6], { clamp: true });
   // The prompt appears under the held orb, then fades as the orb breaks apart.
-  const promptOpacity = useTransform(drumProgress, [0.36, 0.44, 0.52, 0.6], [0, 1, 1, 0], { clamp: true });
+  const promptOpacity = useTransform(drumProgress, [0.38, 0.44, 0.5, 0.68], [0, 1, 1, 0], { clamp: true });
 
   if (reduced) return <StaticRings />;
 
@@ -530,7 +557,7 @@ export default function ScrollRings() {
         </motion.div>
 
 
-        <OrbPrompt opacity={promptOpacity} />
+        <OrbPrompt opacity={promptOpacity} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} />
 
         <div className="absolute left-1/2 top-1/2 h-[min(92vw,80vh,760px)] w-[min(92vw,80vh,760px)] -translate-x-1/2 -translate-y-1/2">
           <motion.div className="absolute inset-0" style={{ opacity: scaffoldOpacity, scale: scaffoldScale }}>

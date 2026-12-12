@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, MotionValue, motionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { hero, intro } from "@/lib/content";
+import { intro } from "@/lib/content";
 
 const WINE = "#6B1E2E";
 const CREAM = "#F3EDE0";
@@ -21,7 +21,6 @@ function Name() {
         <br />
         Rajkumari
       </h1>
-      <p className="mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">{hero.role.replace("Experience Designer", "Experience Designer")}</p>
       <p className="mt-2 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">Events, brands, stories and AI.</p>
     </div>
   );
@@ -29,7 +28,7 @@ function Name() {
 
 // The wine tint is a colour blend on every width, so phones match desktop exactly.
 function Silhouette({ progress }: { progress?: MotionValue<number> }) {
-  const litOpacity = useTransform(progress ?? noProgress, [0.8, 0.94], [0, 1], { clamp: true });
+  const litOpacity = useTransform(progress ?? noProgress, [0.7, 0.85], [0, 1], { clamp: true });
   const litTint = useTransform(litOpacity, [0, 1], [0, 0.6]);
   return (
     <div className="pointer-events-none absolute inset-0 z-0">
@@ -87,7 +86,7 @@ export default function SequenceHome() {
     return cleanup;
   }, [typed, reduced]);
 
-  const clearOpacity = useTransform(scrollYProgress, [0.78, 0.9], [1, 0]);
+  const clearOpacity = useTransform(scrollYProgress, [0.62, 0.76], [1, 0]);
 
   let remaining = typed;
   const shown = LINES.map((line) => {
@@ -118,7 +117,7 @@ export default function SequenceHome() {
   }
 
   return (
-    <div ref={ref} className="relative h-[260vh]" style={{ background: WINE }}>
+    <div ref={ref} className="relative h-[200vh]" style={{ background: WINE }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <Silhouette progress={scrollYProgress} />
         <Name />
@@ -141,7 +140,7 @@ export default function SequenceHome() {
             </div>
           </div>
           <div className="sr-only">
-            <h2>{QUESTION}</h2>
+            <h2>{intro.kicker}</h2>
             {LINES.map((line) => (
               <p key={line}>{line}</p>
             ))}
