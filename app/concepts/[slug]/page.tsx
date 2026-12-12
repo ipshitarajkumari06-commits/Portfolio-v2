@@ -719,6 +719,33 @@ const HILTI_CSS = `
 .hilti-page {
   overflow-x: clip;
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  counter-reset: hilti-section;
+}
+.hilti-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='c'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -0.9'/></filter><rect width='240' height='240' filter='url(%23c)'/></svg>");
+  background-size: 240px 240px;
+  background-repeat: repeat;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+}
+.hilti-page::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'><rect x='0.5' y='0.5' width='479' height='479' fill='none' stroke='%23FFFFFF' stroke-width='1.5'/><rect x='240.5' y='0.5' width='239' height='239' fill='none' stroke='%23FFFFFF' stroke-width='1'/><circle cx='24' cy='24' r='3' fill='%23FFFFFF'/><circle cx='456' cy='24' r='3' fill='%23FFFFFF'/><circle cx='24' cy='456' r='3' fill='%23FFFFFF'/><circle cx='456' cy='456' r='3' fill='%23FFFFFF'/><circle cx='240' cy='240' r='4' fill='%23FFFFFF'/></svg>");
+  background-size: 480px 480px;
+  background-repeat: repeat;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+.hilti-page > div {
+  position: relative;
+  z-index: 1;
 }
 .hilti-page header {
   position: relative;
@@ -727,7 +754,7 @@ const HILTI_CSS = `
   margin-left: calc(50% - 50vw);
   margin-top: 0 !important;
   padding: 72px max(24px, calc(50vw - 416px)) 80px;
-  background: #7A1414;
+  background: #A3161B;
 }
 .hilti-page header .coke-tag {
   display: inline-block;
@@ -752,9 +779,116 @@ const HILTI_CSS = `
   color: #E8A9A9;
   opacity: 1 !important;
 }
+.hilti-page header p.font-serif + p.font-serif {
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0.85;
+}
 .hilti-page section.grid > div {
-  border-top: 4px solid #7A1414;
+  border-top: 1px solid rgba(232, 169, 169, 0.35);
   padding-top: 18px;
+}
+.hilti-page p.font-mono::before {
+  counter-increment: hilti-section;
+  content: counter(hilti-section, decimal-leading-zero) " / ";
+}
+.hilti-page section ul {
+  counter-reset: hilti-item;
+}
+.hilti-page section ul > li {
+  counter-increment: hilti-item;
+  display: flex;
+  gap: 14px;
+}
+.hilti-page section ul > li::before {
+  content: counter(hilti-item, decimal-leading-zero);
+  flex: 0 0 auto;
+  font-family: "Courier New", Courier, monospace;
+  color: #E8A9A9;
+}
+.hilti-page .hilti-tile {
+  border-top: 2px solid #A3161B;
+  background: #0A0A0A;
+}
+.hilti-page .hilti-tile:first-child {
+  grid-column: span 2;
+}
+
+/* Editorial pass: larger type, ruled labels, drop cap, carded highlights, stronger tiles. */
+.hilti-page section {
+  margin-top: 112px !important;
+}
+.hilti-page header {
+  padding-top: 96px;
+  padding-bottom: 104px;
+  background-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.2) 100%);
+}
+.hilti-page header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: #141414;
+}
+.hilti-page header p.font-serif {
+  font-size: clamp(34px, 5.2vw, 64px);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+  max-width: 18ch;
+}
+.hilti-page header p.font-serif + p.font-serif {
+  font-size: clamp(16px, 1.6vw, 20px);
+  font-weight: 400;
+  line-height: 1.5;
+  max-width: 44ch;
+  margin-top: 28px;
+  opacity: 0.8;
+}
+.hilti-page section .font-mono {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hilti-page section p.font-mono::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(232, 169, 169, 0.35);
+}
+.hilti-page section.grid p.text-justify {
+  font-size: 19px;
+  line-height: 1.6;
+}
+.hilti-page section p.font-serif {
+  font-size: clamp(36px, 5vw, 64px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  border-left: 6px solid #A3161B;
+  padding-left: 18px;
+}
+.hilti-page section ul > li {
+  border: 1px solid rgba(244, 244, 244, 0.12);
+  padding: 18px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.hilti-page section ul > li::before {
+  font-size: 13px;
+  color: #E8A9A9;
+}
+.hilti-page p.whitespace-pre-line::first-letter {
+  float: left;
+  font-size: 4.2em;
+  line-height: 0.85;
+  font-weight: 700;
+  color: #C8282D;
+  padding: 6px 12px 0 0;
+}
+.hilti-page .hilti-tile {
+  border-top: 0;
+  box-shadow: inset 0 -4px 0 #A3161B;
 }
 `;
 
@@ -897,7 +1031,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
   return (
     <main
       className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : hilti ? "hilti-page min-h-screen" : tea ? "tea-page min-h-screen" : hibiki ? "hibiki-page min-h-screen" : "min-h-screen"}
-      style={scrap ? { color: c.tone.fg } : hilti ? { background: "#141414", color: "#F4F4F4" } : { background: c.tone.bg, color: c.tone.fg }}
+      style={scrap ? { color: c.tone.fg } : hilti ? { backgroundColor: "#141414", color: "#F4F4F4" } : { background: c.tone.bg, color: c.tone.fg }}
     >
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
       {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
@@ -1021,7 +1155,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
                 <span className="more">Read more</span>
                 <span className="less">Show less</span>
               </label>
-            <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : themed ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
+            <div className={scrap ? "mt-10 grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3" : hilti ? "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3" : themed ? "mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3" : "mt-8 grid grid-cols-2 gap-3 md:grid-cols-3"}>
               {c.moodBoard.flatMap((m) => m.images.map((src) => ({ src, fit: m.fit }))).map(({ src, fit }, i) =>
                 scrap ? (
                   <div key={i} className="scrap-polaroid" style={{ transform: `rotate(${POLAROID_TILTS[i % POLAROID_TILTS.length]}deg)` }}>
@@ -1032,7 +1166,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
                     </div>
                   </div>
                 ) : (
-                  <div key={i} className={hilti ? "relative aspect-[4/3] overflow-hidden bg-[#0A0A0A] border-t-4 border-[#7A1414]" : hsbc ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
+                  <div key={i} className={hilti ? "hilti-tile relative aspect-[4/3] overflow-hidden" : hsbc ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
                     <ZoomPicture src={src} alt={`${c.client} concept image`} fit={fit}>
                         <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={themed ? "object-contain p-3" : src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
                       </ZoomPicture>
