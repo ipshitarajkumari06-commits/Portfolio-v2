@@ -715,6 +715,49 @@ const HSBC_CSS = `
 }
 `;
 
+const HILTI_CSS = `
+.hilti-page {
+  overflow-x: clip;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.hilti-page header {
+  position: relative;
+  width: 100vw;
+  max-width: none;
+  margin-left: calc(50% - 50vw);
+  margin-top: 0 !important;
+  padding: 72px max(24px, calc(50vw - 416px)) 80px;
+  background: #7A1414;
+}
+.hilti-page header .coke-tag {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 1px solid #F4F4F4;
+  color: #F4F4F4;
+  opacity: 1;
+}
+.hilti-page .hilti-wordmark {
+  display: block;
+  width: min(560px, 100%);
+  height: auto;
+  filter: brightness(0) invert(1);
+}
+.hilti-page p.font-serif {
+  font-family: inherit !important;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.hilti-page .font-mono {
+  color: #E8A9A9;
+  opacity: 1 !important;
+}
+.hilti-page section.grid > div {
+  border-top: 4px solid #7A1414;
+  padding-top: 18px;
+}
+`;
+
 const COKE_CSS = `
 .coke-page::before {
   content: "";
@@ -845,19 +888,21 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
   const scrap = c.style === "scrapbook";
   const coke = c.style === "cocacola";
   const hsbc = c.style === "hsbc";
-  const themed = coke || hsbc;
+  const hilti = c.style === "hilti";
+  const themed = coke || hsbc || hilti;
   const tea = c.slug === "tea";
   const hibiki = c.slug === "hibikki";
   const label = "font-mono text-[11px] uppercase tracking-[0.14em] opacity-70";
 
   return (
     <main
-      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : tea ? "tea-page min-h-screen" : hibiki ? "hibiki-page min-h-screen" : "min-h-screen"}
-      style={scrap ? { color: c.tone.fg } : { background: c.tone.bg, color: c.tone.fg }}
+      className={scrap ? "scrap-lines min-h-screen" : coke ? "coke-page min-h-screen" : hsbc ? "hsbc-page min-h-screen" : hilti ? "hilti-page min-h-screen" : tea ? "tea-page min-h-screen" : hibiki ? "hibiki-page min-h-screen" : "min-h-screen"}
+      style={scrap ? { color: c.tone.fg } : hilti ? { background: "#141414", color: "#F4F4F4" } : { background: c.tone.bg, color: c.tone.fg }}
     >
       {scrap && <style dangerouslySetInnerHTML={{ __html: SCRAP_CSS }} />}
       {coke && <style dangerouslySetInnerHTML={{ __html: COKE_CSS }} />}
       {hsbc && <style dangerouslySetInnerHTML={{ __html: HSBC_CSS }} />}
+      {hilti && <style dangerouslySetInnerHTML={{ __html: HILTI_CSS }} />}
       {tea && <style dangerouslySetInnerHTML={{ __html: TEA_CSS }} />}
       {hibiki && <style dangerouslySetInnerHTML={{ __html: HIBIKI_CSS }} />}
       <style dangerouslySetInnerHTML={{ __html: WALK_CSS }} />
@@ -886,9 +931,9 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           ) : (
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] opacity-80">{c.label}</p>
           )}
-          {hsbc && c.logo ? (
+          {(hsbc || hilti) && c.logo ? (
             <h1 className="mt-4">
-              <img src={c.logo} alt={c.client} className="hsbc-wordmark" />
+              <img src={c.logo} alt={c.client} className={hsbc ? "hsbc-wordmark" : "hilti-wordmark"} />
             </h1>
           ) : (
           <h1 className="mt-4 font-serif text-[clamp(44px,8vw,112px)] font-light leading-[0.95]" style={{ color: c.tone.accent, textWrap: "balance" }}>
@@ -987,7 +1032,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
                     </div>
                   </div>
                 ) : (
-                  <div key={i} className={themed ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
+                  <div key={i} className={hilti ? "relative aspect-[4/3] overflow-hidden bg-[#0A0A0A] border-t-4 border-[#7A1414]" : hsbc ? "relative aspect-[4/3] overflow-hidden rounded-[10px] border-t-4 border-[#E8001C] bg-white p-3 shadow-[0_10px_24px_rgba(0,0,0,0.35)]" : "relative aspect-[4/3] overflow-hidden rounded-[6px]"}>
                     <ZoomPicture src={src} alt={`${c.client} concept image`} fit={fit}>
                         <Image src={src} alt={`${c.client} concept image`} fill sizes="(min-width: 768px) 33vw, 50vw" className={themed ? "object-contain p-3" : src.includes("stage-elle-o-gate") || fit === "contain" ? "object-contain" : "object-cover"} />
                       </ZoomPicture>
