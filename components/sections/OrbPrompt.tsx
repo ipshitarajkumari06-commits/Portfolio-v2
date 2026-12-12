@@ -66,9 +66,10 @@ export default function OrbPrompt({ opacity, progress, onChoose }: Props) {
   const started = useRef(false);
   const timers = useRef<number[]>([]);
 
-  // The orb has formed by 44% of its scroll. Start the text there, and only once.
+  // Start the text only once the orb has settled at its hold (the reader has stopped there), and only once.
+  // Starting earlier let the text run while the reader was still scrolling into place, so it was missed.
   useMotionValueEvent(progress, "change", (v) => {
-    if (v < 0.44 || started.current) return;
+    if (v < 0.499 || started.current) return;
     started.current = true;
     timers.current.push(window.setTimeout(() => setStage(1), 0));
     timers.current.push(window.setTimeout(() => setStage(2), 2600));
