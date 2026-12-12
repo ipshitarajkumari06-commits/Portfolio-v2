@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import SequenceHome from "@/components/sections/SequenceHome";
 import ScrollRings from "@/components/sections/ScrollRings";
+import Brands from "@/components/sections/Brands";
 import { hero } from "@/lib/content";
 
 const ease = [0.22, 1, 0.36, 1] as const;
@@ -40,6 +41,7 @@ export default function HomeStory() {
         <SequenceHome />
       </div>
       <ScrollRings />
+      <Brands />
 
 
     </>
