@@ -569,7 +569,7 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
           <p className="font-mono text-6xl font-light leading-none tabular-nums text-[#C9A46A] md:text-7xl">{pad(current.day)}</p>
           <div>
             <p className="font-sans text-base font-semibold text-fg md:text-lg">{current.added}</p>
-            <p className="mt-2 font-sans text-base font-light leading-relaxed text-left md:text-justify text-fg/80">{current.note}</p>
+            <p className="mt-2 font-sans text-base font-light leading-relaxed text-justify text-fg/80">{current.note}</p>
           </div>
         </div>
         {(current.tags?.length ?? 0) > 0 && (

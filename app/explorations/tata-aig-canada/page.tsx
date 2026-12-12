@@ -18,7 +18,7 @@ const OCEAN: CSSProperties = {
     "radial-gradient(ellipse at 50% 0%, rgba(14,77,100,0.6), transparent 60%), repeating-radial-gradient(circle at 30% 20%, rgba(168,220,224,0.035) 0 1px, transparent 1px 7px)",
 };
 
-const BODY = "font-sans text-left md:text-justify hyphens-auto text-lg font-light leading-relaxed text-fg/95 md:text-xl [text-shadow:0_1px_12px_rgba(3,38,61,0.6)]";
+const BODY = "font-sans text-justify hyphens-auto text-lg font-light leading-relaxed text-fg/95 md:text-xl [text-shadow:0_1px_12px_rgba(3,38,61,0.6)]";
 const LABEL = "inline-flex items-center gap-2 rounded-full border border-[#A8DCE0]/40 bg-[#03263D]/40 px-3 py-1 font-mono text-[12px] uppercase tracking-[0.14em] text-[#A8DCE0]";
 // One tile treatment for every card: frosted glass that lifts on hover.
 const TILE = "ocean-tile rounded-3xl border border-white/10 p-6 backdrop-blur-md transition-colors duration-500 hover:border-[#A8DCE0]/50 md:p-8";
@@ -232,7 +232,7 @@ export default function TataAigCanadaPage() {
                     return (
                       <Reveal key={text}>
                         {emphasis ? (
-                          <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-left md:text-justify hyphens-auto md:text-3xl">{text}</p>
+                          <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-justify hyphens-auto md:text-3xl">{text}</p>
                         ) : (
                           <p className={`${BODY} mt-6`}>{text}</p>
                         )}
@@ -259,7 +259,7 @@ export default function TataAigCanadaPage() {
                     ))}
                   {stop.close && (
                     <Reveal>
-                      <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-left md:text-justify hyphens-auto md:text-3xl">{stop.close}</p>
+                      <p className="mt-10 border-l-2 border-[#C9A46A] pl-6 font-serif text-2xl font-light leading-snug tracking-tight text-[#F3FBFC] text-justify hyphens-auto md:text-3xl">{stop.close}</p>
                     </Reveal>
                   )}
                 </article>
@@ -285,7 +285,7 @@ export default function TataAigCanadaPage() {
         {/* Trade-off */}
         <section className="mt-section">
           <SpotCard className={`${TILE} md:p-14`}>
-            <p className="font-sans text-2xl leading-snug text-fg text-left md:text-justify hyphens-auto md:text-4xl">{c.tradeOff}</p>
+            <p className="font-sans text-2xl leading-snug text-fg text-justify hyphens-auto md:text-4xl">{c.tradeOff}</p>
           </SpotCard>
         </section>
 
