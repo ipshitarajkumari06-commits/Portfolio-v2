@@ -321,7 +321,9 @@ export default function ScrollRings() {
     const drum = p / DRUM_SHARE;
     return r ? drum : Math.min(drum, ORB_HOLD);
   });
-  const handoff = useTransform(smoothProgress, (p) => clampUnit(p * SPAN_VH - GLIDE_END_VH));
+  // The concept handoff only starts once a pill is picked. Until then the orb hold blocks scrolling, but the smoothed
+  // scroll can overshoot the hold, so without this the concept panels would start rolling in before the choice.
+  const handoff = useTransform([smoothProgress, orbReleased], ([p, r]: number[]) => (r ? clampUnit(p * SPAN_VH - GLIDE_END_VH) : 0));
   // Which concept is in focus, as a continuous position (0 = Elle, 1 = the next one, ...).
   const conceptPos = useTransform(smoothProgress, (p) => Math.min(Math.max(p * SPAN_VH - (GLIDE_END_VH + 1), 0), CONCEPT_COUNT - 1));
   const galleryFade = useTransform(handoff, (h) => 1 - clampUnit(h / 0.12));
@@ -468,19 +470,49 @@ export default function ScrollRings() {
   const [pillChosen, setPillChosen] = useState(false);
   useEffect(() => {
     if (pillChosen) return;
-    let lastY = window.scrollY;
-    const onScroll = () => {
+    const holdPos = () => {
       const el = ref.current;
-      const y = window.scrollY;
-      if (el) {
-        const top = el.getBoundingClientRect().top + window.scrollY;
-        const holdY = top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
-        if (lastY <= holdY && y > holdY) window.scrollTo({ top: holdY, behavior: "instant" as ScrollBehavior });
-      }
-      lastY = window.scrollY;
+      if (!el) return null;
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      return top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
+    };
+    // Scrolling down past the hold is refused (wheel, touch, keys); scrolling back up is allowed.
+    const atHold = () => {
+      const h = holdPos();
+      return h !== null && window.scrollY >= h - 2;
+    };
+    const onScroll = () => {
+      const h = holdPos();
+      if (h !== null && window.scrollY > h) window.scrollTo({ top: h, behavior: "instant" as ScrollBehavior });
+    };
+    const onWheel = (e: WheelEvent) => {
+      if (e.deltaY > 0 && atHold()) e.preventDefault();
+    };
+    let touchY = 0;
+    const onTouchStart = (e: TouchEvent) => {
+      touchY = e.touches[0].clientY;
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      const dy = touchY - e.touches[0].clientY;
+      touchY = e.touches[0].clientY;
+      if (dy > 0 && atHold()) e.preventDefault();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      const down = ["ArrowDown", "PageDown", "End", " "].includes(e.key);
+      if (down && atHold() && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("wheel", onWheel, { passive: false });
+    window.addEventListener("touchstart", onTouchStart, { passive: true });
+    window.addEventListener("touchmove", onTouchMove, { passive: false });
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onWheel);
+      window.removeEventListener("touchstart", onTouchStart);
+      window.removeEventListener("touchmove", onTouchMove);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [pillChosen]);
 
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
