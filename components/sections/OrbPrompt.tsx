@@ -41,10 +41,9 @@ export function PillChoice({ stage = 3, onDark = true, onChoose, onRed }: { stag
     onChoose?.();
     onRed?.();
   };
-  // Blue leaves the events stage alone. Nothing listens for this event yet, since the blue section was removed.
   const goBlue = () => {
     onChoose?.();
-    window.dispatchEvent(new Event("blue-pill"));
+    document.getElementById("beyond-events")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   return (
     <div className="grid place-items-center gap-4">
