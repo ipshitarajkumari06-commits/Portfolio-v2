@@ -6,7 +6,8 @@ import { useEffect, useState } from "react";
 import { concepts } from "@/lib/collections/concepts";
 
 const LINKS = [
-  { label: "Explorations", href: "/#selected-work" },
+  { label: "Experiential", href: "/#selected-work" },
+  { label: "Beyond experiential", href: "/blue-pill" },
   { label: "Contact", href: "/contact" },
 ];
 
