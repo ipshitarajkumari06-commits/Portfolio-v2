@@ -26,7 +26,7 @@ function Ticker() {
       <style dangerouslySetInnerHTML={{ __html: TICKER_CSS }} />
       <div className="brands-ticker-track flex w-max whitespace-nowrap">
         {run.map((n, i) => (
-          <span key={`${n}-${i}`} className="flex items-center font-serif text-[clamp(22px,2.4vw,32px)] font-light">
+          <span key={`${n}-${i}`} className="flex items-center font-serif text-[clamp(18px,1.9vw,24px)] font-light">
             <span>{n}</span>
             <span aria-hidden className="mx-8 inline-block h-[6px] w-[6px] rounded-full" style={{ background: RED }} />
           </span>
@@ -39,8 +39,8 @@ function Ticker() {
 // One line of the list: client, and the event beside it on wider screens.
 function Row({ b }: { b: Brand }) {
   return (
-    <li className="grid grid-cols-1 items-baseline gap-x-6 border-t py-6 sm:grid-cols-[1fr_minmax(0,40%)] sm:py-7" style={{ borderColor: RULE }}>
-      <span className="font-serif text-[clamp(26px,3.2vw,44px)] font-light leading-[1.05]">{b.client}</span>
+    <li className="grid grid-cols-1 items-baseline gap-x-6 border-t py-4 sm:grid-cols-[1fr_minmax(0,40%)] sm:py-4" style={{ borderColor: RULE }}>
+      <span className="font-serif text-[clamp(20px,2.2vw,28px)] font-light leading-[1.15]">{b.client}</span>
       <span className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] opacity-70 sm:mt-0 sm:text-right">{b.role}</span>
     </li>
   );
@@ -61,8 +61,8 @@ export default function Brands() {
           <Ticker />
         </div>
 
-        <div className="mt-14 flex flex-col gap-6 border-t pt-8 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: RULE }}>
-          <h2 className="max-w-[22ch] font-serif text-[clamp(28px,3.4vw,44px)] font-light leading-[1.1]" style={{ textWrap: "balance" }}>
+        <div className="mt-12 flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: RULE }}>
+          <h2 className="max-w-[24ch] font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15]" style={{ textWrap: "balance" }}>
             More of the work, and the brands behind it
           </h2>
           <button
