@@ -312,7 +312,11 @@ export default function ScrollRings() {
   // Until a pill is picked (orbReleased = 1), drum progress stops at ORB_HOLD however far the reader scrolls,
   // so the orb and its text never move on past the hold.
   const orbReleased = useMotionValue(0);
-  const drumProgress = useTransform([smoothProgress, orbReleased], ([p, r]: number[]) => {
+  // While the red-pill sequence plays, this holds its drum progress (-1 when idle). The page scroll stays put,
+  // so the hero text above the orb never comes back into view.
+  const autoP = useMotionValue(-1);
+  const drumProgress = useTransform([smoothProgress, orbReleased, autoP], ([p, r, a]: number[]) => {
+    if (a >= 0) return a;
     const drum = p / DRUM_SHARE;
     return r ? drum : Math.min(drum, ORB_HOLD);
   });
@@ -403,6 +407,60 @@ export default function ScrollRings() {
     );
     return () => timers.forEach((t) => window.clearTimeout(t));
   }, []);
+
+  // After the red pill, the page plays itself from the orb through to the first gallery card, over about 7 seconds.
+  // Each frame (orb, dissolve, wine glow, rings, card) follows the scroll, so the scroll drives the whole change.
+  const playThrough = () => {
+    const el = ref.current;
+    if (!el) return;
+    // Stop on Collins Aerospace (the card in the frame the reader was shown), centred after the glide.
+    const k = PROJECTS.findIndex((p) => p.href === "/explorations/collins-aerospace");
+    if (k > 0) {
+      finalIdx.set(k);
+      setLandIdx(k);
+    }
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const span = el.offsetHeight - window.innerHeight;
+    const toY = (drum: number) => top + drum * DRUM_SHARE * span;
+    // Each frame holds for about 1.2 seconds so it can be read: the orb, the dotted orb, the wine glow, the rings, then the card.
+    // The glide reaches card k for the first time after k of its (N * LAPS + k) steps.
+    const cardAt = FOCUS_HOLD + TRAVEL_SPAN * (k > 0 ? k / (N * LAPS + k) : 0);
+    const here = Math.min(Math.max(smoothProgress.get() / DRUM_SHARE, 0), ORB_HOLD);
+    const keys: [number, number][] = [
+      [0, here],
+      [900, here],
+      [1800, 0.66],
+      [2700, 0.66],
+      [3600, 0.72],
+      [4500, 0.72],
+      [5400, 0.74],
+      [6300, 0.74],
+      [8000, cardAt],
+      [9000, cardAt],
+    ];
+    const t0 = performance.now();
+    const end = keys[keys.length - 1][0];
+    const step = () => {
+      const now = performance.now() - t0;
+      if (now >= end) {
+        // Land the page on the card once, then hand the orb back to the scroll at the same position.
+        window.scrollTo({ top: toY(cardAt), behavior: "instant" as ScrollBehavior });
+        smoothProgress.jump(cardAt * DRUM_SHARE);
+        autoP.set(-1);
+        return;
+      }
+      let i = 0;
+      while (i < keys.length - 2 && now > keys[i + 1][0]) i++;
+      const [ta, da] = keys[i];
+      const [tb, db] = keys[i + 1];
+      const u = Math.min(1, Math.max(0, (now - ta) / (tb - ta)));
+      const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
+      autoP.set(da + (db - da) * e);
+      window.setTimeout(step, 16);
+    };
+    autoP.set(here);
+    step();
+  };
 
   // Holds the orb at ORB_HOLD while no pill has been picked. A reader coming down from above stops there.
   // Once a pill is picked the hold is released, so scrolling continues as normal.
@@ -557,7 +615,7 @@ export default function ScrollRings() {
         </motion.div>
 
 
-        <OrbPrompt opacity={promptOpacity} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} />
+        <OrbPrompt opacity={promptOpacity} progress={drumProgress} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
 
         <div className="absolute left-1/2 top-1/2 h-[min(92vw,80vh,760px)] w-[min(92vw,80vh,760px)] -translate-x-1/2 -translate-y-1/2">
           <motion.div className="absolute inset-0" style={{ opacity: scaffoldOpacity, scale: scaffoldScale }}>
