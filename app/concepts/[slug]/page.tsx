@@ -1181,7 +1181,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
 
         {/* Back returns to the concepts section; next is a placeholder until the next section is built. */}
         <div className="mt-16">
-          <BackPrompt question="Want to see more of the concepts, or move on to the next section?" back="/#concepts" next="/contact" previous="/?case=tata-one-world#selected-work" />
+          <BackPrompt question="Want to see more of the concepts, or move on to the next section?" back="/#concepts" next="/contact" previous="/#selected-work" />
         </div>
 
       </div>

@@ -389,12 +389,9 @@ export default function ScrollRings() {
     // Landing here means the reader has come to the cards, so the orb intro is skipped and the hold is released.
     orbReleased.set(1);
     setPillChosen(true);
-    const share =
-      hash === "#concepts"
-        ? (GLIDE_END_VH + 1) / SPAN_VH
-        : k > 0
-          ? (FOCUS_HOLD + TRAVEL_SPAN) * DRUM_SHARE
-          : FOCUS_HOLD * DRUM_SHARE;
+    // Selected work opens on the card emerging from the orb: measured on desktop at 29% of the section's scroll,
+    // where the first card shows in the circle, before the two rounds begin.
+    const share = hash === "#concepts" ? (GLIDE_END_VH + 1) / SPAN_VH : 0.29;
     // Place the smoothed progress at the landing straight away, so the page doesn't sweep through
     // the orb and drum stages on the way down.
     smoothProgress.jump(share);
