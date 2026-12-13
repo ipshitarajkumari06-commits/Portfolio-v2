@@ -21,6 +21,9 @@ export default function Area({
   pinned = true,
   titleSize = "text-[clamp(4rem,15vw,15rem)]",
   showIndex = true,
+  mediaAlign = "end",
+  titleClass = "font-serif font-light italic",
+  bodyClass = "opacity-80",
 }: {
   id: string;
   index: number;
@@ -36,6 +39,9 @@ export default function Area({
   pinned?: boolean;
   titleSize?: string;
   showIndex?: boolean;
+  mediaAlign?: "start" | "end";
+  titleClass?: string;
+  bodyClass?: string;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -62,6 +68,7 @@ export default function Area({
           </div>
 
           <div className="relative flex items-center">
+            {showIndex && (
             <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
               <motion.span
                 style={{ x: reduce ? "0%" : numeralX, color: "transparent", WebkitTextStroke: `1.5px ${accent}` }}
@@ -70,21 +77,22 @@ export default function Area({
                 {String(index + 1).padStart(2, "0")}
               </motion.span>
             </div>
+            )}
             <motion.h2
-              style={{ x: reduce ? "0%" : titleX }}
-              className={`relative z-10 font-serif ${titleSize} font-light italic leading-[0.9] tracking-[-0.02em]`}
+              style={{ x: reduce || !pinned ? "0%" : titleX }}
+              className={`relative z-10 ${titleClass} ${titleSize} leading-[0.86] tracking-[-0.02em]`}
             >
               {title}
             </motion.h2>
           </div>
 
-          <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
+          <div className={`grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14 ${mediaAlign === "start" ? "items-start" : "items-end"}`}>
             <div className="min-w-0 max-w-sm">
               <span className="mb-5 block h-px w-16" style={{ background: accent }} />
               {quote && <p className="font-serif text-2xl italic leading-snug md:text-3xl">{quote}</p>}
-              <div className="mt-6 font-sans text-base leading-relaxed opacity-80">{children}</div>
+              <div className={`mt-6 font-sans text-base leading-relaxed ${bodyClass}`}>{children}</div>
             </div>
-            <motion.div style={{ y: reduce ? 0 : mediaY }} className="relative z-0 min-w-0 md:-mt-[9vh]">
+            <motion.div style={{ y: reduce ? 0 : mediaY }} className={`relative z-0 min-w-0 ${mediaAlign === "start" ? "order-first md:order-none" : "md:-mt-[9vh]"}`}>
               {media}
             </motion.div>
           </div>

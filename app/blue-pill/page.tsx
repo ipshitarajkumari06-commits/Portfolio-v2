@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Area from "./Area";
+import UNTabs from "./UNTabs";
 import KeyholeIntro from "./KeyholeIntro";
 import BackPrompt from "@/components/collections/BackPrompt";
 
@@ -74,22 +75,60 @@ function Photo({ src, alt, className = "", arch = false }: { src: string; alt: s
   );
 }
 
-// A labelled list of entries, for papers and events.
-function UNList({ label, items }: { label: string; items: { title: string; note: string }[] }) {
+// A photo reel: a full-bleed film strip that drifts left to right on a loop. Pauses on hover, and stops for reduced motion.
+function PhotoReel({ items }: { items: { src: string; alt: string; cap: string }[] }) {
+  // Film sprockets: small cream teeth along the top and bottom edges.
+  // The strip is drawn twice, so the loop has no gap when it wraps.
+  const loop = [...items, ...items];
   return (
-    <div>
-      <span className="mb-2 block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-60">{label}</span>
-      <ul className="divide-y border-t" style={{ borderColor: "rgba(15,27,51,0.2)" }}>
-        {items.map((a, i) => (
-          <li key={a.title} className="flex gap-4 py-3">
-            <span className="font-sans text-sm font-bold" style={{ color: RED }}>{String(i + 1).padStart(2, "0")}</span>
-            <span className="min-w-0">
-              <span className="block font-serif text-xl font-light leading-snug">{a.title}</span>
-              <span className="mt-1 block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">{a.note}</span>
-            </span>
-          </li>
-        ))}
-      </ul>
+    <div className="mt-14 -mx-6 w-screen sm:-mx-12">
+      <style>{`
+        @keyframes un-reel { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+        .un-reel-track { animation: un-reel 36s linear infinite; }
+        .un-reel:hover .un-reel-track, #un-reel-pause:checked ~ .un-reel .un-reel-track { animation-play-state: paused; }
+        .un-frame { transition: transform 400ms ease; }
+        .un-reel-progress { animation: un-reel-bar 36s linear infinite; }
+        @keyframes un-reel-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+        #un-reel-pause:checked ~ div .un-reel-progress, .un-reel:hover ~ div .un-reel-progress { animation-play-state: paused; }
+        @media (prefers-reduced-motion: reduce) { .un-reel-progress { animation: none; } }
+        .un-frame:hover { transform: translateY(-4px); }
+        @media (prefers-reduced-motion: reduce) { .un-reel-track { animation: none; } }
+      `}</style>
+      <input id="un-reel-pause" type="checkbox" className="peer sr-only" aria-label="Pause the photo reel" />
+      <div className="flex items-baseline justify-between px-6 pb-4 sm:px-12">
+        <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] opacity-60">Reel</span>
+        <span className="flex items-center gap-4 font-sans text-[10px] font-semibold uppercase tracking-[0.24em] opacity-60">
+          {String(items.length).padStart(2, "0")} frames
+          <label htmlFor="un-reel-pause" className="cursor-pointer border px-2 py-1 opacity-100 focus-within:outline-2" style={{ borderColor: "currentColor" }}>
+            <span className="inline peer-checked:hidden">Pause</span>
+            <span className="hidden peer-checked:inline">Play</span>
+          </label>
+        </span>
+      </div>
+      <div className="un-reel relative overflow-hidden border-y py-6" style={{ background: CREAM, borderColor: "rgba(15,27,51,0.25)" }} aria-label="Photo reel">
+        {/* Edge fades, so frames slide in and out of view rather than being cut. */}
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 sm:w-28" style={{ background: `linear-gradient(90deg, ${CREAM}, ${CREAM}00)` }} />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 sm:w-28" style={{ background: `linear-gradient(270deg, ${CREAM}, ${CREAM}00)` }} />
+        <ul className="un-reel-track flex w-max items-start gap-5 px-4 py-5">
+          {loop.map((it, i) => {
+            const dup = i >= items.length;
+            return (
+              <li key={`${it.src}-${i}`} className="un-frame w-[150px] shrink-0 sm:w-[210px]" aria-hidden={dup || undefined}>
+                <figure>
+                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0F1B33]/5">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={it.src} alt={dup ? "" : it.alt} className="absolute inset-0 h-full w-full object-cover" />
+</div>
+                  <figcaption className="mt-3 pb-1 text-center font-serif text-xl font-normal italic leading-none" style={{ color: INK }}>{it.cap}</figcaption>
+                </figure>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div aria-hidden className="mx-6 mt-4 h-px overflow-hidden bg-[#0F1B33]/15 sm:mx-12">
+        <div className="un-reel-progress h-full origin-left bg-[#E8553D]" />
+      </div>
     </div>
   );
 }
@@ -103,59 +142,41 @@ export default function BluePillPage() {
           index={0}
           total={3}
           title="United Nations"
-          titleSize="text-[clamp(3rem,9vw,9rem)]"
+          titleSize="text-[clamp(4rem,13vw,13rem)]"
+          titleClass="font-serif font-medium not-italic uppercase"
           showIndex={false}
           pinned={false}
+          mediaAlign="start"
+          bodyClass=""
           kicker=""
           bg={CREAM}
           fg={INK}
           accent={RED}
           media={
-            <div className="relative h-[70vh] w-full md:h-[64vh]">
+            <div className="relative h-[70vh] w-full md:h-[78vh]">
               <Photo
-                arch
-                src="/blue-pill/un/doha-summit.jpg"
-                alt="At the UN World Summit for Social Development, Doha"
-                className="absolute left-0 top-0 h-[78%] w-[62%]"
+                src="/blue-pill/un/un-lounge.jpg"
+                alt="Geneva lounge, UN"
+                className="h-full w-full"
               />
-              <Photo
-                src="/blue-pill/un/geneva-un.jpg"
-                alt="UN Headquarters, Geneva"
-                className="absolute bottom-0 right-0 h-[52%] w-[46%] border-4 shadow-[0_18px_40px_-18px_rgba(15,27,51,0.45)]"
-              />
-              <span
-                className="absolute bottom-[54%] left-[6%] font-sans text-[10px] font-semibold uppercase tracking-[0.22em]"
-                style={{ color: INK }}
-              >
-                Doha, Qatar
-              </span>
             </div>
           }
         >
-          <span className="block">
-            Representing India as a UNESCO Executive member.
-          </span>
-          <div className="mt-8 max-w-md space-y-8">
-            <UNList label="Papers" items={UN_PAPERS} />
-            <UNList label="Events" items={UN_EVENTS} />
-            <div>
-            <span className="mb-2 block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-60">Press</span>
-            <ul className="divide-y border-t" style={{ borderColor: "rgba(15,27,51,0.2)" }}>
-              {UN_APPEARANCES.map((a) => (
-                <li key={a.title} className="py-3">
-                  {a.href ? (
-                    <a href={a.href} target="_blank" rel="noreferrer" className="block font-serif text-xl font-light leading-snug underline-offset-4 hover:underline">
-                      {a.title}
-                    </a>
-                  ) : (
-                    <span className="block font-serif text-xl font-light leading-snug">{a.title}</span>
-                  )}
-                  <span className="mt-1 block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">{a.note}</span>
-                </li>
-              ))}
-            </ul>
-            </div>
-          </div>
+          <p className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.01em] md:text-5xl">
+            Representing India as a <em className="font-light italic">UNESCO</em> Executive member.
+          </p>
+
+          <UNTabs papers={UN_PAPERS} events={UN_EVENTS} press={UN_APPEARANCES} />
+
+          <PhotoReel
+            items={[
+              { src: "/blue-pill/un/un-badge-close.jpg", alt: "UN accreditation badge", cap: "Accreditation" },
+              { src: "/blue-pill/un/un-geneva-sign.jpg", alt: "UN Headquarters, Geneva", cap: "Geneva" },
+              { src: "/blue-pill/un/doha-summit.jpg", alt: "At the UN World Summit for Social Development, Doha", cap: "Doha" },
+              { src: "/blue-pill/un/un-press-doha.jpg", alt: "Press clipping, Doha", cap: "Press" },
+              { src: "/blue-pill/un/un-press-clipping.jpg", alt: "Press clipping", cap: "Press" },
+            ]}
+          />
         </Area>
       </KeyholeIntro>
 
