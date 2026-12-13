@@ -24,7 +24,7 @@ const BUTTER = "#F4D35E";
 // Press and event coverage. The first two are from published articles; the last is from the resume.
 const UN_APPEARANCES = [
   {
-    title: "Represents India at the UN World Summit for Social Development, Doha",
+    title: "Represented India at the UN World Summit for Social Development, Doha",
     note: "The Assam Tribune",
     href: "https://x.com/assamtribuneoff/status/1988480992366199264",
   },
@@ -190,7 +190,6 @@ export default function BluePillPage() {
         index={1}
         total={3}
         pinned={false}
-        bleedUp
         showIndex={false}
         title="Thinking with Machines"
         kicker=""
