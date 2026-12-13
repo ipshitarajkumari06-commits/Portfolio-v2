@@ -104,7 +104,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
     <div ref={ref} className={done ? "relative pt-[300vh]" : "relative h-[400vh]"}>
       <div ref={stageRef} className={done ? "relative h-auto overflow-hidden bg-[#08050F]" : "sticky top-0 h-screen overflow-hidden bg-[#08050F]"}>
         {/* Concentric rings, behind everything */}
-        <div className="absolute inset-0 flex items-center justify-center">
+        <div className={`absolute inset-0 flex items-center justify-center ${done ? "hidden" : ""}`}>
           <motion.div
             style={{ scale: ringsScale }}
             className="absolute h-[200vmax] w-[200vmax] rounded-full"
@@ -128,7 +128,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
         <svg
           viewBox="0 0 1080 1920"
           preserveAspectRatio="xMidYMid slice"
-          className={`pointer-events-none absolute inset-0 w-full ${done ? "h-screen" : "h-full"}`}
+          className={`pointer-events-none absolute inset-0 w-full ${done ? "hidden" : "h-full"}`}
           aria-hidden="true"
         >
           <defs>
