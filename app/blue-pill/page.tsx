@@ -187,13 +187,14 @@ export default function BluePillPage() {
         index={1}
         total={3}
         pinned={false}
+        showIndex={false}
         title="Thinking Machines"
         kicker=""
         showCount={false}
         bg={NAVY}
         fg={CREAM}
         accent={BUTTER}
-        bodyClass="text-left md:text-justify"
+        bodyClass="text-justify"
         media={
           <div className="grid gap-10">
             <div className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
@@ -215,8 +216,8 @@ export default function BluePillPage() {
             </div>
             <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
               {[
-                "Answered every question put to her from the proposal",
-                "Minutes updated as figures came in, shared the same day",
+                "Answered every question put to her from the proposal, and in silent mode suggested answers for the presenters to use",
+                "Minutes updated as figures came in, shared the same day, with each point tagged to the speaker",
                 "Read the room and flagged when interest peaked",
               ].map((line, i) => (
                 <li key={line} className="flex gap-4 border-t py-5" style={{ borderColor: "rgba(251,246,234,0.2)" }}>
