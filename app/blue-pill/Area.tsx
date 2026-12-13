@@ -25,6 +25,7 @@ export default function Area({
   mediaAlign = "end",
   titleClass = "font-serif font-light italic",
   bodyClass = "opacity-80",
+  iris = false,
 }: {
   id: string;
   index: number;
@@ -44,6 +45,7 @@ export default function Area({
   mediaAlign?: "start" | "end";
   titleClass?: string;
   bodyClass?: string;
+  iris?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -51,13 +53,17 @@ export default function Area({
 
   const wipe = useTransform(scrollYProgress, [0, 0.35], ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
   const numeralX = useTransform(scrollYProgress, [0.2, 1], ["6%", "-10%"]);
+  const riseClip = useTransform(scrollYProgress, [0, 0.3], ["inset(0% 0 100% 0 round 24px)", "inset(0% 0 0% 0 round 24px)"]);
   const titleX = useTransform(scrollYProgress, [0.2, 1], ["-4%", "6%"]);
   const mediaY = useTransform(scrollYProgress, [0, 1], [70, -70]);
 
   return (
     <section id={id} ref={ref} className={pinned ? "relative md:h-[170vh]" : "relative"}>
       <div className={`relative min-h-screen overflow-hidden ${pinned ? "md:sticky md:top-0 md:h-screen" : ""}`}>
-        <motion.div className="absolute inset-0" style={{ background: bg, clipPath: reduce || !pinned ? undefined : wipe }} />
+        <motion.div
+          className="absolute inset-0"
+          style={{ background: bg, clipPath: reduce ? undefined : iris ? riseClip : !pinned ? undefined : wipe }}
+        />
 
         <div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg }}>
           <div className="flex items-baseline justify-between font-sans text-[11px] uppercase tracking-[0.22em]">

@@ -195,8 +195,10 @@ export default function BluePillPage() {
         fg={CREAM}
         accent={BUTTER}
         bodyClass="text-justify"
+        iris
         media={
-          <div className="grid gap-10">
+          <div className="grid gap-12">
+          <div className="grid gap-10 rounded-[18px] p-6 shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:p-10" style={{ background: "#1B2D52" }}>
             <div className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
               <div>
                 <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
@@ -214,7 +216,16 @@ export default function BluePillPage() {
                 </ol>
               </div>
             </div>
-            <Slot label="Demo video" tone="dark" className="aspect-video w-full" />
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">What the room sees / What only you see</p>
+            <video
+              className="aspect-video w-full border"
+              style={{ borderColor: "rgba(251,246,234,0.35)", background: "#0F1B33" }}
+              src="/blue-pill/jonaki/demo.mp4"
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Jonaki demo"
+            />
             <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
               {[
                 "Answered every question put to her from the proposal, and in silent mode suggested answers for the presenters to use",
@@ -229,6 +240,11 @@ export default function BluePillPage() {
             </ol>
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Experiential design · AI product · Live presentation · Creative direction · Real-time interfaces</p>
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
+          </div>
+          <div className="grid gap-6 rounded-[18px] p-6 shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:p-10" style={{ background: "#1B2D52" }}>
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
+            <Slot label="AI work 02" tone="dark" className="aspect-video w-full" />
+          </div>
           </div>
         }
       >
