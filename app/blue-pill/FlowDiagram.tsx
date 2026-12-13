@@ -7,7 +7,7 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
     { y: 96, title: "THE PROPOSAL", tag: "PRESENTERS", tagColor: cream, desc: "Page follows her" },
     { y: 178, title: "THE COCKPIT", tag: "PRESENTERS ONLY", tagColor: red, desc: "Transcript and answers" },
   ];
-  return (
+  const svg = (
     <svg viewBox="0 0 380 260" role="img" aria-label="A presenter says Hello, Jonaki. She wakes, listens to the pitch, and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see" className="w-full">
       <style>{`
         /* One 9-second loop: the greeting appears, Jonaki wakes, then the screens light up in turn. */
@@ -65,5 +65,37 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
         </g>
       ))}
     </svg>
+  );
+
+  // Phone: the same flow stacked vertically, with larger type than the scaled-down SVG allows.
+  const cardStyle = { borderColor: "rgba(251,246,234,0.35)" };
+  return (
+    <div className="w-full">
+      <div className="hidden sm:block">{svg}</div>
+      <div className="flex flex-col items-stretch gap-3 font-sans sm:hidden" role="img" aria-label="A presenter says Hello, Jonaki. Jonaki listens to the pitch and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see">
+        <div className="mx-auto rounded-full px-5 py-2 text-[15px] font-semibold" style={{ background: butter, color: "#0F1B33" }}>“Hello, Jonaki”</div>
+        <div className="mx-auto w-[70%] rounded-md border px-4 py-3 text-center" style={cardStyle}>
+          <div className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: cream }}>The pitch</div>
+          <div className="mt-1 text-[13px] opacity-70" style={{ color: cream }}>Live speech</div>
+        </div>
+        <div className="mx-auto text-center text-[18px] leading-none" style={{ color: butter }}>↓</div>
+        <div className="mx-auto flex flex-col items-center">
+          <div className="h-14 w-14 rounded-full" style={{ background: butter, boxShadow: `0 0 28px 6px rgba(244,211,94,0.35)` }} />
+          <div className="mt-2 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: cream }}>Jonaki</div>
+        </div>
+        <div className="mx-auto text-center text-[18px] leading-none" style={{ color: butter }}>↓</div>
+        {[
+          { title: "The room", desc: "Figures around her", tag: "Client sees", color: butter },
+          { title: "The proposal", desc: "Page follows her", tag: "Presenters", color: cream },
+          { title: "The cockpit", desc: "Transcript and answers", tag: "Presenters only", color: red },
+        ].map((o) => (
+          <div key={o.title} className="rounded-md border px-4 py-3" style={{ borderColor: o.color, opacity: 1 }}>
+            <div className="text-[15px] font-semibold uppercase tracking-[0.12em]" style={{ color: cream }}>{o.title}</div>
+            <div className="mt-1 text-[14px] opacity-80" style={{ color: cream }}>{o.desc}</div>
+            <div className="mt-1 text-[12px] font-semibold uppercase tracking-[0.14em]" style={{ color: o.color }}>{o.tag}</div>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

@@ -193,7 +193,7 @@ export default function BluePillPage() {
         bg={NAVY}
         fg={CREAM}
         accent={BUTTER}
-        bodyClass="text-justify"
+        bodyClass="text-left md:text-justify"
         media={
           <div className="grid gap-10">
             <div className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
