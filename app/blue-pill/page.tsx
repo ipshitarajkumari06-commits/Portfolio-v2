@@ -90,7 +90,7 @@ function PhotoReel({ items }: { items: { src: string; alt: string; cap: string; 
       <style>{`
         @keyframes un-reel { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         .un-reel-track { animation: un-reel 36s linear infinite; }
-        .un-reel:hover .un-reel-track, #un-reel-pause:checked ~ .un-reel .un-reel-track { animation-play-state: paused; }
+        .un-reel:hover .un-reel-track, .un-reel:active .un-reel-track, .un-reel:focus-within .un-reel-track, #un-reel-pause:checked ~ .un-reel .un-reel-track { animation-play-state: paused; }
         .un-frame { transition: transform 400ms ease; }
         .un-reel-progress { animation: un-reel-bar 36s linear infinite; }
         @keyframes un-reel-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }

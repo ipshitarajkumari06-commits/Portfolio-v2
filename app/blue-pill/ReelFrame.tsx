@@ -49,7 +49,7 @@ export default function ReelFrame({
         </span>
       </button>
 
-      {!dup && (
+      {(
         <dialog
           ref={dialog}
           aria-label={alt}
