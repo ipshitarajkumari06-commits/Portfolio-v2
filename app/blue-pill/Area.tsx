@@ -21,6 +21,7 @@ export default function Area({
   pinned = true,
   titleSize = "text-[clamp(4rem,15vw,15rem)]",
   showIndex = true,
+  showCount = true,
   mediaAlign = "end",
   titleClass = "font-serif font-light italic",
   bodyClass = "opacity-80",
@@ -39,6 +40,7 @@ export default function Area({
   pinned?: boolean;
   titleSize?: string;
   showIndex?: boolean;
+  showCount?: boolean;
   mediaAlign?: "start" | "end";
   titleClass?: string;
   bodyClass?: string;
@@ -60,7 +62,7 @@ export default function Area({
         <div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg }}>
           <div className="flex items-baseline justify-between font-sans text-[11px] uppercase tracking-[0.22em]">
             <span className="font-medium opacity-70">{kicker}</span>
-            {showIndex && (
+            {showIndex && showCount && (
               <span className="font-medium opacity-70">
                 {String(index + 1).padStart(2, "0")} — {String(total).padStart(2, "0")}
               </span>

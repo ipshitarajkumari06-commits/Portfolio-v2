@@ -1,0 +1,69 @@
+// The presenter says "Hello, Jonaki", she wakes, listens, and feeds three screens. Only the room is for the client.
+const FONT = "ui-sans-serif, system-ui";
+
+export default function FlowDiagram({ cream, butter, red }: { cream: string; butter: string; red: string }) {
+  const outputs = [
+    { y: 14, title: "THE ROOM", tag: "CLIENT SEES", tagColor: butter, desc: "Figures around her" },
+    { y: 96, title: "THE PROPOSAL", tag: "PRESENTERS", tagColor: cream, desc: "Page follows her" },
+    { y: 178, title: "THE COCKPIT", tag: "PRESENTERS ONLY", tagColor: red, desc: "Transcript and answers" },
+  ];
+  return (
+    <svg viewBox="0 0 380 260" role="img" aria-label="A presenter says Hello, Jonaki. She wakes, listens to the pitch, and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see" className="w-full">
+      <style>{`
+        /* One 9-second loop: the greeting appears, Jonaki wakes, then the screens light up in turn. */
+        .fd-bubble { animation: fd-bubble 9s ease-in-out infinite; }
+        .fd-wake { transform-box: fill-box; transform-origin: center; animation: fd-wake 9s ease-in-out infinite; }
+        .fd-halo { animation: fd-halo 9s ease-in-out infinite; }
+        .fd-ring { transform-box: fill-box; transform-origin: center; animation: fd-ringpulse 9s ease-out infinite; }
+        .fd-line { stroke-dasharray: 1; animation: fd-line 9s ease-in-out infinite; }
+        .fd-out { animation: fd-out 9s ease-in-out infinite; }
+        @keyframes fd-bubble { 0%, 4% { opacity: 0; transform: translateY(4px); } 12%, 26% { opacity: 1; transform: translateY(0); } 34%, 100% { opacity: 0; transform: translateY(-2px); } }
+        @keyframes fd-wake { 0%, 26% { transform: scale(0.85); opacity: 0.55; } 36% { transform: scale(1.25); opacity: 1; } 44%, 100% { transform: scale(1); opacity: 1; } }
+        @keyframes fd-halo { 0%, 26% { opacity: 0.15; } 36%, 100% { opacity: 1; } }
+        @keyframes fd-ringpulse { 0%, 28% { opacity: 0; transform: scale(0.8); } 32% { opacity: 0.9; } 46% { opacity: 0; transform: scale(1.9); } 100% { opacity: 0; } }
+        @keyframes fd-line { 0%, 36% { stroke-dashoffset: 1; } 56%, 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
+        @keyframes fd-out { 0%, 50% { opacity: 0.6; } 56% { opacity: 1; } 68%, 100% { opacity: 0.6; } }
+        @media (prefers-reduced-motion: reduce) { .fd-bubble, .fd-wake, .fd-halo, .fd-ring, .fd-line, .fd-out { animation: none !important; } .fd-bubble, .fd-halo { opacity: 1; } }
+      `}</style>
+      <defs>
+        <radialGradient id="fd-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor={butter} stopOpacity="0.5" />
+          <stop offset="100%" stopColor={butter} stopOpacity="0" />
+        </radialGradient>
+        <marker id="fd-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0 0 L10 5 L0 10 z" fill={butter} />
+        </marker>
+      </defs>
+
+      {/* The greeting */}
+      <g className="fd-bubble">
+        <rect x="8" y="34" width="134" height="30" rx="15" fill={butter} />
+        <path d="M30 63 L 40 73 L 46 63 z" fill={butter} />
+        <text x="75" y="54" textAnchor="middle" fontFamily={FONT} fontSize="11" fontWeight="600" fill="#0F1B33">Hello, Jonaki</text>
+      </g>
+
+      {/* The pitch: the speaker's voice goes in */}
+      <rect x="6" y="104" width="78" height="52" rx="6" fill="none" stroke={cream} strokeOpacity="0.5" strokeWidth="1.2" />
+      <text x="45" y="126" textAnchor="middle" fontFamily={FONT} fontSize="9" letterSpacing="1.5" fill={cream}>THE PITCH</text>
+      <text x="45" y="142" textAnchor="middle" fontFamily={FONT} fontSize="8" letterSpacing="1" fill={cream} fillOpacity="0.6">LIVE SPEECH</text>
+      <path d="M86 130 L 118 130" pathLength={1} fill="none" stroke={butter} strokeWidth="1.5" markerEnd="url(#fd-arrow)" className="fd-line" />
+
+      {/* Jonaki: wakes when called, then listens and answers */}
+      <circle cx="140" cy="130" r="48" fill="url(#fd-glow)" className="fd-halo" />
+      <circle cx="140" cy="130" r="20" fill="none" stroke={butter} strokeOpacity="0.6" className="fd-ring" />
+      <circle cx="140" cy="130" r="18" fill={butter} className="fd-wake" />
+      <text x="140" y="164" textAnchor="middle" fontFamily={FONT} fontSize="9" letterSpacing="2" fill={cream}>JONAKI</text>
+
+      {/* Three outputs, each lit in turn */}
+      {outputs.map((o, i) => (
+        <g key={o.title}>
+          <path d={`M158 130 Q 196 130 214 ${o.y + 28}`} pathLength={1} fill="none" stroke={butter} strokeOpacity="0.8" strokeWidth="1.3" markerEnd="url(#fd-arrow)" className="fd-line" style={{ animationDelay: `${i * 0.25}s` }} />
+          <rect x="218" y={o.y} width="156" height="56" rx="6" fill="none" stroke={o.tagColor} strokeWidth="1.2" className="fd-out" style={{ animationDelay: `${i * 0.6}s` }} />
+          <text x="232" y={o.y + 20} fontFamily={FONT} fontSize="10" letterSpacing="2" fill={cream}>{o.title}</text>
+          <text x="232" y={o.y + 34} fontFamily={FONT} fontSize="8.5" fill={cream} fillOpacity="0.65">{o.desc}</text>
+          <text x="232" y={o.y + 48} fontFamily={FONT} fontSize="8" letterSpacing="1.5" fill={o.tagColor}>{o.tag}</text>
+        </g>
+      ))}
+    </svg>
+  );
+}

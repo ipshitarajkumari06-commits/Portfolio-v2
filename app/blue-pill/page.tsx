@@ -1,3 +1,4 @@
+import FlowDiagram from "./FlowDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Area from "./Area";
@@ -185,27 +186,53 @@ export default function BluePillPage() {
         id="ai-work"
         index={1}
         total={3}
-        title="AI work"
-        kicker="Selected work"
+        pinned={false}
+        title="Thinking Machines"
+        kicker=""
+        showCount={false}
         bg={NAVY}
         fg={CREAM}
         accent={BUTTER}
-        quote="Quote to come."
+        bodyClass="text-justify"
         media={
-          <div className="grid gap-4 md:h-[38vh] md:grid-cols-[1fr_1fr]">
-            <Slot tone="dark" label="AI video or prototype" className="aspect-[9/12] md:aspect-auto md:h-full" />
-            <div className="flex flex-col justify-between border-t pt-4" style={{ borderColor: "rgba(251,246,234,0.35)" }}>
-              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Tools</span>
-              <ul className="divide-y" style={{ borderColor: "rgba(251,246,234,0.2)" }}>
-                {[0, 1, 2].map((n) => (
-                  <li key={n} className="py-3 font-sans text-base">Tool to come</li>
-                ))}
-              </ul>
+          <div className="grid gap-10">
+            <div className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
+              <div>
+                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
+                <h3 className="mt-3 font-serif text-5xl font-normal italic leading-[1] md:text-7xl">Jonaki</h3>
+                <p className="mt-5 font-serif text-xl leading-snug md:text-2xl">An AI co-presenter that turns a client pitch into a live, guided experience.</p>
+              </div>
+              <div className="w-full">
+
+                <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
+
+                <ol className="mt-5 grid gap-4 font-sans text-sm leading-snug sm:grid-cols-3">
+                  <li><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures she shows.</li>
+                  <li><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as she says it.</li>
+                  <li><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and the room read. The client never sees it.</li>
+                </ol>
+              </div>
             </div>
+            <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
+              {[
+                "Answered every question put to her from the proposal",
+                "Minutes updated as figures came in, shared the same day",
+                "Read the room and flagged when interest peaked",
+              ].map((line, i) => (
+                <li key={line} className="flex gap-4 border-t py-5" style={{ borderColor: "rgba(251,246,234,0.2)" }}>
+                  <span className="font-serif text-2xl italic leading-none" style={{ color: BUTTER }}>{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-serif text-lg leading-snug md:text-xl">{line}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Experiential design · AI product · Live presentation · Creative direction · Real-time interfaces</p>
           </div>
         }
       >
-        Copy to come. AI video and prototypes for this area.
+        <p>Jonaki is an AI co-presenter for live client pitches. She answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
+        <p className="mt-4">Used live in a pitch to a luxury brand. In silent mode she listened and suggested answers for the presenters to use. The client moved on to the next stage.</p>
+        <p className="mt-4">The design rests on one presence across every screen, two modes for two kinds of moment, and the human always in control. Voices are consented to and kept private to the presenting team.</p>
+        <p className="mt-4">My role: concept, experience design, creative direction and visual language.</p>
       </Area>
 
       <Area
@@ -213,11 +240,10 @@ export default function BluePillPage() {
         index={2}
         total={3}
         title="Global comms"
-        kicker="Selected work"
+        kicker=""
         bg={BUTTER}
         fg={INK}
         accent={RED}
-        quote="Quote to come."
         media={
           <div className="grid gap-8 md:h-[38vh] md:grid-cols-[1fr_1fr]">
             <div className="flex flex-col justify-between border-t-2 pt-4" style={{ borderColor: INK }}>
