@@ -140,10 +140,10 @@ function Card({
   });
   const [visible, setVisible] = useState(false);
   useMotionValueEvent(progress, "change", (p) => setVisible(p > 0.76));
-
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
     <motion.div
+      data-card={index}
       className="pointer-events-auto isolate relative flex shrink-0 flex-col items-center"
       style={{ width: `min(${CARD_W_VW}vw, calc(${CARD_H} * 0.565))`, x, scale, opacity, y: arch, rotateY, z, transformStyle: "preserve-3d" }}
     >
@@ -156,8 +156,10 @@ function Card({
         style={{ opacity: glow }}
       />
       <motion.div className="w-full" style={{ boxShadow: shadow, borderRadius: "18px" }}>
+        {/* The gallery's click handler decides which card was clicked, so the link itself never navigates. */}
         <Link
           href={project.href}
+          onClick={(e) => e.preventDefault()}
           tabIndex={visible ? 0 : -1}
           aria-hidden={!visible}
           className="group flex w-full flex-col bg-[#F3EDE0] p-3 outline-none transition-transform duration-500 hover:-translate-y-1 focus-visible:ring-2 focus-visible:ring-[#F3EDE0] focus-visible:ring-offset-4 focus-visible:ring-offset-[#6B1E2E]"
@@ -224,7 +226,29 @@ function Portal({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-function Gallery({ progress, finalIdx }: { progress: MotionValue<number>; finalIdx: MotionValue<number> }) {
+function Gallery({
+  progress,
+  finalIdx,
+  onBringForward,
+}: {
+  progress: MotionValue<number>;
+  finalIdx: MotionValue<number>;
+  onBringForward: (index: number) => void;
+}) {
+  // Picks the card under the pointer by its drawn box, not by the browser's hit test (which can pick a card behind it).
+  // The card nearest the pointer wins. The centred card opens its case; any other card is brought to the centre.
+  const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const hits = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("[data-card]"))
+      .map((el) => ({ index: Number(el.dataset.card), r: el.getBoundingClientRect() }))
+      .filter(({ r }) => e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom);
+    if (hits.length === 0) return;
+    e.preventDefault();
+    hits.sort((a, b) => Math.abs(e.clientX - (a.r.left + a.r.width / 2)) - Math.abs(e.clientX - (b.r.left + b.r.width / 2)));
+    const { index, r } = hits[0];
+    const centred = Math.abs(r.left + r.width / 2 - window.innerWidth / 2) < r.width * 0.25;
+    if (centred) window.location.assign(PROJECTS[index].href);
+    else onBringForward(index);
+  };
   // Distance between neighbouring cards in px, kept in sync with the window size.
   const radius = useMotionValue(0);
   useLayoutEffect(() => {
@@ -252,7 +276,7 @@ function Gallery({ progress, finalIdx }: { progress: MotionValue<number>; finalI
         Selected work
         <span className="mt-2 block">Creative director</span>
       </motion.h2>
-      <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }}>
+      <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }} onClickCapture={handleClick}>
         {PROJECTS.map((project, i) => (
           <Card key={project.href} project={project} index={i} progress={progress} radius={radius} finalIdx={finalIdx} />
         ))}
@@ -327,6 +351,23 @@ export default function ScrollRings() {
   const handoff = useTransform([smoothProgress, orbReleased, autoP], ([p, r, a]: number[]) => (r && a < 0 ? clampUnit(p * SPAN_VH - GLIDE_END_VH) : 0));
   // Which concept is in focus, as a continuous position (0 = Elle, 1 = the next one, ...).
   const conceptPos = useTransform(smoothProgress, (p) => Math.min(Math.max(p * SPAN_VH - (GLIDE_END_VH + 1), 0), CONCEPT_COUNT - 1));
+  // Scrolls the glide so card j comes to the centre, without finishing the two rounds. It takes the next pass
+  // over card j, at its resting point, so the reader can keep exploring from there.
+  const bringForward = (j: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const fi = finalIdx.get();
+    const steps = N * LAPS + fi;
+    const cur = travelPos(smoothProgress.get() / DRUM_SHARE, fi);
+    let k = Math.ceil(cur - 0.25);
+    while ((((k - j) % N) + N) % N !== 0) k++;
+    const target = k + 0.25;
+    if (target >= steps) return;
+    const drumT = FOCUS_HOLD + (target / steps) * TRAVEL_SPAN;
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    window.scrollTo({ top: top + drumT * DRUM_SHARE * range, behavior: "smooth" });
+  };
   const galleryFade = useTransform(handoff, (h) => 1 - clampUnit(h / 0.12));
   // The selected-work cards stay hidden through the opening headline and the orb, and fade in as the gallery opens.
   const galleryIn = useTransform(drumProgress, [0.66, 0.74], [0, 1], { clamp: true });
@@ -340,6 +381,8 @@ export default function ScrollRings() {
     sync(handoff.get());
     return handoff.on("change", sync);
   }, [handoff]);
+  // A fully faded gallery is also hidden (visibility), so its invisible cards can't take clicks meant for a concept panel.
+  const galleryVisibility = useTransform(galleryOpacity, (o) => (o <= 0.01 ? "hidden" : "visible"));
   // Where the glide stops: the card the reader came from, or the first card.
   const finalIdx = useMotionValue(0);
   const [landIdx, setLandIdx] = useState(0);
@@ -747,8 +790,8 @@ export default function ScrollRings() {
 
         <Portal progress={drumProgress} />
         <div className="absolute inset-0" inert={galleryInert}>
-          <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity }}>
-            <Gallery progress={drumProgress} finalIdx={finalIdx} />
+          <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity, visibility: galleryVisibility }}>
+            <Gallery progress={drumProgress} finalIdx={finalIdx} onBringForward={bringForward} />
           </motion.div>
         </div>
         <ConceptHandoff h={handoff} pos={conceptPos} project={PROJECTS[landIdx]} concepts={concepts} />
