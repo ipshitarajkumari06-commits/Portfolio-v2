@@ -9,7 +9,7 @@ const CYAN = "#5CE1E6";
 
 // A glass dashboard: a translucent frame with cyan-cornered panels. Selecting a panel opens its content
 // in the frame below; selecting it again closes it.
-export default function AiCardFan({ cards, heading }: { cards: FanCard[]; heading: string }) {
+export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanCard[]; heading: string; skills?: string[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const selected = cards.find((c) => c.id === open);
 
@@ -51,7 +51,7 @@ export default function AiCardFan({ cards, heading }: { cards: FanCard[]; headin
               type="button"
               aria-pressed={active}
               onClick={() => setOpen(active ? null : c.id)}
-              className={`group relative flex min-h-[150px] w-[72%] shrink-0 snap-start flex-col p-5 sm:w-auto ${i < 2 ? "sm:col-span-3 sm:min-h-[200px]" : "sm:col-span-2"} text-left font-sans transition duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2`}
+              className={`group relative flex min-h-[150px] w-[72%] shrink-0 snap-start flex-col p-5 sm:w-auto sm:col-span-3 sm:min-h-[200px] text-left font-sans transition duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2`}
               style={{
                 background: active ? "rgba(92,225,230,0.16)" : "rgba(92,225,230,0.06)",
                 border: `1px solid ${CYAN}${active ? "" : "55"}`,
@@ -66,11 +66,21 @@ export default function AiCardFan({ cards, heading }: { cards: FanCard[]; headin
                 <span key={pos} aria-hidden="true" className={`absolute h-3 w-3 ${pos}`} style={{ borderColor: CYAN }} />
               ))}
               <span className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: CYAN }}><span>{c.tag}</span><span className="whitespace-nowrap opacity-60">{String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}</span></span>
-              <span className={`mt-auto font-serif italic leading-snug ${i < 2 ? "text-3xl" : "text-xl"}`}>{c.title}</span>
+              <span className={`mt-auto font-serif italic leading-snug text-2xl`}>{c.title}</span>
             </button>
           );
         })}
       </div>
+
+      {skills.length > 0 && (
+        <div className="relative mt-6 flex flex-wrap gap-2 border-t pt-5" style={{ borderColor: "rgba(92,225,230,0.25)" }}>
+          {skills.map((k) => (
+            <span key={k} className="rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em]" style={{ borderColor: "rgba(92,225,230,0.45)", color: CYAN }}>
+              {k}
+            </span>
+          ))}
+        </div>
+      )}
 
       <AnimatePresence mode="wait">
         {selected && (
