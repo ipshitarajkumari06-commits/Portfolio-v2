@@ -30,8 +30,8 @@ export const collinsAerospace = {
         label: "The inauguration",
         value: "Igniting Limitless Possibilities",
         paragraphs: [
-          "The leadership's vision for the company became the theme. The backdrop, drawn from the same mark, rendered that vision in Collins's brand palette.",
-          "Its rings layered across most of the design, with red flights tracing their curves. Beneath them, lines swept from left to right, and a scarlet block curved along the bottom as the horizon. Together, the rings and lines turned that vision into a picture.",
+          "The leadership's vision for the company became the theme. The stage design, drawn from the same mark, rendered that vision in Collins's brand palette.",
+          "Its rings layered across most of the design, with red flights tracing their curves. Beneath them, lines swept from left to right, and a scarlet block curved along the bottom as the horizon. Together, the circles and lines turned that vision into a picture.",
           "The cityscape, with its landmarks, lined the side panels. The arcs ran off the edge of the frame, and the message went with them: Collins was igniting limitless possibilities in India.",
         ],
         image: {
@@ -48,7 +48,7 @@ export const collinsAerospace = {
   decisionOne: {
     label: "Arrival, door by door",
     paragraphs: [
-      "Each route had its own entrance. Employees began in the Site 4 cafeteria. The Chief Minister and Deputy Chief Minister had a gate and lounge of their own. VIPs had a drop-off point and a holding area. General guests and media shared a branded arch, then separated at the desk.",
+      "Each route had its own door. Employees began in the Site 4 cafeteria. The Chief Minister and Deputy Chief Minister had a gate and lounge of their own. VIPs had a drop-off point and a holding area. General guests and media shared one branded arch, then separated at the desk.",
       "Guests confirmed on an RSVP microsite and received a QR code by email or WhatsApp. At the registration desk, the code was exchanged for a name badge, and its access details set the areas each guest could enter.",
     ],
     routes: [

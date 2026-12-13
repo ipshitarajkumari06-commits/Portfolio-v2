@@ -38,9 +38,9 @@ export const mcapsStart = {
     label: "Three cities, unified",
     paragraphs: [
       "The first beat was a Laughter Reset. As giggles rippled across Gurugram, Mumbai and Bengaluru, the three cities began to echo as one.",
-      "Video and audio linked all three cities live, and a shared clock sharpened the competition.",
+      "Video and audio linked all three cities live, and a common clock sharpened the competition.",
       "Team spirit came from 45 minutes of team building: three 15-minute rounds, a round per pillar, all linked by the Greatness Machine, a chain reaction in which each team built a section and one action set off the next, until the final bell rang.",
-      "No round could be finished alone, so the cities kept pace together and turned the event into one shared celebration.",
+      "No round could be finished alone, so the cities kept pace together and turned the event into a single celebration.",
     ],
     image: {
       src: "/images/mcaps-start/greatness-machine-chain.webp",
@@ -51,7 +51,7 @@ export const mcapsStart = {
     },
     evidence: [
       "Every 90 minutes, a takeover put one city in the lead. That city set a surprise round, and the other two had 60 seconds to answer it.",
-      "A memory chain passed from hand to hand across all three, adding a link to what the others had built. A shared cheer lent each city its own word.",
+      "A memory chain passed from hand to hand across all three, adding a link to what the others had built. A cheer lent each city its own word.",
       "The event closed with a balloon the whole room worked to keep airborne. A new rule came every 30 to 45 seconds, so it stayed up only while hands kept reaching for it.",
     ],
     tradeOff:

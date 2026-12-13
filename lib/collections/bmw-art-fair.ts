@@ -54,7 +54,7 @@ export const bmwArtFair = {
   ],
 
   participation: [
-    "The lounge turned the display inside out. Visitors stopped admiring the concept car and started working from it, tracing its curves, then answering them with marks of their own.",
+    "The lounge turned the display inside out. Visitors stopped admiring the concept car and started working from it, tracing its silhouette, then answering it with marks of their own.",
   ],
   participationClose: "Guests walked out holding a Speedtop of their own, its lines redrawn by hand, customised and screen-printed.",
   participationImageLabels: [

@@ -103,7 +103,7 @@ export const tataOneWorld = {
     label: "The programme, on the ground",
     paragraphs: [
       "The welcome began at the airport, with royal guards leading guests to Tata cars. At the palace, Ghoomar dancers swirled while dhol beats rolled through the entrance.",
-      "Three days, three sub-themes: Collaborate, Connect and Celebrate. Each sat inside One World and took on the F.I.R.E. theme, so every activity followed the same idea.",
+      "Three days, three sub-themes: Collaborate, Connect and Celebrate. Each sat inside One World and took on the F.I.R.E. idea, so every activity pointed the same way.",
       "Collaborate opened with team building. Kite flying, a sport India celebrates, rewards skill: reading the wind and flying alongside others. Teams of 20 to 25 designed, named and flew their own kites, each carrying a note on what ignited them to be exceptional.",
       "All 350 guests also took on The Last Sword of Maharana Pratap: they set out through five challenge zones to recover a lost sword.",
       "Under Connect, The Royal Runway gave people room to express their creative selves while connecting with others. For a day, teams became stylists, models and designers, haggling at a bazaar on a fictitious budget.",
@@ -111,7 +111,7 @@ export const tataOneWorld = {
       "Celebrate closed the programme with a first-ever gala night, one that put the fleet at its centre. Gala nights tend to run on fun, food, drinks and music. This one added a decorated commercial vehicle that led a baraat up to the Fairmont entry, and the awards followed. The fleet became the highlight and suited the distributor audience.",
       "The gala was built to help distributors find their own voice and go further than before.",
       { text: "Every sub-theme had a moment on the ground.", emphasis: true },
-      "The theme then took to the sky. Over the palace, drones lit up in turn, spelling out ONE WORLD, TATA MOTORS, Better Always and F.I.R.E.",
+      "The idea then took to the sky. Over the palace, drones lit up in turn, spelling out ONE WORLD, TATA MOTORS, Better Always and F.I.R.E.",
     ],
     formations: {
       src: "/images/tata-one-world/fire-drone-formations.webp",
