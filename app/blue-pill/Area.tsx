@@ -1,0 +1,89 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+
+// One area of work as a full-screen spread. On desktop it pins while you scroll: the block wipes in,
+// the outlined numeral and title move at different speeds, and the photos rise past the title.
+// On phones and for reduced motion it is a plain, unpinned section, so nothing is clipped.
+export default function Area({
+  id,
+  index,
+  total,
+  title,
+  kicker,
+  bg,
+  fg,
+  accent,
+  quote,
+  children,
+  media,
+  pinned = true,
+}: {
+  id: string;
+  index: number;
+  total: number;
+  title: string;
+  kicker: string;
+  bg: string;
+  fg: string;
+  accent: string;
+  quote: string;
+  children: ReactNode;
+  media: ReactNode;
+  pinned?: boolean;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+
+  const wipe = useTransform(scrollYProgress, [0, 0.35], ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
+  const numeralX = useTransform(scrollYProgress, [0.2, 1], ["6%", "-10%"]);
+  const titleX = useTransform(scrollYProgress, [0.2, 1], ["-4%", "6%"]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], [70, -70]);
+
+  return (
+    <section id={id} ref={ref} className={pinned ? "relative md:h-[170vh]" : "relative"}>
+      <div className={`relative min-h-screen overflow-hidden ${pinned ? "md:sticky md:top-0 md:h-screen" : "md:h-screen"}`}>
+        <motion.div className="absolute inset-0" style={{ background: bg, clipPath: reduce || !pinned ? undefined : wipe }} />
+
+        <div className="relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:h-full md:py-20" style={{ color: fg }}>
+          <div className="flex items-baseline justify-between font-sans text-[11px] uppercase tracking-[0.22em]">
+            <span className="font-medium opacity-70">{kicker}</span>
+            <span className="font-medium opacity-70">
+              {String(index + 1).padStart(2, "0")} — {String(total).padStart(2, "0")}
+            </span>
+          </div>
+
+          <div className="relative flex items-center">
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden overflow-hidden md:block">
+              <motion.span
+                style={{ x: reduce ? "0%" : numeralX, color: "transparent", WebkitTextStroke: `1.5px ${accent}` }}
+                className="absolute left-0 top-1/2 -translate-y-1/2 select-none font-sans text-[clamp(14rem,40vw,38rem)] font-black leading-none"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </motion.span>
+            </div>
+            <motion.h2
+              style={{ x: reduce ? "0%" : titleX }}
+              className="relative z-10 font-serif text-[clamp(4rem,15vw,15rem)] font-light italic leading-[0.9] tracking-[-0.02em]"
+            >
+              {title}
+            </motion.h2>
+          </div>
+
+          <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
+            <div className="min-w-0 max-w-sm">
+              <span className="mb-5 block h-px w-16" style={{ background: accent }} />
+              <p className="font-serif text-2xl italic leading-snug md:text-3xl">{quote}</p>
+              <p className="mt-6 font-sans text-base leading-relaxed opacity-80">{children}</p>
+            </div>
+            <motion.div style={{ y: reduce ? 0 : mediaY }} className="relative z-0 min-w-0 md:-mt-[9vh]">
+              {media}
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

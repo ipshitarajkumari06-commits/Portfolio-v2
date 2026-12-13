@@ -1,0 +1,167 @@
+"use client";
+
+import { useRef, type ReactNode } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
+
+// One continuous scroll move. The corridor sits full-screen underneath; a keyhole window shows it,
+// grows until it fills the screen, the camera pushes through the far doorway into the cloud,
+// and a dark keyhole in the cloud opens onto the page.
+
+// Keyhole geometry in the corridor's own 1080x1920 coordinates.
+const KEY_HEAD = { cx: 540, cy: 880, r: 170 };
+const KEY_STEM = "M470 1000 L610 1000 L680 1400 L400 1400 Z";
+const RIM_HEAD = { cx: 540, cy: 880, r: 194 };
+const RIM_STEM = "M446 1000 L634 1000 L706 1424 L374 1424 Z";
+const KEY_ORIGIN = "540px 1055px";
+// Far doorway of the corridor, where the cloud sits.
+const DOOR = { x: 466, y: 785, w: 149, h: 269 };
+// Centre of the doorway cloud in corridor.jpg (measured), so the zoom stays locked to it.
+const CLOUD_X = 535;
+const CLOUD_Y = 890;
+
+export default function KeyholeIntro({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+
+  const ringsScale = useTransform(p, [0, 0.3, 0.9], [1, 1.12, 2.4]);
+  const keyScale = useTransform(p, [0, 0.3, 0.45], [1, 1.4, 12]);
+  const keyStyle = { scale: keyScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
+  const pushScale = useTransform(p, [0.3, 0.6, 0.84], [1, 6, 14]);
+  const stageBlur = useTransform(p, [0.6, 0.84], [0, 2]);
+  const stageFilter = useTransform(stageBlur, (b) => `blur(${b}px)`);
+  // The corridor is an HTML layer, so its zoom origin is a percentage: the doorway cloud at 50% / 46.6% (cloud centre in corridor.jpg, 540px / 895px of 1080x1920).
+  const corridorStyle = { scale: pushScale, transformOrigin: "50% 46.6%" } as const;
+  const stageStyle = { filter: stageFilter } as const;
+  // The cloud softens as the camera nears it, so it turns to mist rather than a hard-edged photo.
+  const cloudBlurPx = useTransform(p, [0.6, 0.84], [0, 2.5]);
+  // Late in the scroll the cloud swells, darkens and blurs into smoke.
+  const smokeOpacity = useTransform(p, [0.6, 0.84], [0, 0.45]);
+  const cloudBlur = useTransform(cloudBlurPx, (b) => `blur(${b}px)`);
+  // The keyhole in the smoke zooms open onto the UN section, the same way the first keyhole opened the corridor.
+  // Hidden until the stage covers the screen, so the rings show through at the start.
+  const childrenOpacity = useTransform(p, [0.83, 0.84], [0, 1]);
+  // The UN page is at full size underneath from the start, so the keyhole window shows it at its true framing,
+  // the same way the corridor showed through the first keyhole.
+  const childrenStyle = { opacity: childrenOpacity } as const;
+  const holeScale = useTransform(p, [0.84, 0.86, 0.98], [0, 1, 14]);
+  const holeStyle = { scale: holeScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
+  const titleOpacity = useTransform(p, [0, 0.2, 0.27], [1, 1, 0]);
+
+  return (
+    <div ref={ref} className="relative h-[400vh]">
+      <div className="sticky top-0 h-screen overflow-hidden bg-[#08050F]">
+        {/* Concentric rings, behind everything */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <motion.div
+            style={{ scale: ringsScale }}
+            className="absolute h-[200vmax] w-[200vmax] rounded-full"
+          >
+            {/* Gentle breathing pulse, so the rings stay alive while the page sits still */}
+            <motion.div
+              animate={{ scale: [1, 1.035, 1] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+              className="h-full w-full rounded-full"
+              style={{
+                background: "repeating-radial-gradient(circle at 50% 50%, #1E1538 0 34px, #0A0614 34px 68px)",
+              }}
+            />
+          </motion.div>
+        </div>
+
+        {/* The page sits under the stage and shows through the keyhole window */}
+        <motion.div style={childrenStyle} className="absolute inset-0">{children}</motion.div>
+
+        {/* The stage: corridor, keyhole window, cloud doorway. Same framing as the full-screen image. */}
+        <svg
+          viewBox="0 0 1080 1920"
+          preserveAspectRatio="xMidYMid slice"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <mask id="kh-window" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+              <rect width="1080" height="1920" fill="black" />
+              <motion.g style={keyStyle}>
+                <circle cx={KEY_HEAD.cx} cy={KEY_HEAD.cy} r={KEY_HEAD.r} fill="white" />
+                <path d={KEY_STEM} fill="white" />
+              </motion.g>
+            </mask>
+            <mask id="un-window" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
+              <rect width="1080" height="1920" fill="white" />
+              <filter id="un-feather" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
+              <motion.g style={holeStyle} filter="url(#un-feather)">
+                <circle cx={KEY_HEAD.cx} cy={KEY_HEAD.cy} r={KEY_HEAD.r} fill="black" />
+                <path d={KEY_STEM} fill="black" />
+              </motion.g>
+            </mask>
+            <radialGradient id="cloud-fade" cx="50%" cy="50%" r="50%">
+              <stop offset="0.25" stopColor="#fff" />
+              <stop offset="1" stopColor="#000" />
+            </radialGradient>
+            <mask id="cloud-mask" maskUnits="userSpaceOnUse" x={DOOR.x} y={DOOR.y} width={DOOR.w} height={DOOR.h}>
+              <rect x={DOOR.x} y={DOOR.y} width={DOOR.w} height={DOOR.h} fill="url(#cloud-fade)" />
+            </mask>
+          </defs>
+
+          <g mask="url(#un-window)">
+          <motion.g style={stageStyle}>
+            {/* Dark rim around the keyhole, under the window */}
+            <motion.g style={keyStyle} fill="#05030A">
+              <circle cx={RIM_HEAD.cx} cy={RIM_HEAD.cy} r={RIM_HEAD.r} />
+              <path d={RIM_STEM} />
+            </motion.g>
+
+            {/* The corridor, full-frame, seen through the keyhole window */}
+            <g mask="url(#kh-window)">
+              <foreignObject x="0" y="0" width="1080" height="1920">
+                <motion.div style={{ ...corridorStyle, width: "100%", height: "100%" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/blue-pill/corridor.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                </motion.div>
+              </foreignObject>
+            </g>
+
+            {/* The cloud, sitting in the far doorway */}
+            {/* Smoke: darkens the whole doorway view as the camera moves into the cloud */}
+            <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: smokeOpacity }} />
+          </motion.g>
+          </g>
+
+        </svg>
+
+
+        {/* Title above the keyhole */}
+        <motion.div
+          style={{ opacity: titleOpacity }}
+          className="pointer-events-none absolute inset-x-0 top-[9vh] flex flex-col items-center text-center"
+        >
+          <span className="font-sans text-[clamp(0.8rem,1.4vw,1.1rem)] font-black uppercase tracking-[0.4em] text-[#EDEAF5]">
+            Beyond
+          </span>
+          <span
+            className="font-serif font-black italic leading-[0.85] text-[clamp(3.5rem,10vw,10rem)] tracking-[-0.03em]"
+            style={{
+              backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #E4E8F4 48%, #9AA3C4 52%, #FFFFFF 100%)",
+              WebkitBackgroundClip: "text",
+              backgroundClip: "text",
+              color: "transparent",
+              filter: "drop-shadow(0 4px 18px rgba(20,10,40,0.6))",
+            }}
+          >
+            experiential
+          </span>
+        </motion.div>
+
+        <motion.span
+          style={{ opacity: titleOpacity }}
+          className="pointer-events-none absolute inset-x-0 bottom-10 text-center font-sans text-[13px] font-bold italic text-[#EDEAF5]"
+        >
+          Scroll
+        </motion.span>
+
+      </div>
+    </div>
+  );
+}
