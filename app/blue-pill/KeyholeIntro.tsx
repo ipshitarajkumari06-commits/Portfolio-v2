@@ -50,6 +50,8 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const holeScale = useTransform(p, [0.84, 0.86, 0.98], [0, 1, 14]);
   const holeStyle = { scale: holeScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
   const titleOpacity = useTransform(p, [0, 0.2, 0.27], [1, 1, 0]);
+  // Soft focus on the doorway cloud while the keyhole is the picture; it clears as the camera moves in.
+  const doorBlur = useTransform(p, [0, 0.2, 0.36], [1, 1, 0]);
 
   return (
     <div ref={ref} className="relative h-[400vh]">
@@ -128,9 +130,26 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             {/* The corridor, full-frame, seen through the keyhole window */}
             <g mask="url(#kh-window)">
               <foreignObject x="0" y="0" width="1080" height="1920">
-                <motion.div style={{ ...corridorStyle, width: "100%", height: "100%" }}>
+                <motion.div style={{ ...corridorStyle, width: "100%", height: "100%", position: "relative" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/blue-pill/corridor.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                  {/* Soft-focus the doorway cloud: a blurred patch over it, feathered at the edges */}
+                  <motion.div
+                    aria-hidden
+                    style={{
+                      opacity: doorBlur,
+                      position: "absolute",
+                      left: `${(CLOUD_X / 1080) * 100}%`,
+                      top: `${(CLOUD_Y / 1920) * 100}%`,
+                      width: "30%",
+                      height: "18%",
+                      transform: "translate(-50%, -50%)",
+                      backdropFilter: "blur(7px)",
+                      WebkitBackdropFilter: "blur(7px)",
+                      maskImage: "radial-gradient(closest-side, #000 35%, transparent 100%)",
+                      WebkitMaskImage: "radial-gradient(closest-side, #000 35%, transparent 100%)",
+                    }}
+                  />
                 </motion.div>
               </foreignObject>
             </g>
@@ -155,9 +174,9 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             Beyond
           </span>
           <span
-            className="font-serif font-black italic leading-[0.85] text-[clamp(3.5rem,10vw,10rem)] tracking-[-0.03em]"
+            className="inline-block px-[0.06em] py-[0.14em] font-serif font-black italic leading-[1] text-[clamp(3.5rem,10vw,10rem)] tracking-[-0.03em]"
             style={{
-              backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #E4E8F4 48%, #9AA3C4 52%, #FFFFFF 100%)",
+              backgroundImage: "linear-gradient(180deg, #FFFFFF 0%, #E4E8F4 45%, #B3BBD8 62%, #FFFFFF 100%)",
               WebkitBackgroundClip: "text",
               backgroundClip: "text",
               color: "transparent",
