@@ -3,7 +3,6 @@ import WorkflowDiagram from "./WorkflowDiagram";
 import AiCardFan from "./AiCardFan";
 import MachineBackdrop from "./MachineBackdrop";
 import type { Metadata } from "next";
-import Link from "next/link";
 import Area from "./Area";
 import UNTabs from "./UNTabs";
 import KeyholeIntro from "./KeyholeIntro";
@@ -190,6 +189,7 @@ export default function BluePillPage() {
         index={1}
         total={3}
         pinned={false}
+        bleedUp
         showIndex={false}
         title="Thinking with Machines"
         kicker=""
@@ -199,7 +199,6 @@ export default function BluePillPage() {
         accent="#5CE1E6"
         titleClass="font-sans font-light uppercase tracking-[0.06em]"
         titleSize="text-[clamp(2rem,6vw,5rem)]"
-                iris
         mediaFull
         media={
           <div className="relative isolate">
@@ -335,41 +334,9 @@ export default function BluePillPage() {
       >
       </Area>
 
-      <Area
-        id="global-communication"
-        index={2}
-        total={3}
-        title="Global comms"
-        kicker=""
-        bg={BUTTER}
-        fg={INK}
-        accent={RED}
-        media={
-          <div className="grid gap-8 md:h-[38vh] md:grid-cols-[1fr_1fr]">
-            <div className="flex flex-col justify-between border-t-2 pt-4" style={{ borderColor: INK }}>
-              <span className="font-sans text-[clamp(4rem,8vw,7rem)] font-black leading-none">00</span>
-              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] opacity-70">Countries worked in</span>
-            </div>
-            <ul className="divide-y self-end" style={{ borderColor: "rgba(15,27,51,0.25)" }}>
-              {[0, 1, 2, 3].map((n) => (
-                <li key={n} className="py-3 font-serif text-xl font-light">City or country to come</li>
-              ))}
-            </ul>
-          </div>
-        }
-      >
-        Copy to come. Places and campaigns for this area.
-      </Area>
-
-      <footer className="px-6 py-24 sm:px-12" style={{ background: CREAM }}>
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 border-t pt-8" style={{ borderColor: INK }}>
-          <Link href="/" className="font-sans text-[15px] font-bold uppercase tracking-[0.14em] underline underline-offset-4">
-            Back to the home page
-          </Link>
-          <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] opacity-60">Ipshita Rajkumari</span>
-        </div>
-      </footer>
-      <BackPrompt question="Back to the home page, or on to the selected work?" back="/" next="/#selected-work" />
+      <div className="px-6 pb-24 pt-16 sm:px-12 md:pt-24" style={{ background: "#000000", color: "#F3EDE0" }}>
+        <BackPrompt question="Red Pill?" back="/#selected-work" next="/#concepts" redPill />
+      </div>
     </main>
   );
 }

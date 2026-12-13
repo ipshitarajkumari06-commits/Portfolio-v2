@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 // One area of work as a full-screen spread. On desktop it pins while you scroll: the block wipes in,
 // the outlined numeral and title move at different speeds, and the photos rise past the title.
@@ -27,6 +27,9 @@ export default function Area({
   bodyClass = "opacity-80",
   iris = false,
   mediaFull = false,
+  revealAtTop = false,
+  riseIn = false,
+  bleedUp = false,
 }: {
   id: string;
   index: number;
@@ -48,10 +51,20 @@ export default function Area({
   bodyClass?: string;
   iris?: boolean;
   mediaFull?: boolean;
+  revealAtTop?: boolean;
+  // Sections that rise into place as they enter, the way the homepage sections do: no overlay, no colour blend.
+  riseIn?: boolean;
+  // The section's colour bleeds up from its top edge over the section above, revealing it.
+  bleedUp?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  // revealAtTop sections open only once their top clears the fixed nav, so the previous section never shows through and the header is never hidden under the nav.
+  const { scrollYProgress } = useScroll({ target: ref, offset: bleedUp ? ["start end", "start start"] : riseIn ? ["start end", "start 0.3"] : revealAtTop ? ["start 130px", "end start"] : ["start end", "end start"] });
+  const riseY = useTransform(scrollYProgress, [0, 0.35], [90, 0]);
+  // A spring eases the bleed so it glides in rather than tracking every scroll tick.
+  const bleedSpring = useSpring(scrollYProgress, { stiffness: 90, damping: 26, restDelta: 0.0005 });
+  const bleedClip = useTransform(bleedSpring, [0, 1], ["inset(100% 0% 0% 0%)", "inset(0% 0% 0% 0%)"]);
 
   const wipe = useTransform(scrollYProgress, [0, 0.35], ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
   const numeralX = useTransform(scrollYProgress, [0.2, 1], ["6%", "-10%"]);
@@ -65,13 +78,16 @@ export default function Area({
 
   return (
     <section id={id} ref={ref} className={pinned ? "relative md:h-[170vh]" : "relative"}>
+      {bleedUp && !reduce && (
+        <motion.div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-full z-0 h-screen" style={{ background: bg, clipPath: bleedClip }} />
+      )}
       <div className={`relative min-h-screen overflow-hidden ${pinned ? "md:sticky md:top-0 md:h-screen" : ""}`}>
         <motion.div
           className="absolute inset-0"
-          style={{ background: bg, clipPath: reduce ? undefined : iris ? irisClip : !pinned ? undefined : wipe }}
+          style={{ background: bg, clipPath: reduce || riseIn ? undefined : iris ? irisClip : !pinned ? undefined : wipe }}
         />
 
-        <div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg, opacity: iris && !reduce ? contentOpacity : 1 }}>
+        <motion.div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg, opacity: (iris || riseIn) && !reduce ? contentOpacity : 1, y: riseIn && !reduce ? riseY : 0 }}>
           <div className="flex items-baseline justify-between font-sans text-[11px] uppercase tracking-[0.22em]">
             <span className="font-medium opacity-70">{kicker}</span>
             {showIndex && showCount && (
@@ -110,7 +126,7 @@ export default function Area({
               {media}
             </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

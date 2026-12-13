@@ -13,9 +13,18 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
   const [open, setOpen] = useState<string | null>(null);
   const selected = cards.find((c) => c.id === open);
 
+  // Closing a case returns the reader to the top of this dashboard, inside the AI section.
+  function closeCase() {
+    // Move to the dashboard top first, so the collapse happens out of view of the next section.
+    const root = document.getElementById("ai-dashboard");
+    if (root) root.scrollIntoView({ behavior: "auto", block: "start" });
+    setOpen(null);
+  }
+
   return (
     <div
-      className="relative overflow-hidden rounded-2xl p-5 sm:p-8"
+      id="ai-dashboard"
+      className="scroll-mt-40 relative overflow-hidden rounded-2xl p-5 sm:p-8"
       style={{
         background: "linear-gradient(180deg, rgba(14,38,56,0.42), rgba(8,20,32,0.55))",
         border: `1px solid rgba(92,225,230,0.45)`,
@@ -50,7 +59,7 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
               key={c.id}
               type="button"
               aria-pressed={active}
-              onClick={() => setOpen(active ? null : c.id)}
+              onClick={() => (active ? closeCase() : setOpen(c.id))}
               className={`group relative flex min-h-[150px] w-[72%] shrink-0 snap-start flex-col p-5 sm:w-auto sm:col-span-3 sm:min-h-[200px] text-left font-sans transition duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2`}
               style={{
                 background: active ? "rgba(92,225,230,0.16)" : "rgba(92,225,230,0.06)",
@@ -93,7 +102,7 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
             className="relative mt-8 grid gap-6"
           >
             {selected.content}
-            <button type="button" onClick={() => setOpen(null)} className="justify-self-start font-sans text-sm underline underline-offset-4" style={{ color: CYAN }}>
+            <button type="button" onClick={closeCase} className="justify-self-start font-sans text-sm underline underline-offset-4" style={{ color: CYAN }}>
               Close
             </button>
           </motion.div>
