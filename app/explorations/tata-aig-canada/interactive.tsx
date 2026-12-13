@@ -143,14 +143,20 @@ export function SpotCard({ children, className = "" }: { children: ReactNode; cl
 }
 
 // Headline words rise in one after another on load. Reduced motion shows the words at once.
+// The keyframes live outside the heading (see RevealStyles), so the heading holds only text.
+export function RevealStyles() {
+  return (
+    <style>{`
+      @keyframes word-in { from { opacity: 0; transform: translateY(40%) } to { opacity: 1; transform: none } }
+      @media (prefers-reduced-motion: reduce) { .word-in { animation: none !important; opacity: 1 !important; transform: none !important } }
+    `}</style>
+  );
+}
+
 export function RevealWords({ text }: { text: string }) {
   const words = text.split(" ");
   return (
     <>
-      <style>{`
-        @keyframes word-in { from { opacity: 0; transform: translateY(40%) } to { opacity: 1; transform: none } }
-        @media (prefers-reduced-motion: reduce) { .word-in { animation: none !important; opacity: 1 !important; transform: none !important } }
-      `}</style>
       {words.map((w, i) => (
         <span key={i}>
           <span

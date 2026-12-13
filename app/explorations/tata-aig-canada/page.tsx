@@ -7,7 +7,7 @@ import Kicker from "@/components/typography/Kicker";
 import Reveal from "@/components/motion/Reveal";
 import BackPrompt from "@/components/collections/BackPrompt";
 import { tataAigCanada as c } from "@/lib/collections/tata-aig-canada";
-import { CountUp, CursorDot, DayTimeline, ReadingProgress, RevealWords, RouteNav, ScrollWords, SeaBackdrop, SpotCard, Underwater, ZoomImage } from "./interactive";
+import { CountUp, CursorDot, DayTimeline, ReadingProgress, RevealStyles, RevealWords, RouteNav, ScrollWords, SeaBackdrop, SpotCard, Underwater, ZoomImage } from "./interactive";
 
 // Ocean palette: the page's own --bg and --fg, so every section follows the water.
 const OCEAN: CSSProperties = {
@@ -83,6 +83,7 @@ export default function TataAigCanadaPage() {
             <Kicker className="!font-serif !italic !normal-case !tracking-normal text-xl text-[#A8DCE0]">{c.kicker}</Kicker>
             <span className="mt-2 block font-mono text-[12px] uppercase tracking-[0.3em] text-[#A8DCE0]/80">{c.discipline}</span>
           </Reveal>
+          <RevealStyles />
           <Display as="h1" className="mt-8 !font-sans font-extrabold uppercase leading-[0.9] tracking-tight text-[#F3FBFC] !text-[clamp(3rem,9.5vw,9rem)]">
             <RevealWords text={c.title} />
           </Display>
