@@ -36,6 +36,8 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const cloudBlurPx = useTransform(p, [0.6, 0.84], [0, 2.5]);
   // Late in the scroll the cloud swells, darkens and blurs into smoke.
   const smokeOpacity = useTransform(p, [0.6, 0.84], [0, 0.45]);
+  // Once the keyhole opens, the smoke goes solid so the page only shows through the hole.
+  const solidOpacity = useTransform(p, [0.82, 0.83], [0, 1]);
   const cloudBlur = useTransform(cloudBlurPx, (b) => `blur(${b}px)`);
   // The keyhole in the smoke zooms open onto the UN section, the same way the first keyhole opened the corridor.
   // Hidden until the stage covers the screen, so the rings show through at the start.
@@ -69,7 +71,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
         </div>
 
         {/* The page sits under the stage and shows through the keyhole window */}
-        <motion.div style={childrenStyle} className="absolute inset-0">{children}</motion.div>
+        <motion.div style={childrenStyle} className="absolute inset-0 z-0 isolate">{children}</motion.div>
 
         {/* The stage: corridor, keyhole window, cloud doorway. Same framing as the full-screen image. */}
         <svg
@@ -126,6 +128,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             {/* The cloud, sitting in the far doorway */}
             {/* Smoke: darkens the whole doorway view as the camera moves into the cloud */}
             <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: smokeOpacity }} />
+            <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: solidOpacity }} />
           </motion.g>
           </g>
 
