@@ -7,6 +7,7 @@ import Area from "./Area";
 import UNTabs from "./UNTabs";
 import KeyholeIntro from "./KeyholeIntro";
 import BackPrompt from "@/components/collections/BackPrompt";
+import GlobalReach from "./GlobalReach";
 
 export const metadata: Metadata = {
   title: "Beyond experiential — Ipshita Rajkumari",
@@ -334,7 +335,9 @@ export default function BluePillPage() {
       >
       </Area>
 
+
       <div className="px-6 pb-24 pt-16 sm:px-12 md:pt-24" style={{ background: "#000000", color: "#F3EDE0" }}>
+        <GlobalReach />
         <BackPrompt question="Red Pill?" back="/#selected-work" next="/#concepts" redPill />
       </div>
     </main>
