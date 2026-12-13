@@ -177,8 +177,8 @@ export default function BluePillPage() {
               { src: "/blue-pill/un/un-badge-close.jpg", alt: "UN accreditation badge", cap: "Accreditation" },
               { src: "/blue-pill/un/un-geneva-sign.jpg", alt: "UN Headquarters, Geneva", cap: "Geneva" },
               { src: "/blue-pill/un/doha-summit.jpg", alt: "At the UN World Summit for Social Development, Doha", cap: "Doha" },
-              { src: "/blue-pill/un/un-press-doha.jpg", alt: "Press clipping, Doha", cap: "Press" },
-              { src: "/blue-pill/un/un-press-clipping.jpg", alt: "Press clipping", cap: "Press" },
+              { src: "/blue-pill/un/un-press-doha.jpg", alt: "Assamese newspaper clipping with a photo of Ipshita Rajkumari, reporting her paper at the UN World Summit for Social Development in Doha.", cap: "Press" },
+              { src: "/blue-pill/un/un-press-clipping.jpg", alt: "Collage of Assamese newspaper clippings about Ipshita Rajkumari's UN paper, with her photo and a second article.", cap: "Press" },
             ]}
           />
         </Area>
