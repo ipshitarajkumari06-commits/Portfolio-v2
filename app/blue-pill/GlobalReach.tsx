@@ -80,17 +80,18 @@ function Toggle({ label, items, id }: { label: string; items: string[]; id: stri
 export default function GlobalReach() {
   return (
     <section className="mx-auto mb-20 max-w-5xl" style={{ color: CREAM }}>
-      <p className="mb-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] opacity-60">Key clients</p>
-      <Ticker names={CLIENTS} />
-      <div className="mt-12 flex flex-col gap-5">
+      <div className="flex flex-col gap-5">
         <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] opacity-60">Global reach</p>
         <h2 className="max-w-3xl font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15]" style={{ textWrap: "balance" }}>
           Business communication for the C-suite, across global markets
         </h2>
       </div>
+      <div className="mt-12">
+        <p className="mb-5 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] opacity-60">Key clients</p>
+        <Ticker names={CLIENTS} />
+      </div>
       <div className="mt-12 flex flex-col gap-10">
         <Toggle label="Where I've advised" items={MARKETS} id="gr-regions" />
-        
       </div>
     </section>
   );
