@@ -26,6 +26,7 @@ export default function Area({
   titleClass = "font-serif font-light italic",
   bodyClass = "opacity-80",
   iris = false,
+  mediaFull = false,
 }: {
   id: string;
   index: number;
@@ -46,6 +47,7 @@ export default function Area({
   titleClass?: string;
   bodyClass?: string;
   iris?: boolean;
+  mediaFull?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -53,7 +55,11 @@ export default function Area({
 
   const wipe = useTransform(scrollYProgress, [0, 0.35], ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
   const numeralX = useTransform(scrollYProgress, [0.2, 1], ["6%", "-10%"]);
-  const riseClip = useTransform(scrollYProgress, [0, 0.3], ["inset(0% 0 100% 0 round 24px)", "inset(0% 0 0% 0 round 24px)"]);
+  // Iris: the new section opens outward from the centre, like the keyhole in the intro.
+  // The iris opens from the top-left, where the title and first lines sit, so the header is the first thing revealed.
+  const irisClip = useTransform(scrollYProgress, [0, 0.3], ["circle(0% at 15% 25%)", "circle(150% at 15% 25%)"]);
+  // Iris sections: the content is cream on a cream page until the navy opens, so it fades in with the iris.
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.12], [0, 1]);
   const titleX = useTransform(scrollYProgress, [0.2, 1], ["-4%", "6%"]);
   const mediaY = useTransform(scrollYProgress, [0, 1], [70, -70]);
 
@@ -62,10 +68,10 @@ export default function Area({
       <div className={`relative min-h-screen overflow-hidden ${pinned ? "md:sticky md:top-0 md:h-screen" : ""}`}>
         <motion.div
           className="absolute inset-0"
-          style={{ background: bg, clipPath: reduce ? undefined : iris ? riseClip : !pinned ? undefined : wipe }}
+          style={{ background: bg, clipPath: reduce ? undefined : iris ? irisClip : !pinned ? undefined : wipe }}
         />
 
-        <div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg }}>
+        <div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg, opacity: iris && !reduce ? contentOpacity : 1 }}>
           <div className="flex items-baseline justify-between font-sans text-[11px] uppercase tracking-[0.22em]">
             <span className="font-medium opacity-70">{kicker}</span>
             {showIndex && showCount && (
@@ -94,13 +100,13 @@ export default function Area({
             </motion.h2>
           </div>
 
-          <div className={`grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14 ${mediaAlign === "start" ? "items-start" : "items-end"}`}>
+          <div className={mediaFull ? "grid grid-cols-1 gap-10" : `grid grid-cols-1 gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14 ${mediaAlign === "start" ? "items-start" : "items-end"}`}>
             <div className="min-w-0 max-w-sm">
               <span className="mb-5 block h-px w-16" style={{ background: accent }} />
               {quote && <p className="font-serif text-2xl italic leading-snug md:text-3xl">{quote}</p>}
               <div className={`mt-6 font-sans text-base leading-relaxed ${bodyClass}`}>{children}</div>
             </div>
-            <motion.div style={{ y: reduce ? 0 : mediaY }} className={`relative z-0 min-w-0 ${mediaAlign === "start" ? "order-first md:order-none" : "md:-mt-[9vh]"}`}>
+            <motion.div style={{ y: reduce || mediaFull ? 0 : mediaY }} className={`relative z-0 min-w-0 ${mediaFull ? "" : mediaAlign === "start" ? "order-first md:order-none" : "md:-mt-[9vh]"}`}>
               {media}
             </motion.div>
           </div>

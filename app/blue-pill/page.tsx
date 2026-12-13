@@ -1,5 +1,7 @@
 import FlowDiagram from "./FlowDiagram";
 import WorkflowDiagram from "./WorkflowDiagram";
+import AiCardFan from "./AiCardFan";
+import MachineBackdrop from "./MachineBackdrop";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Area from "./Area";
@@ -192,68 +194,74 @@ export default function BluePillPage() {
         title="Thinking Machines"
         kicker=""
         showCount={false}
-        bg={NAVY}
-        fg={CREAM}
-        accent={BUTTER}
-        bodyClass="text-justify"
-        iris
+        bg="#04090F"
+        fg="#E6FBFC"
+        accent="#5CE1E6"
+        titleClass="font-sans font-light uppercase tracking-[0.06em]"
+        titleSize="text-[clamp(2.5rem,11vw,9rem)]"
+                iris
+        mediaFull
         media={
-          <div className="grid gap-12">
-          <div className="grid gap-10 rounded-[18px] p-6 shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:p-10" style={{ background: "#1B2D52" }}>
-            <div className="grid gap-8 md:grid-cols-[1fr_1.2fr] md:items-center">
-              <div>
+          <div className="relative isolate">
+            <MachineBackdrop className="absolute -inset-x-24 -inset-y-32 -z-10 h-[calc(100%+16rem)] w-[calc(100%+12rem)] opacity-100" />
+            <AiCardFan heading="AI work, in the dashboard" cards={[
+            { id: "jonaki", tag: "Case study", title: "Jonaki", content: (
+            <article id="jonaki" className="grid gap-8 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
+              <header className="grid gap-4 md:max-w-2xl">
                 <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
-                <h3 className="mt-3 font-serif text-5xl font-normal italic leading-[1] md:text-7xl">Jonaki</h3>
-                <p className="mt-5 font-serif text-xl leading-snug md:text-2xl">An AI co-presenter that turns a client pitch into a live, guided experience.</p>
-                <div className="mt-6 grid gap-4 text-justify font-sans text-base leading-relaxed">
-                  <p>Jonaki is an AI co-presenter for live client pitches. She answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
-                  <p>Used live in a pitch to a luxury brand. In silent mode she listened and suggested answers for the presenters to use. The client moved on to the next stage.</p>
-                  <p>The design rests on one presence across every screen, two modes for two kinds of moment, and the human always in control. Voices are consented to and kept private to the presenting team.</p>
-                  <p>My role: concept, experience design, creative direction and visual language.</p>
-                </div>
+                <h3 className="font-serif text-5xl font-normal italic leading-[1] md:text-7xl">Jonaki</h3>
+                <p className="font-serif text-xl leading-snug md:text-2xl">An AI co-presenter that turns a client pitch into a live, guided experience.</p>
+              </header>
+              <div className="grid gap-6 font-sans text-base leading-relaxed md:grid-cols-2">
+                <p>Jonaki is an AI co-presenter for live client pitches. She answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
+                <p>Used live in a pitch to a luxury brand. In silent mode she listened and suggested answers for the presenters to use. The client moved on to the next stage.</p>
+                <p>The design rests on one presence across every screen, two modes for two kinds of moment, and the human always in control. Voices are consented to and kept private to the presenting team.</p>
+                <p>My role: concept, experience design, creative direction and visual language.</p>
               </div>
-              <div className="w-full">
-
-                <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
-
-                <ol className="mt-5 grid gap-4 font-sans text-sm leading-snug sm:grid-cols-3">
-                  <li><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures she shows.</li>
-                  <li><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as she says it.</li>
-                  <li><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and the room read. The client never sees it.</li>
-                </ol>
-              </div>
-            </div>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">What the room sees / What only you see</p>
-            <video
-              className="aspect-video w-full border"
-              style={{ borderColor: "rgba(251,246,234,0.35)", background: "#0F1B33" }}
-              src="/blue-pill/jonaki/demo.mp4"
-              controls
-              playsInline
-              preload="metadata"
-              aria-label="Jonaki demo"
-            />
-            <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
-              {[
-                "Answered every question put to her from the proposal, and in silent mode suggested answers for the presenters to use",
-                "Minutes updated as figures came in, shared the same day, with each point tagged to the speaker",
-                "Read the room and flagged when interest peaked",
-              ].map((line, i) => (
-                <li key={line} className="flex gap-4 border-t py-5" style={{ borderColor: "rgba(251,246,234,0.2)" }}>
-                  <span className="font-serif text-2xl italic leading-none" style={{ color: BUTTER }}>{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-serif text-lg leading-snug md:text-xl">{line}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Experiential design · AI product · Live presentation · Creative direction · Real-time interfaces</p>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
-          </div>
-          <div className="grid gap-6 rounded-[18px] p-6 shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:p-10" style={{ background: "#1B2D52" }}>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Workflow</p>
-            <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI draft, human check</h3>
-            <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
-            <p className="font-sans text-sm leading-snug opacity-80">The AI does the first pass. A person checks every output before it goes live.</p>
-          </div>
+              <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
+              <ol className="grid gap-4 font-sans text-sm leading-snug sm:grid-cols-3">
+                <li><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures she shows.</li>
+                <li><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as she says it.</li>
+                <li><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and the room read. The client never sees it.</li>
+              </ol>
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">What the room sees / What only you see</p>
+              <video
+                className="aspect-video w-full rounded-2xl border"
+                style={{ borderColor: "rgba(251,246,234,0.35)", background: "#0F1B33" }}
+                src="/blue-pill/jonaki/demo.mp4"
+                controls
+                playsInline
+                preload="metadata"
+                aria-label="Jonaki demo"
+              />
+              <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
+                {[
+                  "Answered every question put to her from the proposal, and in silent mode suggested answers for the presenters to use",
+                  "Minutes updated as figures came in, shared the same day, with each point tagged to the speaker",
+                  "Read the room and flagged when interest peaked",
+                ].map((line, i) => (
+                  <li key={line} className="flex gap-4 border-t py-5" style={{ borderColor: "rgba(251,246,234,0.2)" }}>
+                    <span className="font-serif text-2xl italic leading-none" style={{ color: BUTTER }}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className="font-serif text-lg leading-snug md:text-xl">{line}</span>
+                  </li>
+                ))}
+              </ol>
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Experiential design · AI product · Live presentation · Creative direction · Real-time interfaces</p>
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
+            </article>
+            ) },
+            { id: "workflow", tag: "Workflow", title: "AI draft, human check", content: (
+            <section id="workflow" className="grid gap-6 rounded-3xl p-6 sm:p-10" style={{ background: "#1B2D52" }}>
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Workflow</p>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI draft, human check</h3>
+              <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
+              <p className="font-sans text-sm leading-snug opacity-80">The AI does the first pass. A person checks every output before it goes live.</p>
+            </section>
+            ) },
+            { id: "wip-1", tag: "In progress", title: "Coming next", content: <p className="font-sans text-base opacity-80">Work in progress. Copy and visuals to come.</p> },
+            { id: "wip-2", tag: "In progress", title: "Coming next", content: <p className="font-sans text-base opacity-80">Work in progress. Copy and visuals to come.</p> },
+            { id: "wip-3", tag: "In progress", title: "Coming next", content: <p className="font-sans text-base opacity-80">Work in progress. Copy and visuals to come.</p> },
+          ]} />
           </div>
         }
       >
