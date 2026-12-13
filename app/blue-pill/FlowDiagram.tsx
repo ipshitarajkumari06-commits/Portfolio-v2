@@ -1,7 +1,15 @@
+"use client";
+
+import { useRef } from "react";
+import { useInView } from "framer-motion";
+
 // The presenter says "Hello, Jonaki", she wakes, listens, and feeds three screens. Only the room is for the client.
 const FONT = "ui-sans-serif, system-ui";
 
 export default function FlowDiagram({ cream, butter, red }: { cream: string; butter: string; red: string }) {
+  // The loop runs only while the diagram is on screen, so the greeting plays when the reader gets to it.
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { amount: 0.4 });
   const outputs = [
     { y: 14, title: "THE ROOM", tag: "CLIENT SEES", tagColor: butter, desc: "Figures around her" },
     { y: 96, title: "THE PROPOSAL", tag: "PRESENTERS", tagColor: cream, desc: "Page follows her" },
@@ -23,6 +31,7 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
         @keyframes fd-ringpulse { 0%, 28% { opacity: 0; transform: scale(0.8); } 32% { opacity: 0.9; } 46% { opacity: 0; transform: scale(1.9); } 100% { opacity: 0; } }
         @keyframes fd-line { 0%, 36% { stroke-dashoffset: 1; } 56%, 84% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -1; } }
         @keyframes fd-out { 0%, 50% { opacity: 0.6; } 56% { opacity: 1; } 68%, 100% { opacity: 0.6; } }
+        [data-live="false"] * { animation-play-state: paused !important; }
         @media (prefers-reduced-motion: reduce) { .fd-bubble, .fd-wake, .fd-halo, .fd-ring, .fd-line, .fd-out { animation: none !important; } .fd-bubble, .fd-halo { opacity: 1; } }
       `}</style>
       <defs>
@@ -70,7 +79,7 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
   // Phone: the same flow stacked vertically, with larger type than the scaled-down SVG allows.
   const cardStyle = { borderColor: "rgba(251,246,234,0.35)" };
   return (
-    <div className="w-full">
+    <div ref={ref} data-live={inView ? "true" : "false"} className="w-full">
       <div className="hidden sm:block">{svg}</div>
       <div className="flex flex-col items-stretch gap-3 font-sans sm:hidden" role="img" aria-label="A presenter says Hello, Jonaki. Jonaki listens to the pitch and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see">
         <div className="mx-auto rounded-full px-5 py-2 text-[15px] font-semibold" style={{ background: butter, color: "#0F1B33" }}>“Hello, Jonaki”</div>
@@ -80,7 +89,14 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
         </div>
         <div className="mx-auto text-center text-[18px] leading-none" style={{ color: butter }}>↓</div>
         <div className="mx-auto flex flex-col items-center">
-          <div className="h-14 w-14 rounded-full" style={{ background: butter, boxShadow: `0 0 28px 6px rgba(244,211,94,0.35)` }} />
+          {/* Same orb as the desktop diagram: glow, pulsing ring and core, with the same timing. */}
+          <div className="relative h-24 w-24">
+            <div className="fd-halo absolute inset-0 rounded-full" style={{ background: `radial-gradient(circle, ${butter}80 0%, ${butter}00 100%)` }} />
+            <div className="absolute inset-0 flex items-center justify-center">
+              <div className="fd-ring absolute h-10 w-10 rounded-full border" style={{ borderColor: `${butter}99` }} />
+              <div className="fd-wake h-9 w-9 rounded-full" style={{ background: butter }} />
+            </div>
+          </div>
           <div className="mt-2 text-[13px] font-semibold uppercase tracking-[0.18em]" style={{ color: cream }}>Jonaki</div>
         </div>
         <div className="mx-auto text-center text-[18px] leading-none" style={{ color: butter }}>↓</div>
