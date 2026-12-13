@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import Area from "./Area";
 import UNTabs from "./UNTabs";
 import KeyholeIntro from "./KeyholeIntro";
+import ReelFrame from "./ReelFrame";
 import BackPrompt from "@/components/collections/BackPrompt";
 import GlobalReach from "./GlobalReach";
 
@@ -119,18 +120,7 @@ function PhotoReel({ items }: { items: { src: string; alt: string; cap: string; 
             return (
               <li key={`${it.src}-${i}`} className="un-frame w-[150px] shrink-0 sm:w-[210px]" aria-hidden={dup || undefined}>
                 <figure>
-                  {it.contain ? (
-                    // Screenshots keep their full frame, so nothing is cropped out.
-                    <a href={it.href} target={it.href ? "_blank" : undefined} rel={it.href ? "noreferrer" : undefined} tabIndex={dup ? -1 : undefined} className="block w-full">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={it.src} alt={dup ? "" : it.alt} className="block h-auto w-full" />
-                    </a>
-                  ) : (
-                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0F1B33]/5">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={it.src} alt={dup ? "" : it.alt} className="absolute inset-0 h-full w-full object-cover" />
-                    </div>
-                  )}
+                  <ReelFrame src={it.src} alt={it.alt} href={it.href} contain={it.contain} dup={dup} />
                   <figcaption className="mt-3 pb-1 text-center font-serif text-xl font-normal italic leading-none" style={{ color: INK }}>{it.cap}</figcaption>
                 </figure>
               </li>
