@@ -455,6 +455,7 @@ export default function ScrollRings() {
         // Land the page on the card once, then hand the orb back to the scroll at the same position.
         holdLock.current = "done";
         setPillChosen(true);
+        setLanded(true);
         window.scrollTo({ top: toY(cardAt), behavior: "instant" as ScrollBehavior });
         smoothProgress.jump(cardAt * DRUM_SHARE);
         autoP.set(-1);
@@ -478,6 +479,22 @@ export default function ScrollRings() {
   const [pillChosen, setPillChosen] = useState(false);
   // After a pick, scrolling back up to the hold brings the orb back with only the blue pill.
   const [blueOnly, setBlueOnly] = useState(false);
+  // After a pick the page waits for the reader, so a scroll cue shows until they scroll.
+  const [cueOn, setCueOn] = useState(false);
+  const [landed, setLanded] = useState(false);
+  useEffect(() => {
+    if (!landed) {
+      setCueOn(false);
+      return;
+    }
+    const y0 = window.scrollY;
+    setCueOn(true);
+    const onScrollCue = () => {
+      if (Math.abs(window.scrollY - y0) > 40) setCueOn(false);
+    };
+    window.addEventListener("scroll", onScrollCue, { passive: true });
+    return () => window.removeEventListener("scroll", onScrollCue);
+  }, [landed]);
   // Once a pill is picked, scrolling back up to the orb hold re-engages the hold with the blue pill only.
   useEffect(() => {
     if (!pillChosen) return;
@@ -704,6 +721,15 @@ export default function ScrollRings() {
           </motion.div>
         </motion.div>
 
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-x-0 bottom-8 z-20 flex flex-col items-center gap-3 font-mono text-[11px] uppercase tracking-[0.25em] text-[#F3EDE0]/80 transition-opacity duration-500"
+          style={{ opacity: cueOn ? 1 : 0 }}
+        >
+          <span>Scroll</span>
+          <span className="block h-10 w-px bg-[#F3EDE0]/70 motion-safe:animate-pulse" />
+        </div>
 
         <OrbPrompt opacity={promptShown} progress={drumProgress} blueOnly={blueOnly} onChoose={() => { orbReleased.set(1); setPillChosen(true); }} onRed={playThrough} />
 
