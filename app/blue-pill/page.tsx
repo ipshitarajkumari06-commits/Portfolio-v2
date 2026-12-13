@@ -80,7 +80,7 @@ function Photo({ src, alt, className = "", arch = false }: { src: string; alt: s
 }
 
 // A photo reel: a full-bleed film strip that drifts left to right on a loop. Pauses on hover, and stops for reduced motion.
-function PhotoReel({ items }: { items: { src: string; alt: string; cap: string }[] }) {
+function PhotoReel({ items }: { items: { src: string; alt: string; cap: string; href?: string; contain?: boolean }[] }) {
   // Film sprockets: small cream teeth along the top and bottom edges.
   // The strip is drawn twice, so the loop has no gap when it wraps.
   const loop = [...items, ...items];
@@ -119,10 +119,18 @@ function PhotoReel({ items }: { items: { src: string; alt: string; cap: string }
             return (
               <li key={`${it.src}-${i}`} className="un-frame w-[150px] shrink-0 sm:w-[210px]" aria-hidden={dup || undefined}>
                 <figure>
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0F1B33]/5">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={it.src} alt={dup ? "" : it.alt} className="absolute inset-0 h-full w-full object-cover" />
-</div>
+                  {it.contain ? (
+                    // Screenshots keep their full frame, so nothing is cropped out.
+                    <a href={it.href} target={it.href ? "_blank" : undefined} rel={it.href ? "noreferrer" : undefined} tabIndex={dup ? -1 : undefined} className="block w-full">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={it.src} alt={dup ? "" : it.alt} className="block h-auto w-full" />
+                    </a>
+                  ) : (
+                    <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#0F1B33]/5">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={it.src} alt={dup ? "" : it.alt} className="absolute inset-0 h-full w-full object-cover" />
+                    </div>
+                  )}
                   <figcaption className="mt-3 pb-1 text-center font-serif text-xl font-normal italic leading-none" style={{ color: INK }}>{it.cap}</figcaption>
                 </figure>
               </li>
@@ -179,10 +187,13 @@ export default function BluePillPage() {
               { src: "/blue-pill/un/doha-summit.jpg", alt: "At the UN World Summit for Social Development, Doha", cap: "Doha" },
               { src: "/blue-pill/un/un-press-doha.jpg", alt: "Assamese newspaper clipping with a photo of Ipshita Rajkumari, reporting her paper at the UN World Summit for Social Development in Doha.", cap: "Press" },
               { src: "/blue-pill/un/un-press-clipping.jpg", alt: "Collage of Assamese newspaper clippings about Ipshita Rajkumari's UN paper, with her photo and a second article.", cap: "Press" },
+              { src: "/blue-pill/linkedin/chief-guest-un-day.webp", alt: "LinkedIn post: Chief Guest on UN Day at Assam Women's University, with a photo of Ipshita Rajkumari speaking at a podium.", cap: "Chief guest", href: "https://www.linkedin.com/feed/update/urn:li:activity:7255185902627426305/", contain: true },
+              { src: "/blue-pill/linkedin/assam-tribune.webp", alt: "LinkedIn post: a clipping from The Assam Tribune, 'Assam girl represents India in UN world summit', with a photo of Ipshita Rajkumari.", cap: "Assam Tribune", href: "https://www.linkedin.com/feed/update/urn:li:activity:7394274070738964480/", contain: true },
             ]}
           />
         </Area>
       </KeyholeIntro>
+
 
 
       <Area

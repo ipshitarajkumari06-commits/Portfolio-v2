@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
 
 // One continuous scroll move. The corridor sits full-screen underneath; a keyhole window shows it,
 // grows until it fills the screen, the camera pushes through the far doorway into the cloud,
@@ -21,7 +21,52 @@ const CLOUD_Y = 890;
 
 export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  const stageRef = useRef<HTMLDivElement>(null);
+  // Scroll progress through the intro, measured from the page scroll. It is computed from fixed
+  // numbers taken while the stage is pinned, so the layout change at the end cannot move it.
+  const p = useMotionValue(0);
+  const { scrollY } = useScroll();
+  const [done, setDone] = useState(false);
+  const doneRef = useRef(false);
+  const span = useRef({ top: 0, range: 1 });
+
+  const measure = () => {
+    const el = ref.current;
+    const stage = stageRef.current;
+    if (!el || !stage) return;
+    span.current = { top: el.getBoundingClientRect().top + window.scrollY, range: el.offsetHeight - stage.offsetHeight };
+  };
+
+  const update = (y: number) => {
+    const { top, range } = span.current;
+    const v = Math.min(1, Math.max(0, (y - top) / Math.max(range, 1)));
+    p.set(v);
+    const d = v >= 1;
+    if (d !== doneRef.current) {
+      doneRef.current = d;
+      setDone(d);
+    }
+  };
+
+  useLayoutEffect(() => {
+    measure();
+    update(window.scrollY);
+    const onResize = () => {
+      if (!doneRef.current) measure();
+      update(window.scrollY);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useLayoutEffect(() => {
+    return scrollY.on("change", (y) => {
+      if (!doneRef.current) measure();
+      update(y);
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scrollY]);
 
   const ringsScale = useTransform(p, [0, 0.3, 0.9], [1, 1.12, 2.4]);
   const keyScale = useTransform(p, [0, 0.3, 0.45], [1, 1.4, 12]);
@@ -54,8 +99,10 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const doorBlur = useTransform(p, [0, 0.2, 0.36], [1, 1, 0]);
 
   return (
-    <div ref={ref} className="relative h-[400vh]">
-      <div className="sticky top-0 h-screen overflow-hidden bg-[#08050F]">
+    // While the intro runs, the stage is pinned inside a 400vh track. Once the keyhole has opened,
+    // the track is released: the stage sits in normal flow below the intro's scroll distance and the UN page scrolls with the page.
+    <div ref={ref} className={done ? "relative pt-[300vh]" : "relative h-[400vh]"}>
+      <div ref={stageRef} className={done ? "relative h-auto overflow-hidden bg-[#08050F]" : "sticky top-0 h-screen overflow-hidden bg-[#08050F]"}>
         {/* Concentric rings, behind everything */}
         <div className="absolute inset-0 flex items-center justify-center">
           <motion.div
@@ -75,13 +122,13 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
         </div>
 
         {/* The page sits under the stage and shows through the keyhole window */}
-        <motion.div style={childrenStyle} className="absolute inset-0 z-0 isolate [scrollbar-width:none]">{children}</motion.div>
+        <motion.div style={childrenStyle} className={done ? "relative z-0 isolate" : "absolute inset-0 z-0 isolate [scrollbar-width:none]"}>{children}</motion.div>
 
         {/* The stage: corridor, keyhole window, cloud doorway. Same framing as the full-screen image. */}
         <svg
           viewBox="0 0 1080 1920"
           preserveAspectRatio="xMidYMid slice"
-          className="pointer-events-none absolute inset-0 h-full w-full"
+          className={`pointer-events-none absolute inset-0 w-full ${done ? "h-screen" : "h-full"}`}
           aria-hidden="true"
         >
           <defs>
