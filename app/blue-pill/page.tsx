@@ -35,7 +35,7 @@ const UN_APPEARANCES = [
 const UN_PAPERS = [
   {
     title: "People-Centred Economic Policies for Sustainable Development in the Northeast",
-    note: "UN World Summit for Social Development, Doha. Coverage in four regional and one English publication",
+    note: "UN World Summit for Social Development, Doha. Coverage in four regional papers and two English-language national papers",
   },
   {
     title: "A Tapestry Woven in Eight Threads: The Unique Socio-Cultural and Economic Landscape of NE India",
