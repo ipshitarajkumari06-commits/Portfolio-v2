@@ -228,6 +228,7 @@ export default function BluePillPage() {
               ))}
             </ol>
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Experiential design · AI product · Live presentation · Creative direction · Real-time interfaces</p>
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
           </div>
         }
       >
