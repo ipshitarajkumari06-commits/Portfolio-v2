@@ -7,6 +7,7 @@ import Area from "./Area";
 import UNTabs from "./UNTabs";
 import KeyholeIntro from "./KeyholeIntro";
 import ReelFrame from "./ReelFrame";
+import DescendLine from "./DescendLine";
 import BackPrompt from "@/components/collections/BackPrompt";
 import GlobalReach from "./GlobalReach";
 
@@ -91,11 +92,11 @@ function PhotoReel({ items }: { items: { src: string; alt: string; cap: string; 
         @keyframes un-reel { from { transform: translateX(-50%); } to { transform: translateX(0); } }
         .un-reel-track { animation: un-reel 36s linear infinite; }
         .un-reel:hover .un-reel-track, .un-reel:active .un-reel-track, .un-reel:focus-within .un-reel-track, #un-reel-pause:checked ~ .un-reel .un-reel-track { animation-play-state: paused; }
-        .un-frame { transition: transform 400ms ease; }
-        .un-reel-progress { animation: un-reel-bar 36s linear infinite; }
         @keyframes un-reel-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        #un-reel-pause:checked ~ div .un-reel-progress, .un-reel:hover ~ div .un-reel-progress { animation-play-state: paused; }
+        .un-reel-progress { animation: un-reel-bar 36s linear infinite; transform-origin: left; }
+        body:has(#un-reel-pause:checked) .un-reel-progress, body:has(.un-reel:hover) .un-reel-progress, body:has(.un-reel:active) .un-reel-progress { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) { .un-reel-progress { animation: none; } }
+        .un-frame { transition: transform 400ms ease; }
         .un-frame:hover { transform: translateY(-4px); }
         @media (prefers-reduced-motion: reduce) { .un-reel-track { animation: none; } }
       `}</style>
@@ -127,9 +128,6 @@ function PhotoReel({ items }: { items: { src: string; alt: string; cap: string; 
             );
           })}
         </ul>
-      </div>
-      <div aria-hidden className="mx-6 mt-4 h-px overflow-hidden bg-[#0F1B33]/15 sm:mx-12">
-        <div className="un-reel-progress h-full origin-left bg-[#E8553D]" />
       </div>
     </div>
   );
@@ -184,8 +182,7 @@ export default function BluePillPage() {
         </Area>
       </KeyholeIntro>
 
-
-
+      <DescendLine>
       <Area
         id="ai-work"
         index={1}
@@ -341,6 +338,7 @@ export default function BluePillPage() {
         }
       >
       </Area>
+      </DescendLine>
 
 
       <div className="px-6 pb-24 pt-16 sm:px-12 md:pt-24" style={{ background: "#000000", color: "#F3EDE0" }}>
