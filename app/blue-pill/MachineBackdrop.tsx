@@ -1,4 +1,4 @@
-// Background for the Thinking Machines section. Symmetric HUD composition: a soft central glow, fine
+// Background for the Thinking with Machines section. Symmetric HUD composition: a soft central glow, fine
 // horizontal scan lines that fade toward the edges, two dial gauges, orthogonal circuit traces with energy pulses,
 // and a thin scan line. Pure SVG with SMIL, no JavaScript.
 const CYAN = "#5CE1E6";

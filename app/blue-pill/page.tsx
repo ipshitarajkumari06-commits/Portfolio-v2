@@ -191,14 +191,14 @@ export default function BluePillPage() {
         total={3}
         pinned={false}
         showIndex={false}
-        title="Thinking Machines"
+        title="Thinking with Machines"
         kicker=""
         showCount={false}
         bg="#04090F"
         fg="#E6FBFC"
         accent="#5CE1E6"
         titleClass="font-sans font-light uppercase tracking-[0.06em]"
-        titleSize="text-[clamp(2.5rem,11vw,9rem)]"
+        titleSize="text-[clamp(2rem,6vw,5rem)]"
                 iris
         mediaFull
         media={
@@ -250,10 +250,10 @@ export default function BluePillPage() {
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
-            { id: "workflow", tag: "Workflow", title: "AI draft, human check", content: (
-            <section id="workflow" className="grid gap-6 rounded-3xl p-6 sm:p-10" style={{ background: "#1B2D52" }}>
+            { id: "workflow", tag: "Process", title: "Workflow", content: (
+            <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Workflow</p>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI draft, human check</h3>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
               <p className="font-sans text-sm leading-snug opacity-80">The AI does the first pass. A person checks every output before it goes live.</p>
             </section>

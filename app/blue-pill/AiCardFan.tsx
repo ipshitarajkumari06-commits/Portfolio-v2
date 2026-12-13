@@ -65,7 +65,7 @@ export default function AiCardFan({ cards, heading }: { cards: FanCard[]; headin
               {["left-0 top-0 border-l border-t", "right-0 top-0 border-r border-t", "left-0 bottom-0 border-l border-b", "right-0 bottom-0 border-r border-b"].map((pos) => (
                 <span key={pos} aria-hidden="true" className={`absolute h-3 w-3 ${pos}`} style={{ borderColor: CYAN }} />
               ))}
-              <span className="flex justify-between font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: CYAN }}><span>{c.tag}</span><span className="opacity-60">{String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}</span></span>
+              <span className="flex flex-wrap justify-between gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: CYAN }}><span>{c.tag}</span><span className="whitespace-nowrap opacity-60">{String(i + 1).padStart(2, "0")} / {String(cards.length).padStart(2, "0")}</span></span>
               <span className={`mt-auto font-serif italic leading-snug ${i < 2 ? "text-3xl" : "text-xl"}`}>{c.title}</span>
             </button>
           );
