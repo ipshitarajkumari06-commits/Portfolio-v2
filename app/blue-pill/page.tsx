@@ -167,7 +167,7 @@ export default function BluePillPage() {
           }
         >
           <p className="font-serif text-3xl font-normal leading-[1.1] tracking-[-0.01em] md:text-5xl">
-            Representing India as a <em className="font-light italic">UNESCO</em> Executive member.
+            Represents India as a <em className="font-light italic">UNESCO</em> Executive member.
           </p>
 
           <UNTabs papers={UN_PAPERS} events={UN_EVENTS} press={UN_APPEARANCES} />
@@ -204,7 +204,7 @@ export default function BluePillPage() {
           <div className="relative isolate">
             <MachineBackdrop className="absolute -inset-x-24 -inset-y-32 -z-10 h-[calc(100%+16rem)] w-[calc(100%+12rem)] opacity-100" />
             <AiCardFan heading="AI work, in the dashboard" cards={[
-            { id: "jonaki", tag: "Case study", title: "Jonaki", content: (
+            { id: "jonaki", tag: "AI app", title: "Jonaki", content: (
             <article id="jonaki" className="grid gap-8 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <header className="grid gap-4 md:max-w-2xl">
                 <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Jonaki</h3>
