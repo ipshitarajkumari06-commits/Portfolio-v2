@@ -208,14 +208,13 @@ export default function BluePillPage() {
             { id: "jonaki", tag: "Case study", title: "Jonaki", content: (
             <article id="jonaki" className="grid gap-8 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <header className="grid gap-4 md:max-w-2xl">
-                <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
                 <h3 className="font-serif text-5xl font-normal italic leading-[1] md:text-7xl">Jonaki</h3>
                 <p className="font-serif text-xl leading-snug md:text-2xl">An AI co-presenter that turns a client pitch into a live, guided experience.</p>
               </header>
               <div className="grid gap-6 font-sans text-base leading-relaxed md:grid-cols-2">
-                <p>Jonaki is an AI co-presenter for live client pitches. She answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
+                <p>I built Jonaki for meetings. In a pitch, presenters have to answer questions from the proposal while managing the room, and details are easy to lose. Jonaki is an AI co-presenter: she answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
                 <p>Used live in a pitch to a luxury brand. In silent mode she listened and suggested answers for the presenters to use. The client moved on to the next stage.</p>
-                <p>The design rests on one presence across every screen, two modes for two kinds of moment, and the human always in control. Voices are consented to and kept private to the presenting team.</p>
+                <p>One presence across every screen, so when the screen is split, the client sees how Jonaki works next to the presenters. Two modes: other assistants answer whenever they hear something, which creates chaos in a room. Silent mode keeps her quiet and gives presenters prompts for exactly what the client asked, in case one needs help. The human is always in control, and voices are consented to and kept private to the presenting team.</p>
                 <p>My role: concept, experience design, creative direction and visual language.</p>
               </div>
               <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
@@ -229,6 +228,7 @@ export default function BluePillPage() {
                 className="aspect-video w-full rounded-2xl border"
                 style={{ borderColor: "rgba(251,246,234,0.35)", background: "#0F1B33" }}
                 src="/blue-pill/jonaki/demo.mp4"
+                poster="/blue-pill/jonaki/poster.png"
                 controls
                 playsInline
                 preload="metadata"
@@ -252,15 +252,12 @@ export default function BluePillPage() {
             ) },
             { id: "workflow", tag: "Process", title: "Workflow", content: (
             <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Workflow</p>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
               <p className="font-sans text-sm leading-snug opacity-80">The AI does the first pass. A person checks every output before it goes live.</p>
+              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
             ) },
-            { id: "wip-1", tag: "In progress", title: "Coming next", content: <p className="font-sans text-base opacity-80">Work in progress. Copy and visuals to come.</p> },
-            { id: "wip-2", tag: "In progress", title: "Coming next", content: <p className="font-sans text-base opacity-80">Work in progress. Copy and visuals to come.</p> },
-            { id: "wip-3", tag: "In progress", title: "Coming next", content: <p className="font-sans text-base opacity-80">Work in progress. Copy and visuals to come.</p> },
           ]} />
           </div>
         }
