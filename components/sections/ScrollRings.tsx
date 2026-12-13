@@ -377,9 +377,10 @@ export default function ScrollRings() {
   // Arriving from a "back to selected work" link lands on the cards, not the
   // top of the scene. FOCUS_HOLD is where the first card sits centred in the gallery.
   // "#concepts" lands on the first concept (Elle), centred.
-  useEffect(() => {
+  // Runs on a fresh load and on in-page hash links (hashchange), so a link to #selected-work lands the same way.
+  const applyHashLanding = (): (() => void) | undefined => {
     const hash = window.location.hash;
-    if (hash !== "#selected-work" && hash !== "#concepts") return;
+    if (hash !== "#selected-work" && hash !== "#concepts") return undefined;
     // "?case=<slug>" comes from a case page's "take me back": the glide ends on that case, and the landing is there.
     const slug = new URLSearchParams(window.location.search).get("case");
     const idx = slug ? PROJECTS.findIndex((p) => p.href === `/explorations/${slug}`) : -1;
@@ -410,6 +411,15 @@ export default function ScrollRings() {
       }, ms),
     );
     return () => timers.forEach((t) => window.clearTimeout(t));
+  };
+  useEffect(() => {
+    const cleanup = applyHashLanding();
+    const onHash = () => applyHashLanding();
+    window.addEventListener("hashchange", onHash);
+    return () => {
+      cleanup?.();
+      window.removeEventListener("hashchange", onHash);
+    };
   }, []);
 
   // After the red pill, the page plays itself from the orb through to the first gallery card, over about 7 seconds.
