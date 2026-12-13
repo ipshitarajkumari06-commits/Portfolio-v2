@@ -1,4 +1,5 @@
 import FlowDiagram from "./FlowDiagram";
+import WorkflowDiagram from "./WorkflowDiagram";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Area from "./Area";
@@ -204,6 +205,12 @@ export default function BluePillPage() {
                 <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
                 <h3 className="mt-3 font-serif text-5xl font-normal italic leading-[1] md:text-7xl">Jonaki</h3>
                 <p className="mt-5 font-serif text-xl leading-snug md:text-2xl">An AI co-presenter that turns a client pitch into a live, guided experience.</p>
+                <div className="mt-6 grid gap-4 text-justify font-sans text-base leading-relaxed">
+                  <p>Jonaki is an AI co-presenter for live client pitches. She answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
+                  <p>Used live in a pitch to a luxury brand. In silent mode she listened and suggested answers for the presenters to use. The client moved on to the next stage.</p>
+                  <p>The design rests on one presence across every screen, two modes for two kinds of moment, and the human always in control. Voices are consented to and kept private to the presenting team.</p>
+                  <p>My role: concept, experience design, creative direction and visual language.</p>
+                </div>
               </div>
               <div className="w-full">
 
@@ -242,16 +249,14 @@ export default function BluePillPage() {
             <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
           </div>
           <div className="grid gap-6 rounded-[18px] p-6 shadow-[0_30px_60px_rgba(0,0,0,0.5)] sm:p-10" style={{ background: "#1B2D52" }}>
-            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Case study</p>
-            <Slot label="AI work 02" tone="dark" className="aspect-video w-full" />
+            <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Workflow</p>
+            <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI draft, human check</h3>
+            <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
+            <p className="font-sans text-sm leading-snug opacity-80">The AI does the first pass. A person checks every output before it goes live.</p>
           </div>
           </div>
         }
       >
-        <p>Jonaki is an AI co-presenter for live client pitches. She answers questions from the proposal on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
-        <p className="mt-4">Used live in a pitch to a luxury brand. In silent mode she listened and suggested answers for the presenters to use. The client moved on to the next stage.</p>
-        <p className="mt-4">The design rests on one presence across every screen, two modes for two kinds of moment, and the human always in control. Voices are consented to and kept private to the presenting team.</p>
-        <p className="mt-4">My role: concept, experience design, creative direction and visual language.</p>
       </Area>
 
       <Area
