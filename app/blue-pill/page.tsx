@@ -15,6 +15,39 @@ const NAVY = "#14284A";
 const RED = "#E8553D";
 const BUTTER = "#F4D35E";
 
+// From the resume's Cross-Cultural Impact section. Dates left out, per the no-dates rule.
+// Press and event coverage. The first two are from published articles; the last is from the resume.
+const UN_APPEARANCES = [
+  {
+    title: "Represents India at the UN World Summit for Social Development, Doha",
+    note: "The Assam Tribune",
+    href: "https://x.com/assamtribuneoff/status/1988480992366199264",
+  },
+  {
+    title: "Assam's Ipshita Rajkumari represents India at UN World Summit",
+    note: "Ajmal IAS Academy",
+    href: "https://ajmaliasacademy.in/assams-ipshita-rajkumari-represents-india-at-un-world-summit/",
+  },
+];
+
+// From the resume. Dates left out, per the no-dates rule.
+const UN_PAPERS = [
+  {
+    title: "People-Centred Economic Policies for Sustainable Development in the Northeast",
+    note: "UN World Summit for Social Development, Doha. Coverage in four regional and one English publication",
+  },
+  {
+    title: "A Tapestry Woven in Eight Threads: The Unique Socio-Cultural and Economic Landscape of NE India",
+    note: "UN Summit on Economic, Social and Cultural Rights, UN Headquarters, Geneva",
+  },
+];
+
+const UN_EVENTS = [
+  { title: "Represented India at the Human Rights Council", note: "UN Headquarters, Geneva" },
+  { title: "Presented at the UN World Summit for Social Development", note: "Doha, Qatar" },
+  { title: "Chief guest on UN Day", note: "Assam Women's University, Assam, India" },
+];
+
 // A placeholder photo box. Replace the inside with the real image when you have it.
 function Slot({ label, className = "", tone = "light" }: { label: string; className?: string; tone?: "light" | "dark" }) {
   const dark = tone === "dark";
@@ -28,6 +61,39 @@ function Slot({ label, className = "", tone = "light" }: { label: string; classN
   );
 }
 
+// A real photo that fills its box. Plain img, so it needs no image config.
+function Photo({ src, alt, className = "", arch = false }: { src: string; alt: string; className?: string; arch?: boolean }) {
+  return (
+    <div
+      className={`overflow-hidden ${arch ? "rounded-t-[999px]" : "border"} ${className}`}
+      style={{ borderColor: "rgba(15,27,51,0.5)" }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} className="h-full w-full object-cover" />
+    </div>
+  );
+}
+
+// A labelled list of entries, for papers and events.
+function UNList({ label, items }: { label: string; items: { title: string; note: string }[] }) {
+  return (
+    <div>
+      <span className="mb-2 block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-60">{label}</span>
+      <ul className="divide-y border-t" style={{ borderColor: "rgba(15,27,51,0.2)" }}>
+        {items.map((a, i) => (
+          <li key={a.title} className="flex gap-4 py-3">
+            <span className="font-sans text-sm font-bold" style={{ color: RED }}>{String(i + 1).padStart(2, "0")}</span>
+            <span className="min-w-0">
+              <span className="block font-serif text-xl font-light leading-snug">{a.title}</span>
+              <span className="mt-1 block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">{a.note}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function BluePillPage() {
   return (
     <main style={{ background: CREAM, color: INK }}>
@@ -36,31 +102,60 @@ export default function BluePillPage() {
           id="un-work"
           index={0}
           total={3}
-          title="UN work"
+          title="United Nations"
+          titleSize="text-[clamp(3rem,9vw,9rem)]"
+          showIndex={false}
           pinned={false}
-          kicker="Selected work"
+          kicker=""
           bg={CREAM}
           fg={INK}
           accent={RED}
-          quote="Quote to come."
           media={
-            <div className="grid grid-cols-1 gap-4 md:h-[38vh] md:grid-cols-[1.1fr_1fr]">
-              <Slot label="Photo to come" className="aspect-[3/4] md:aspect-auto md:h-full" />
-              <div className="grid min-h-0 min-w-0 grid-rows-[1fr_auto] gap-4">
-                <Slot label="Photo to come" className="aspect-[4/3] md:aspect-auto md:h-full" />
-                <ul className="divide-y text-sm" style={{ borderColor: "rgba(15,27,51,0.2)" }}>
-                  {[0, 1].map((n) => (
-                    <li key={n} className="py-2">
-                      <span className="block font-serif text-lg font-light leading-snug">Article headline to come</span>
-                      <span className="block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">Publication, year</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            <div className="relative h-[70vh] w-full md:h-[64vh]">
+              <Photo
+                arch
+                src="/blue-pill/un/doha-summit.jpg"
+                alt="At the UN World Summit for Social Development, Doha"
+                className="absolute left-0 top-0 h-[78%] w-[62%]"
+              />
+              <Photo
+                src="/blue-pill/un/geneva-un.jpg"
+                alt="UN Headquarters, Geneva"
+                className="absolute bottom-0 right-0 h-[52%] w-[46%] border-4 shadow-[0_18px_40px_-18px_rgba(15,27,51,0.45)]"
+              />
+              <span
+                className="absolute bottom-[54%] left-[6%] font-sans text-[10px] font-semibold uppercase tracking-[0.22em]"
+                style={{ color: INK }}
+              >
+                Doha, Qatar
+              </span>
             </div>
           }
         >
-          Copy to come. Pictures and press clippings for this area.
+          <span className="block">
+            Representing India as a UNESCO Executive member.
+          </span>
+          <div className="mt-8 max-w-md space-y-8">
+            <UNList label="Papers" items={UN_PAPERS} />
+            <UNList label="Events" items={UN_EVENTS} />
+            <div>
+            <span className="mb-2 block font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-60">Press</span>
+            <ul className="divide-y border-t" style={{ borderColor: "rgba(15,27,51,0.2)" }}>
+              {UN_APPEARANCES.map((a) => (
+                <li key={a.title} className="py-3">
+                  {a.href ? (
+                    <a href={a.href} target="_blank" rel="noreferrer" className="block font-serif text-xl font-light leading-snug underline-offset-4 hover:underline">
+                      {a.title}
+                    </a>
+                  ) : (
+                    <span className="block font-serif text-xl font-light leading-snug">{a.title}</span>
+                  )}
+                  <span className="mt-1 block font-sans text-[10px] font-semibold uppercase tracking-[0.18em] opacity-60">{a.note}</span>
+                </li>
+              ))}
+            </ul>
+            </div>
+          </div>
         </Area>
       </KeyholeIntro>
 

@@ -33,18 +33,20 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const corridorStyle = { scale: pushScale, transformOrigin: "50% 46.6%" } as const;
   const stageStyle = { filter: stageFilter } as const;
   // The cloud softens as the camera nears it, so it turns to mist rather than a hard-edged photo.
-  const cloudBlurPx = useTransform(p, [0.6, 0.84], [0, 2.5]);
   // Late in the scroll the cloud swells, darkens and blurs into smoke.
   const smokeOpacity = useTransform(p, [0.6, 0.84], [0, 0.45]);
   // Once the keyhole opens, the smoke goes solid so the page only shows through the hole.
   const solidOpacity = useTransform(p, [0.82, 0.83], [0, 1]);
-  const cloudBlur = useTransform(cloudBlurPx, (b) => `blur(${b}px)`);
+  // Drifting cloud texture over the purple, so the camera reads as moving through cloud.
+  const cloudFx = useTransform(p, [0.82, 0.9], [0, 0.9]);
   // The keyhole in the smoke zooms open onto the UN section, the same way the first keyhole opened the corridor.
   // Hidden until the stage covers the screen, so the rings show through at the start.
   const childrenOpacity = useTransform(p, [0.83, 0.84], [0, 1]);
   // The UN page is at full size underneath from the start, so the keyhole window shows it at its true framing,
   // the same way the corridor showed through the first keyhole.
-  const childrenStyle = { opacity: childrenOpacity } as const;
+  // Once the intro has finished, the UN page can scroll on its own, so its lower sections are reachable.
+  const childrenOverflow = useTransform(p, [0.98, 0.99], ["hidden", "auto"]);
+  const childrenStyle = { opacity: childrenOpacity, overflowY: childrenOverflow } as const;
   const holeScale = useTransform(p, [0.84, 0.86, 0.98], [0, 1, 14]);
   const holeStyle = { scale: holeScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
   const titleOpacity = useTransform(p, [0, 0.2, 0.27], [1, 1, 0]);
@@ -71,7 +73,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
         </div>
 
         {/* The page sits under the stage and shows through the keyhole window */}
-        <motion.div style={childrenStyle} className="absolute inset-0 z-0 isolate">{children}</motion.div>
+        <motion.div style={childrenStyle} className="absolute inset-0 z-0 isolate [scrollbar-width:none]">{children}</motion.div>
 
         {/* The stage: corridor, keyhole window, cloud doorway. Same framing as the full-screen image. */}
         <svg
@@ -98,6 +100,14 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
                 <path d={KEY_STEM} fill="black" />
               </motion.g>
             </mask>
+            {/* Smoke: soft, low-contrast cloud billows. No displacement, so it reads as vapour rather than a map. */}
+            <filter id="smoke-swirl" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0032" numOctaves="4" seed="5">
+                <animate attributeName="baseFrequency" dur="30s" values="0.0022 0.0032;0.0028 0.004;0.0022 0.0032" repeatCount="indefinite" />
+              </feTurbulence>
+              <feGaussianBlur stdDeviation="22" />
+              <feColorMatrix type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.74  0 0 0 0 0.92  0 0 0 1.6 -0.55" />
+            </filter>
             <radialGradient id="cloud-fade" cx="50%" cy="50%" r="50%">
               <stop offset="0.25" stopColor="#fff" />
               <stop offset="1" stopColor="#000" />
@@ -129,6 +139,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             {/* Smoke: darkens the whole doorway view as the camera moves into the cloud */}
             <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: smokeOpacity }} />
             <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: solidOpacity }} />
+            <motion.rect width="1080" height="1920" filter="url(#smoke-swirl)" style={{ opacity: cloudFx }} />
           </motion.g>
           </g>
 

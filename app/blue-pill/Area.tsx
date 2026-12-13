@@ -19,6 +19,8 @@ export default function Area({
   children,
   media,
   pinned = true,
+  titleSize = "text-[clamp(4rem,15vw,15rem)]",
+  showIndex = true,
 }: {
   id: string;
   index: number;
@@ -28,10 +30,12 @@ export default function Area({
   bg: string;
   fg: string;
   accent: string;
-  quote: string;
+  quote?: string;
   children: ReactNode;
   media: ReactNode;
   pinned?: boolean;
+  titleSize?: string;
+  showIndex?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -44,15 +48,17 @@ export default function Area({
 
   return (
     <section id={id} ref={ref} className={pinned ? "relative md:h-[170vh]" : "relative"}>
-      <div className={`relative min-h-screen overflow-hidden ${pinned ? "md:sticky md:top-0 md:h-screen" : "md:h-screen"}`}>
+      <div className={`relative min-h-screen overflow-hidden ${pinned ? "md:sticky md:top-0 md:h-screen" : ""}`}>
         <motion.div className="absolute inset-0" style={{ background: bg, clipPath: reduce || !pinned ? undefined : wipe }} />
 
-        <div className="relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:h-full md:py-20" style={{ color: fg }}>
+        <div className={`relative flex min-h-screen flex-col gap-10 px-6 py-24 sm:px-12 md:py-20 ${pinned ? "md:h-full" : ""}`} style={{ color: fg }}>
           <div className="flex items-baseline justify-between font-sans text-[11px] uppercase tracking-[0.22em]">
             <span className="font-medium opacity-70">{kicker}</span>
-            <span className="font-medium opacity-70">
-              {String(index + 1).padStart(2, "0")} — {String(total).padStart(2, "0")}
-            </span>
+            {showIndex && (
+              <span className="font-medium opacity-70">
+                {String(index + 1).padStart(2, "0")} — {String(total).padStart(2, "0")}
+              </span>
+            )}
           </div>
 
           <div className="relative flex items-center">
@@ -66,7 +72,7 @@ export default function Area({
             </div>
             <motion.h2
               style={{ x: reduce ? "0%" : titleX }}
-              className="relative z-10 font-serif text-[clamp(4rem,15vw,15rem)] font-light italic leading-[0.9] tracking-[-0.02em]"
+              className={`relative z-10 font-serif ${titleSize} font-light italic leading-[0.9] tracking-[-0.02em]`}
             >
               {title}
             </motion.h2>
@@ -75,8 +81,8 @@ export default function Area({
           <div className="grid grid-cols-1 items-end gap-10 md:grid-cols-[1fr_1.2fr] md:gap-14">
             <div className="min-w-0 max-w-sm">
               <span className="mb-5 block h-px w-16" style={{ background: accent }} />
-              <p className="font-serif text-2xl italic leading-snug md:text-3xl">{quote}</p>
-              <p className="mt-6 font-sans text-base leading-relaxed opacity-80">{children}</p>
+              {quote && <p className="font-serif text-2xl italic leading-snug md:text-3xl">{quote}</p>}
+              <div className="mt-6 font-sans text-base leading-relaxed opacity-80">{children}</div>
             </div>
             <motion.div style={{ y: reduce ? 0 : mediaY }} className="relative z-0 min-w-0 md:-mt-[9vh]">
               {media}
