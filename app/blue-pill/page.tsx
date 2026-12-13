@@ -214,6 +214,7 @@ export default function BluePillPage() {
                 </ol>
               </div>
             </div>
+            <Slot label="Demo video" tone="dark" className="aspect-video w-full" />
             <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
               {[
                 "Answered every question put to her from the proposal, and in silent mode suggested answers for the presenters to use",
