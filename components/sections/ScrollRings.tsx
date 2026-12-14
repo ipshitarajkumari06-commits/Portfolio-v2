@@ -139,7 +139,9 @@ function Card({
     return base * fade;
   });
   const [visible, setVisible] = useState(false);
-  useMotionValueEvent(progress, "change", (p) => setVisible(p > 0.76));
+  useMotionValueEvent(progress, "change", (p) => {
+    requestAnimationFrame(() => setVisible(p > 0.76));
+  });
   return (
     <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
     <motion.div
@@ -789,7 +791,7 @@ export default function ScrollRings() {
         </div>
 
         <Portal progress={drumProgress} />
-        <div className="absolute inset-0" inert={galleryInert}>
+        <div className="absolute inset-0" inert={galleryInert || undefined}>
           <motion.div className="absolute inset-0" style={{ opacity: galleryOpacity, visibility: galleryVisibility }}>
             <Gallery progress={drumProgress} finalIdx={finalIdx} onBringForward={bringForward} />
           </motion.div>

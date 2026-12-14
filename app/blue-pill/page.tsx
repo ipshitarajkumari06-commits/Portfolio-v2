@@ -324,6 +324,16 @@ export default function BluePillPage() {
                             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
+            { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
+            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
+              <p className="text-justify">How separate AI agents check the work before it ships.</p>
+              <p className="text-justify">Five agents check this portfolio, each with one job: copy, design, inspiration, site health, and the live site.</p>
+              <p className="text-justify">Each agent reads and reports. None of them changes a file. Their findings come back to me, and I bring one list to you to approve before anything changes.</p>
+              <p className="text-justify">Tools: Claude.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">AI agents · Evaluation · Process design</p>
+            </article>
+            ) },
             { id: "next", tag: "Coming soon", title: "Two AI products", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Two AI products</h3>
