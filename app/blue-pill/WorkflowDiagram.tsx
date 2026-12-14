@@ -270,9 +270,9 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <text x="40" y="270" fontFamily={FONT} fontSize="12" letterSpacing="1.5" fill={SUB}>WHO DOES WHAT</text>
           {[
             { n: "Claude", d: "Reads, drafts, runs tools" },
-            { n: "Memory", d: "Brief and proposal" },
-            { n: "Tools", d: "Images, video, deck" },
-            { n: "You", d: "Approvals and sends" },
+            { n: "Records", d: "Brief and proposal" },
+            { n: "Tools", d: "Images and video" },
+            { n: "You", d: "Approves and sends" },
           ].map((p, i) => (
             <g key={p.n}>
               <line x1="40" y1={290 + i * 52 - 14} x2="180" y2={290 + i * 52 - 14} stroke={EDGE} strokeWidth="1" />
