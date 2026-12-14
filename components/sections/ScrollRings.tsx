@@ -276,7 +276,8 @@ function Gallery({
     <motion.div className="absolute inset-0 flex flex-col items-center justify-center" style={{ clipPath: galleryClip }}>
       <motion.h2 className="absolute bottom-[8vh] left-6 font-sans text-[11px] font-normal uppercase tracking-[0.16em] text-[#F3EDE0] sm:left-12" style={{ opacity: labelOpacity }}>
         Selected work
-        <span className="mt-2 block">Creative director</span>
+        <span className="mt-1 block">Creative director</span>
+        <span className="mt-3 block max-w-md normal-case tracking-normal text-[13px] leading-relaxed opacity-80 sm:text-[14px]">Won 10+ major pitches in under a year.</span>
       </motion.h2>
       <div className="absolute inset-x-0 bottom-[12vh] top-[96px]" style={{ perspective: 1200 }} onClickCapture={handleClick}>
         {PROJECTS.map((project, i) => (
