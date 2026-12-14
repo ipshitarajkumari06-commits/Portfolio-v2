@@ -4,7 +4,8 @@ import { useEffect, useState, type FormEvent } from "react";
 
 // Sends the conversation to a form service (Formspree-compatible) that forwards it to the owner's email.
 // NEXT_PUBLIC_FORM_ENDPOINT holds that endpoint, for example https://formspree.io/f/xxxxxxx
-const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+// Falls back to the portfolio form, so the chat works even when the host has no env variable set.
+const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "https://formspree.io/f/xbgyydal";
 
 type Step = "topic" | "name" | "email" | "message" | "sending" | "sent" | "error";
 
