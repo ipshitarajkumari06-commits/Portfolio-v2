@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, MotionValue, motionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { hero, intro } from "@/lib/content";
+import { useEffect, useRef, useState } from "react";
+import { motion, MotionValue, motionValue, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { intro } from "@/lib/content";
 
 const WINE = "#6B1E2E";
 const CREAM = "#F3EDE0";
@@ -16,29 +16,29 @@ const noProgress = motionValue(0);
 function Name() {
   return (
     <div className="absolute left-6 right-6 top-[10vh] z-20 sm:left-12 sm:right-12 sm:top-[12vh]">
-      <h1 className="font-sans text-[clamp(3.5rem,11vw,11rem)] font-bold leading-[0.88] tracking-[-0.03em] text-white">
+      <h1 className="font-sans text-[clamp(3.5rem,min(11vw,17vh),11rem)] font-bold leading-[0.88] tracking-[-0.03em] text-white">
         Ipshita
         <br />
         Rajkumari
       </h1>
-      <p className="mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">{hero.role.replace("Experience Designer", "Experience Designer")}</p>
-      <p className="mt-2 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">Events, brands, stories and AI.</p>
+      <p className="mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">Events, brands, stories and AI.</p>
     </div>
   );
 }
 
+// The wine tint is a colour blend on every width, so phones match desktop exactly.
 function Silhouette({ progress }: { progress?: MotionValue<number> }) {
-  const litOpacity = useTransform(progress ?? noProgress, [0.62, 0.78], [0, 1], { clamp: true });
+  const litOpacity = useTransform(progress ?? noProgress, [0.7, 0.85], [0, 1], { clamp: true });
   const litTint = useTransform(litOpacity, [0, 1], [0, 0.6]);
   return (
     <div className="pointer-events-none absolute inset-0 z-0">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/personal/silhouette-hd.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-top lg:object-[50%_27%]" />
-      <div className="absolute inset-0 bg-[#6B1E2E] mix-blend-color opacity-60" />
+      <img src="/images/personal/silhouette-hd.jpg" alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_27%]" />
+      <div className="absolute inset-0 bg-[#6B1E2E] opacity-60 mix-blend-color" />
       <motion.img
         src="/images/personal/light-profile-hd.jpg"
         alt=""
-        className="absolute inset-0 h-full w-full object-cover object-top lg:object-[50%_27%]"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_27%]"
         style={{ opacity: progress ? litOpacity : 1 }}
       />
       <motion.div className="absolute inset-0 bg-[#6B1E2E] mix-blend-color" style={{ opacity: progress ? litTint : 0.6 }} />
@@ -53,10 +53,43 @@ export default function SequenceHome() {
   const [typed, setTyped] = useState(0);
 
   useMotionValueEvent(scrollYProgress, "change", (p) => {
-    setTyped(Math.floor(Math.min(p / 0.5, 1) * TOTAL));
+    setTyped(Math.floor(Math.min(p / 0.72, 1) * TOTAL));
   });
 
-  const clearOpacity = useTransform(scrollYProgress, [0.56, 0.68], [1, 0]);
+  // Once the whole text is typed and scrolling has stopped for a moment, pause and then scroll on to the next section.
+  // Only once per visit. A key press or a scroll that's still going restarts the pause.
+  const autoScrolled = useRef(false);
+  useEffect(() => {
+    if (reduced || typed < TOTAL || autoScrolled.current) return;
+    const el = ref.current;
+    if (!el) return;
+    let timer = 0;
+    const cleanup = () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("scroll", arm);
+      window.removeEventListener("keydown", cancel);
+    };
+    const cancel = () => window.clearTimeout(timer);
+    function arm() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        autoScrolled.current = true;
+        cleanup();
+        const top = el!.getBoundingClientRect().top + window.scrollY + el!.offsetHeight;
+        // Only move on if the reader is still in this section. Never pull them back up.
+        if (window.scrollY < top - 4) window.scrollTo({ top, behavior: "smooth" });
+      }, 1800);
+    }
+    arm();
+    window.addEventListener("scroll", arm, { passive: true });
+    window.addEventListener("keydown", cancel);
+    return cleanup;
+  }, [typed, reduced]);
+
+  // The band stays solid while the lines type. It only starts to clear once the last line has finished.
+  const typingDone = useMotionValue(0);
+  useEffect(() => { typingDone.set(typed >= TOTAL ? 1 : 0); }, [typed, typingDone]);
+  const clearOpacity = useTransform([scrollYProgress, typingDone], ([p, d]: number[]) => (d ? 1 - Math.min(Math.max((p - 0.62) / 0.14, 0), 1) : 1));
 
   let remaining = typed;
   const shown = LINES.map((line) => {
@@ -70,10 +103,10 @@ export default function SequenceHome() {
       <section className="relative min-h-screen overflow-hidden" style={{ background: WINE }}>
         <Silhouette />
         <Name />
-        <div className="absolute inset-x-0 top-[42vh] sm:top-[48vh] z-10 px-6 sm:px-12" style={{ background: CREAM, color: "#1A1A1A" }}>
+        <div className="absolute inset-x-0 top-[42vh] sm:top-[58vh] z-10 px-6 sm:px-12" style={{ background: CREAM, color: "#1A1A1A" }}>
           <div className="mx-auto max-w-[1100px] py-6 text-center sm:py-12">
             <h2 className="font-serif text-[clamp(2rem,4.5vw,4rem)] font-light leading-[1.05]">{QUESTION}</h2>
-            <div className="mt-10 font-serif text-[clamp(1.25rem,2.2vw,2rem)] font-light leading-snug">
+            <div className="mt-6 font-serif text-[clamp(1.25rem,2.2vw,2rem)] font-light leading-snug">
               {LINES.map((line) => (
                 <p key={line} className="mt-4 first:mt-0">
                   {line}
@@ -87,18 +120,18 @@ export default function SequenceHome() {
   }
 
   return (
-    <div ref={ref} className="relative h-[170vh]" style={{ background: WINE }}>
+    <div ref={ref} className="relative h-[200vh]" style={{ background: WINE }}>
       <div className="sticky top-0 h-screen overflow-hidden">
         <Silhouette progress={scrollYProgress} />
         <Name />
 
         <motion.div
-          className="absolute inset-x-0 top-[42vh] sm:top-[48vh] z-10 px-6 sm:px-12"
+          className="absolute inset-x-0 top-[42vh] sm:top-[58vh] z-10 px-6 sm:px-12"
           style={{ background: CREAM, color: "#1A1A1A", opacity: clearOpacity }}
         >
           <div className="mx-auto max-w-[1100px] py-6 text-center sm:py-12" aria-hidden="true">
             <h2 className="font-serif text-[clamp(2rem,4.5vw,4rem)] font-light leading-[1.05]">{QUESTION}</h2>
-            <div className="mt-10 font-serif text-[clamp(1.25rem,2.2vw,2rem)] font-light leading-snug">
+            <div className="mt-6 font-serif text-[clamp(1.25rem,2.2vw,2rem)] font-light leading-snug">
               {shown.map((t, i) => (
                 <p key={i} className="mt-4 first:mt-0">
                   {t}
@@ -110,7 +143,7 @@ export default function SequenceHome() {
             </div>
           </div>
           <div className="sr-only">
-            <h2>{QUESTION}</h2>
+            <h2>{intro.kicker}</h2>
             {LINES.map((line) => (
               <p key={line}>{line}</p>
             ))}

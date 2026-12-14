@@ -1,14 +1,6 @@
-import type { Metadata } from "next";
-import FeaturedWork from "@/components/sections/FeaturedWork";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Explorations — Ipshita Rajkumari",
-};
-
+// The selected-work list lives on the home page. Old /explorations links land there.
 export default function ExplorationsPage() {
-  return (
-    <div className="pt-32 sm:pt-40">
-      <FeaturedWork />
-    </div>
-  );
+  redirect("/#selected-work");
 }

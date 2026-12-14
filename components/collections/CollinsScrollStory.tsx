@@ -28,8 +28,10 @@ function Layer({ progress, index, count, children }: { progress: MotionValue<num
   const opacity = useTransform(progress, [w.in, w.peakIn, w.peakOut, w.out], [index === 0 ? 1 : 0, 1, 1, index === count - 1 ? 1 : 0]);
   // Reduced motion keeps the cross-fade and drops the vertical drift.
   const y = useTransform(progress, [w.in, w.peakIn, w.peakOut, w.out], reduce ? [0, 0, 0, 0] : [28, 0, 0, -28]);
+  // A faded-out stop must not catch clicks meant for the active stop's controls.
+  const pointerEvents = useTransform(opacity, (v) => (v > 0.5 ? "auto" : "none"));
   return (
-    <motion.div style={{ opacity, y }} className="absolute inset-0 flex flex-col justify-center">
+    <motion.div style={{ opacity, y, pointerEvents }} className="absolute inset-0 flex flex-col justify-center">
       {children}
     </motion.div>
   );

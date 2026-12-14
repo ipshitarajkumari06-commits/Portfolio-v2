@@ -143,14 +143,20 @@ export function SpotCard({ children, className = "" }: { children: ReactNode; cl
 }
 
 // Headline words rise in one after another on load. Reduced motion shows the words at once.
+// The keyframes live outside the heading (see RevealStyles), so the heading holds only text.
+export function RevealStyles() {
+  return (
+    <style>{`
+      @keyframes word-in { from { opacity: 0; transform: translateY(40%) } to { opacity: 1; transform: none } }
+      @media (prefers-reduced-motion: reduce) { .word-in { animation: none !important; opacity: 1 !important; transform: none !important } }
+    `}</style>
+  );
+}
+
 export function RevealWords({ text }: { text: string }) {
   const words = text.split(" ");
   return (
     <>
-      <style>{`
-        @keyframes word-in { from { opacity: 0; transform: translateY(40%) } to { opacity: 1; transform: none } }
-        @media (prefers-reduced-motion: reduce) { .word-in { animation: none !important; opacity: 1 !important; transform: none !important } }
-      `}</style>
       {words.map((w, i) => (
         <span key={i}>
           <span
@@ -569,7 +575,7 @@ export function DayTimeline({ days, threads }: { days: TimelineDay[]; threads: T
           <p className="font-mono text-6xl font-light leading-none tabular-nums text-[#C9A46A] md:text-7xl">{pad(current.day)}</p>
           <div>
             <p className="font-sans text-base font-semibold text-fg md:text-lg">{current.added}</p>
-            <p className="mt-2 font-sans text-base font-light leading-relaxed text-left md:text-justify text-fg/80">{current.note}</p>
+            <p className="mt-2 font-sans text-base font-light leading-relaxed text-justify text-fg/80">{current.note}</p>
           </div>
         </div>
         {(current.tags?.length ?? 0) > 0 && (

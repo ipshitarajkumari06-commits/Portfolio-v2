@@ -1,27 +1,46 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
-const TARGET = "/#selected-work";
+const NEXT = "/#concepts";
 
-// A chat at the end of a case study. The page asks whether to go back to the
-// selected work. The reader can tap a reply, or type "yes" in the composer.
-// The plain link stays for anyone who would rather not answer.
-export default function BackPrompt() {
+// A chat at the end of a case study or a concept note. The page asks whether to go back,
+// or on to the next section. The reader taps a reply. Concept notes pass their own question and targets.
+export default function BackPrompt({
+  question = "Back to the selected work section?",
+  back,
+  next = NEXT,
+  previous,
+  redPill = false,
+}: {
+  question?: string;
+  back?: string;
+  next?: string;
+  // An optional third reply that goes to an earlier section, such as the selected work.
+  previous?: string;
+  // The red pill variant: Yes lets the reader choose between the selected work and the concept section; No ends the chat.
+  redPill?: boolean;
+} = {}) {
   const router = useRouter();
-  const [sent, setSent] = useState(false);
-  const [declined, setDeclined] = useState(false);
+  const pathname = usePathname();
+  // Back returns to the drum on this case's card: the glide ends there (see ScrollRings).
+  const slug = pathname.match(/^\/explorations\/([^/]+)/)?.[1];
+  const BACK = back ?? (slug ? `/?case=${slug}#selected-work` : "/#selected-work");
+  const [sent, setSent] = useState<string | null>(null);
+  const [reply, setReply] = useState("");
+  const [step, setStep] = useState<"ask" | "choose">("ask");
 
-  function answer() {
-    setSent(true);
-    window.setTimeout(() => router.push(TARGET), 2600);
+  function answer(target: string, text: string, label: string) {
+    setSent(label);
+    setReply(text);
+    window.setTimeout(() => router.push(target), 2600);
   }
 
-  const open = !sent && !declined;
+  const open = sent === null;
 
   return (
-    <div className="relative mx-auto mb-12 mt-24 flex max-w-2xl flex-col gap-4 md:mb-16 md:mt-32">
+    <div className={`relative mx-auto mb-12 flex max-w-2xl flex-col gap-4 md:mb-16 ${redPill ? "" : "mt-24 md:mt-32"}`}>
       <style
         dangerouslySetInnerHTML={{
           __html:
@@ -45,27 +64,80 @@ export default function BackPrompt() {
           </span>
         </span>
         <div className="max-w-[82%] rounded-2xl rounded-bl-sm border border-[#8E2B40] bg-[#141414] px-5 py-3">
-          <p className="font-sans text-lg font-light leading-relaxed text-fg/90">Back to the selected work section?</p>
+          <p className="font-sans text-lg font-light leading-relaxed text-fg/90">{question}</p>
         </div>
       </div>
 
       {/* Tappable replies */}
-      {open ? (
+      {redPill && open ? (
+        <div className="flex flex-wrap gap-3 pl-20">
+          {step === "ask" ? (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setReply("yes");
+                  setStep("choose");
+                }}
+                className="rounded-full bg-[#8E2B40] px-6 py-3 font-sans text-[15px] text-fg transition-opacity hover:opacity-85"
+              >
+                Yes
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setReply("no");
+                  setSent("Thank you for your time.");
+                }}
+                className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
+              >
+                No
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => answer(BACK, "the selected work", "Taking you to the selected work.")}
+                className="rounded-full bg-[#8E2B40] px-6 py-3 font-sans text-[15px] text-fg transition-opacity hover:opacity-85"
+              >
+                Selected work
+              </button>
+              <button
+                type="button"
+                onClick={() => answer(next, "the concept section", "Taking you to the concept section.")}
+                className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
+              >
+                Concept section
+              </button>
+            </>
+          )}
+        </div>
+      ) : !redPill && open ? (
         <div className="flex flex-wrap gap-3 pl-20">
           <button
             type="button"
-            onClick={answer}
+            onClick={() => answer(BACK, "yes", "Taking you back.")}
             className="rounded-full bg-[#8E2B40] px-6 py-3 font-sans text-[15px] text-fg transition-opacity hover:opacity-85"
           >
             Yes, take me back
           </button>
           <button
             type="button"
-            onClick={() => setDeclined(true)}
-            className="rounded-full border border-fg/25 px-6 py-3 font-sans text-[15px] text-fg/80 transition-colors hover:border-fg hover:text-fg"
+            onClick={() => answer(next, "take me to the next section", "Taking you to the next section.")}
+            className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
           >
-            Not now
+            Take me to the next section
           </button>
+          {previous ? (
+            <button
+              type="button"
+              onClick={() => answer(previous, "take me to the selected work", "Taking you to the selected work.")}
+              className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
+            >
+              Take me to the selected work
+            </button>
+          ) : null}
         </div>
       ) : null}
 
@@ -73,18 +145,12 @@ export default function BackPrompt() {
       {sent ? (
         <>
           <div className="max-w-[60%] self-end rounded-2xl rounded-br-sm bg-fg px-5 py-3">
-            <p className="font-sans text-lg font-light text-bg">yes</p>
+            <p className="font-sans text-lg font-light text-bg">{reply}</p>
           </div>
           <div className="max-w-[82%] self-start rounded-2xl rounded-bl-sm border border-[#8E2B40] bg-[#141414] px-5 py-3">
-            <p className="font-sans text-lg font-light text-fg/90">Taking you back.</p>
+            <p className="font-sans text-lg font-light text-fg/90">{sent}</p>
           </div>
         </>
-      ) : null}
-
-      {declined ? (
-        <div className="max-w-[82%] self-start rounded-2xl rounded-bl-sm border border-[#8E2B40] bg-[#141414] px-5 py-3">
-          <p className="font-sans text-lg font-light text-fg/90">No problem. Keep reading.</p>
-        </div>
       ) : null}
     </div>
   );

@@ -20,7 +20,7 @@ export default function Image() {
       >
         <div style={{ fontSize: 64, fontWeight: 300, letterSpacing: "-0.02em" }}>Ipshita Rajkumari</div>
         <div style={{ marginTop: 20, fontSize: 28, color: "#8C8C86", letterSpacing: "0.02em" }}>
-          Brand Strategist &amp; Experience Designer
+          Events, brands, stories and AI
         </div>
         <div style={{ marginTop: 48, width: 64, height: 3, background: "#B34A22" }} />
       </div>
