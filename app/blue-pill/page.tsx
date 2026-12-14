@@ -326,12 +326,12 @@ export default function BluePillPage() {
             </article>
             ) },
             { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
-            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
+            <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
-              <p className="text-justify">How separate AI agents check the work before it ships.</p>
-              <p className="text-justify">Five agents check this portfolio, each with one job: copy, design, inspiration, site health, and the live site.</p>
+              <p className="text-justify">Five separate AI agents check this portfolio's copy, design and live site before a change goes live.</p>
+              <p className="text-justify">Each agent has one job: copy, design, inspiration, site health, and the live site.</p>
               <AgentDiagram />
-              <p className="text-justify">Each agent reads and reports. None of them changes a file. Their findings come back to me, and I bring one list to you to approve before anything changes.</p>
+              <p className="text-justify">Each agent reads and reports. None of them changes a file. Their findings go to the lead reviewer, which combines them into one list without repetition for human approval before anything changes.</p>
               <p className="text-justify">Tools: Claude.</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">AI agents · Evaluation · Process design</p>
             </article>
