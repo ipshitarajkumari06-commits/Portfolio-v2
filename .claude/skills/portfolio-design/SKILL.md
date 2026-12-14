@@ -13,7 +13,7 @@ Governing copy rules are in `copy-stress-test` and `portfolio-copy`. This skill 
 - Theme tokens are in `app/globals.css` as RGB triplets: `--bg`, `--fg`, `--fg-muted`, `--line`, `--accent`. The default is dark (`bg 0 0 0`). `prefers-color-scheme: light` and an explicit `data-theme` override them. Use these tokens for shared components (nav, footer, text). Do not hard-code page colours in shared components.
 - Layout: `Nav` is fixed, `main` wraps each page in `PageTransition`, `Footer` is shared. Width uses `max-w-container` and `px-gutter`.
 - Motion: framer-motion `Reveal` pattern: start at `opacity 0, y 40`, reveal with `whileInView` once, `amount 0.3`, duration 1s, ease `[0.22, 1, 0.36, 1]`. Nav colour changes use `ease-cinematic`.
-- Reduced motion: respect `prefers-reduced-motion` on every animation (globals.css disables the CSS animations; use `motion-safe:` for Tailwind animations).
+- Reduced motion: respect `prefers-reduced-motion` on every animation. `globals.css` only sets scroll behaviour to auto under that query, so each component handles its own motion: framer-motion components use `useReducedMotion()` (as `Area` and the agent diagram do), and Tailwind animations use `motion-safe:`.
 - Home: the orb (`OrbPrompt`, `NeuronOrb`) asks the reader to choose. Red pill is the experiential work; blue pill is the beyond-experiential page.
 - Pills: red `#8E2B40` / `#6B1E2E`, cream text `#F3EDE0`, dark glass `#141414`. The blue pill page is the AI-led page in this skill.
 - Case studies live in `app/explorations/*` with copy in `lib/collections/*`. Each case takes its own palette and visual language from the brand and the work's inspiration. Do not force the blue pill palette onto a red-pill case.
@@ -126,6 +126,21 @@ Cards and panels on the navy background use cyan at low opacity, not solid fills
 - Cards in the fan sit in corner-bracket frames. Opened card content appears below the fan.
 - The machine backdrop is decorative: absolute, `-z-10`, `aria-hidden`. Let it extend past the screen edge; do not let it cause horizontal scroll.
 - Diagrams are SVG with a `viewBox` and an `aria-label`. Each diagram has a text version in a disclosure (`<details>`) for screen readers and skimmers. Keep the text version.
+
+## Flow diagrams (SVG)
+
+Used by the agentic workflow card (`app/blue-pill/AgentDiagram.tsx`). Keep them readable before they are impressive.
+
+- Layout: top-down flow. Sources in a row, the hub above or below them, the human step at the end. Each element has one job.
+- Connectors: straight runs joined by rounded elbows (`route()` in `AgentDiagram.tsx`). No curves that cross other elements. One thin stroke (`1.5`), with a glow only when the line is the active one.
+- Direction: arrowheads (`ag-arrow-c` cyan, `ag-arrow-b` butter) at the end of each connector. A node dot marks where a line starts or joins.
+- Accent: cyan for reports, butter for the handoff and the human step only. Do not add a third accent.
+- Blocks: raised keys (`Slab`) with a darker base, a bevelled inner edge and a lit top face (`keyFace` gradient). Warm gradient (`keyFaceWarm`) only on the human key.
+- No clutter: no background grid, no window patterns, no glow halos on connectors, no dashed platform outlines, no labels that repeat what a neighbour says.
+- Labels: printed on or directly beside their own shape, never between two shapes. A label near a tile must be clearly closer to that tile than to any other.
+- Motion: travelling dots run along connectors (`Pulse`). Skip them under `prefers-reduced-motion`.
+- Overflow: the SVG has a minimum width and scrolls sideways inside its card; check the right-hand elements at real pane widths.
+- Checks: no text overlaps and no text outside the `viewBox`. Check with `getBBox` on the SVG text, and state any labels you could not check.
 
 ## Motion and transitions
 

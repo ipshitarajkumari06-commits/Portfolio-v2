@@ -15,6 +15,7 @@ Then:
 
 - Read the exact code for the page or component the user names (use Grep to locate it). Do not work from memory.
 - Compare the code with the skill, value by value: colours, font classes, text sizes, spacing, grid breakpoints, motion and easing, and labels.
+- For flow diagrams (SVG, such as `app/blue-pill/AgentDiagram.tsx`), check the "Flow diagrams" section of the skill: straight runs with rounded elbows, no crossing curves, one accent per role, raised-key blocks, no clutter elements, labels beside their own shape, and motion off under reduced motion.
 - Check the pre-ship checks that can be checked by reading: type-check command, horizontal overflow risks (wide fixed widths, `min-w` values), missing `aria-label` or `alt`, `prefers-reduced-motion` handling, and `text-justify` on body text only.
 - Report in this order:
   1. **Result in one line:** the main mismatch, or that the page matches the rules.
