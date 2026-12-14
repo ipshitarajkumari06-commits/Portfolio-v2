@@ -1096,7 +1096,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           {scrap ? (
             <ul className="mt-4 grid gap-6 sm:grid-cols-2">
               {c.highlights.map((h, i) => (
-                <li key={h} className="scrap-sticky text-justify font-sans text-[16px]" style={{ transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)` }}>
+                <li key={h} className="scrap-sticky text-left font-sans text-[16px]" style={{ transform: `rotate(${i % 2 ? 1.2 : -1.2}deg)` }}>
                   {h}
                 </li>
               ))}
@@ -1104,7 +1104,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           ) : (
             <ul className="mt-4 grid gap-3 sm:grid-cols-2">
               {c.highlights.map((h) => (
-                <li key={h} className="border-t pt-3 text-justify font-sans text-[16px]" style={{ borderColor: `${c.tone.fg}33` }}>
+                <li key={h} className="border-t pt-3 text-left font-sans text-[16px]" style={{ borderColor: `${c.tone.fg}33` }}>
                   {h}
                 </li>
               ))}
