@@ -282,7 +282,12 @@ export default function BluePillPage() {
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">An example of how a client brief moves from email to Closed. A human acts at the seven steps marked in gold.</p>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">Claude checks, drafts and runs tools. A human reviews, approves, sends and sets the direction. The client sends the brief and replies.</p>
-              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Tools: n8n for the workflow, Nano Banana for images and Higgsfield for video.</p>
+              <ul className="list-disc space-y-1 pl-5 font-sans text-sm leading-snug opacity-80 text-justify">
+                <li><span className="font-semibold">Output:</span> 2 to 3 pitches a week.</li>
+                <li><span className="font-semibold">Time:</span> about half the time per pitch.</li>
+                <li><span className="font-semibold">Team:</span> down to two or three people, as AI made it possible.</li>
+              </ul>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Tools: Claude, ChatGPT, n8n to build the workflow, Nano Banana for images and Higgsfield for video.</p>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
             ) },

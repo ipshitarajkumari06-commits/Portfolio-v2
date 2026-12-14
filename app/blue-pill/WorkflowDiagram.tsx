@@ -16,7 +16,7 @@ type Line = { t: string; c?: string };
 const STEP_LIST = [
   { t: "Brief in", d: "The client's brief arrives by email.", human: false },
   { t: "Claude checks the brief", d: "If it has questions, Claude drafts them as an email.", human: false },
-  { t: "Human reviews the questions", d: "Human edits and sends them. The work waits for the reply. If the client rejects the work, it stays open until a human says end.", human: true },
+  { t: "Human reviews the questions", d: "Human edits and sends them. The work waits for the reply. If the client rejects the questions, it stays open until a human says end.", human: true },
   { t: "Claude drafts the proposal", d: "Version 1, only when the brief has no open questions.", human: false },
   { t: "Human approves the proposal", d: "Nothing moves on without human approval. A reject returns to Claude as a new version. After two rejects in a row at this step, a human brainstorms a fresh direction with Claude. Each step counts its own rejects, and a fresh direction resets both counts. Rejects have no limit; the loop stays open until a human says end.", human: true },
   { t: "Human gives the creative direction", d: "A visual brief for Claude, when images or video are needed. Claude then runs Nano Banana for images and Higgsfield for video.", human: true },
@@ -55,13 +55,13 @@ const STANDARD: Step[] = [
   { id: "approve1", t: "Human rejects it. Claude redrafts it after the first reject." },
   { id: "proposal", t: "Claude drafts version 2." },
   { id: "approve1", t: "Human approves the proposal." },
-  { id: "direction", t: "Human sets the creative direction, and Claude brainstorms the brief." },
-  { id: "spend", t: "Human approves the spend cap." },
-  { id: "tools", t: "Claude runs Nano Banana for images and Higgsfield for video." },
+  { id: "direction", t: "If images or video are needed, human sets the creative direction, and Claude brainstorms the brief." },
+  { id: "spend", t: "If visuals are needed, human approves the spend cap." },
+  { id: "tools", t: "If visuals are needed, Claude runs Nano Banana for images and Higgsfield for video." },
   { id: "approve2", t: "Human approves the deck and visuals." },
   { id: "email", t: "Claude drafts the email, labelled v1." },
   { id: "send", t: "Human sends it to the client." },
-  { id: "closed", t: "Closed, when a human says end." },
+  { id: "closed", t: "Closed, when a human says end. This can happen at any step." },
 ];
 
 const SCENARIOS: { key: string; label: string; keywords: string[]; note: string; steps: Step[] }[] = [
