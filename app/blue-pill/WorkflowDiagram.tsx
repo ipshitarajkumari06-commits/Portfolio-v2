@@ -16,17 +16,17 @@ type Line = { t: string; c?: string };
 const STEP_LIST = [
   { t: "Brief in", d: "The client's brief arrives by email.", human: false },
   { t: "Claude checks the brief", d: "If it has questions, Claude drafts them as an email.", human: false },
-  { t: "Human reviews the questions", d: "Human edits and sends them. The work waits for the reply. If the client rejects the questions, it stays open until a human says end.", human: true },
+  { t: "Human reviews the questions", d: "Human edits and sends them. The work waits for the reply. If the client rejects the questions, it stays open until a human says to end.", human: true },
   { t: "Claude drafts the proposal", d: "Version 1, only when the brief has no open questions.", human: false },
-  { t: "Human approves the proposal", d: "Nothing moves on without human approval. A reject returns to Claude as a new version. After two rejects in a row at this step, a human brainstorms a fresh direction with Claude. Each step counts its own rejects, and a fresh direction resets both counts. Rejects have no limit; the loop stays open until a human says end.", human: true },
+  { t: "Human approves the proposal", d: "Nothing moves on without human approval. A reject returns to Claude as a new version. After two rejects in a row at this step, a human brainstorms a fresh direction with Claude. Each step counts its own rejects, and a fresh direction resets both counts. Rejects have no limit; the loop stays open until a human says to end.", human: true },
   { t: "Human gives the creative direction", d: "A visual brief for Claude, when images or video are needed. Claude then runs Nano Banana for images and Higgsfield for video.", human: true },
-  { t: "Human approves the spend", d: "Image and video use credits. Spend has a cap. At the cap, generation pauses and finished visuals are kept. A human approves any top-up. If a human declines, generation stays paused, finished visuals are kept, and the work stays open until a human says end.", human: true },
+  { t: "Human approves the spend", d: "Image and video use credits. Spend has a cap. At the cap, generation pauses and finished visuals are kept. A human approves any top-up. If a human declines, generation stays paused, finished visuals are kept, and the work stays open until a human says to end.", human: true },
   { t: "Claude drafts the deck", d: "PowerPoint, from the approved proposal, with images (Nano Banana) and video (Higgsfield) where needed.", human: false },
   { t: "Human approves the deck", d: "The final check, including that the visuals match the approved proposal. A reject redrafts the deck, and any new visuals pass the spend step again. After two rejects in a row, a human brainstorms a fresh angle with Claude, then Claude redrafts. Rejects have no limit.", human: true },
   { t: "Claude drafts the email", d: "The deck goes to the inbox as a draft, labelled by version.", human: false },
   { t: "Human sends it", d: "Human sends it to the client.", human: true },
-  { t: "Closed", d: "The work closes when a human says end, from any step.", human: true },
-  { t: "If the client answers", d: "Answers return to Claude, which re-checks the brief. Questions can go back and forth; the loop stays open until a human says end. With no questions left, the proposal is drafted. Without a reply, a human chases.", human: false },
+  { t: "Closed", d: "The work closes when a human says to end, from any step.", human: true },
+  { t: "If the client answers", d: "Answers return to Claude, which re-checks the brief. Questions can go back and forth; the loop stays open until a human says to end. With no questions left, the proposal is drafted. Without a reply, a human chases.", human: false },
   { t: "If the client asks for changes", d: "After sending, changes restart the proposal and reset both reject counts. Copy and visuals are redone where they change, the cap carries over, and both approvals run again. Changes have no round limit.", human: false },
 ];
 
@@ -49,7 +49,7 @@ const STANDARD: Step[] = [
   { id: "brief", t: "The brief arrives by email." },
   { id: "claude", t: "Claude checks it and finds questions." },
   { id: "questions", t: "If there are questions, they come to a human first." },
-  { id: "review", t: "Human sends the questions. The work waits, and stays open until a human says end." },
+  { id: "review", t: "Human sends the questions. The work waits, and stays open until a human says to end." },
   { id: "claude", t: "The answers come back to Claude, which re-checks the brief. No questions are left." },
   { id: "proposal", t: "Claude drafts the proposal, version 1." },
   { id: "approve1", t: "Human rejects it. Claude redrafts it after the first reject." },
@@ -61,7 +61,7 @@ const STANDARD: Step[] = [
   { id: "approve2", t: "Human approves the deck and visuals." },
   { id: "email", t: "Claude drafts the email, labelled v1." },
   { id: "send", t: "Human sends it to the client." },
-  { id: "closed", t: "Closed, when a human says end. This can happen at any step." },
+  { id: "closed", t: "Closed, when a human says to end. This can happen at any step." },
 ];
 
 const SCENARIOS: { key: string; label: string; keywords: string[]; note: string; steps: Step[] }[] = [
@@ -72,14 +72,14 @@ const SCENARIOS: { key: string; label: string; keywords: string[]; note: string;
     { id: "approve1", t: "Human approves the proposal." },
     { id: "direction", t: "Human sets the creative direction." },
     { id: "spend", t: "The spend cap runs out. Generation pauses; finished visuals are kept." },
-    { id: "spend", t: "Human declines the top-up. The work stays open until a human says end." },
+    { id: "spend", t: "Human declines the top-up. The work stays open until a human says to end." },
   ] },
-  { key: "noreply", label: "No reply from the client", keywords: ["no reply", "silent", "ignore", "chase", "no answer"], note: "The work waits for the reply and stays open until a human says end.", steps: [
+  { key: "noreply", label: "No reply from the client", keywords: ["no reply", "silent", "ignore", "chase", "no answer"], note: "The work waits for the reply and stays open until a human says to end.", steps: [
     { id: "brief", t: "The brief arrives by email." },
     { id: "claude", t: "Claude checks it and finds questions." },
     { id: "questions", t: "If there are questions, they come to a human first." },
     { id: "review", t: "Human sends the questions. No reply: a human chases." },
-    { id: "review", t: "Still no reply. The work stays open until a human says end." },
+    { id: "review", t: "Still no reply. The work stays open until a human says to end." },
   ] },
   { key: "deck-rejects", label: "Deck rejected", keywords: ["deck", "visual"], note: "A deck reject redrafts the deck, and any new visuals pass the spend step again.", steps: [
     { id: "brief", t: "The brief arrives by email." },
@@ -95,7 +95,7 @@ const SCENARIOS: { key: string; label: string; keywords: string[]; note: string;
     { id: "approve2", t: "Human approves the deck and visuals." },
     { id: "email", t: "Claude drafts the email, labelled v1." },
     { id: "send", t: "Human sends it to the client." },
-    { id: "closed", t: "Closed, when a human says end." },
+    { id: "closed", t: "Closed, when a human says to end." },
   ] },
   { key: "proposal-rejects", label: "Two proposal rejects", keywords: ["reject", "proposal"], note: "After two rejects in a row at the proposal, a human brainstorms a fresh direction.", steps: [
     { id: "brief", t: "The brief arrives by email." },
@@ -110,7 +110,7 @@ const SCENARIOS: { key: string; label: string; keywords: string[]; note: string;
     { id: "approve2", t: "Human approves the deck and visuals." },
     { id: "email", t: "Claude drafts the email, labelled v1." },
     { id: "send", t: "Human sends it to the client." },
-    { id: "closed", t: "Closed, when a human says end." },
+    { id: "closed", t: "Closed, when a human says to end." },
   ] },
   { key: "changes", label: "Client asks for changes", keywords: ["change", "revision", "after sending", "redo", "edit"], note: "Changes after sending restart the proposal. Copy and visuals are redone where they change.", steps: [
     { id: "brief", t: "The brief arrives by email." },
@@ -131,7 +131,7 @@ const SCENARIOS: { key: string; label: string; keywords: string[]; note: string;
     { id: "approve2", t: "Human approves the revised deck." },
     { id: "email", t: "Claude drafts the email, labelled v2." },
     { id: "send", t: "Human sends version 2." },
-    { id: "closed", t: "Closed, when a human says end." },
+    { id: "closed", t: "Closed, when a human says to end." },
   ] },
   { key: "standard", label: "Standard run", keywords: [], note: "One brief with one proposal reject, from the questions to Closed.", steps: STANDARD },
 ];
@@ -235,7 +235,7 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
         </p>
       </div>
       <div>
-        <svg viewBox="0 0 960 500" role="img" aria-label="Workflow: a brief arrives by email and Claude checks it. If there are questions, Claude drafts them and a human sends them; answers return to Claude and can go back and forth until a human says end. A client reject also stays open until a human says end. If there are no questions, Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Human gives the creative direction and approve the spend, with a spend cap and top-ups only on approval. Claude runs Nano Banana for images and Higgsfield for video, Claude drafts the deck and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Claude drafts the email, labelled by version, and a human sends it. Client changes after sending restart the proposal, and the work closes only when a human says end." className="hidden sm:block sm:mx-auto sm:w-full sm:max-w-[880px]">
+        <svg viewBox="0 0 960 500" role="img" aria-label="Workflow: a brief arrives by email and Claude checks it. If there are questions, Claude drafts them and a human sends them; answers return to Claude and can go back and forth until a human says to end. A client reject also stays open until a human says to end. If there are no questions, Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Human gives the creative direction and approve the spend, with a spend cap and top-ups only on approval. Claude runs Nano Banana for images and Higgsfield for video, Claude drafts the deck and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Claude drafts the email, labelled by version, and a human sends it. Client changes after sending restart the proposal, and the work closes only when a human says to end." className="hidden sm:block sm:mx-auto sm:w-full sm:max-w-[880px]">
           <defs>
             <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill={INK} />
@@ -261,7 +261,7 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <path d="M 510 72 V 120" fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <text x="518" y="100" fontFamily={FONT} fontSize="14" fill={butter}>No</text>
 
-          <Node active={cur === "review"} x={40} y={120} w={140} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: CORAL }, { t: "a human says end", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "review"} x={40} y={120} w={140} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: CORAL }, { t: "a human says to end", c: CORAL }]} human butter={butter} />
           {/* Answers: back up the left edge into the brief, as an email */}
           <path d="M 40 176 H 16 V 44 H 40" fill="none" stroke={butter} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-butter)" />
           <text x="10" y="110" textAnchor="middle" fontFamily={FONT} fontSize="12" letterSpacing="1" fill={butter} transform="rotate(-90 10 110)">ANSWERS</text>
@@ -300,7 +300,7 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <line x1="730" y1="200" x2="730" y2="178" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <Node active={cur === "send"} x={660} y={120} w={140} h={58} title="Human sends" lines={[{ t: "To the client" }]} human butter={butter} />
           <line x1="800" y1="149" x2="840" y2="149" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
-          <Node active={cur === "closed"} x={840} y={120} w={100} h={58} title="Closed" lines={[{ t: "Human says end" }]} human butter={butter} />
+          <Node active={cur === "closed"} x={840} y={120} w={100} h={58} title="Closed" lines={[{ t: "Human says to end" }]} human butter={butter} />
           <path d="M 890 262 V 182" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow)" />
           <text x="890" y="280" textAnchor="middle" fontFamily={FONT} fontSize="12" fill={SUB}>End, from any step</text>
 
@@ -320,7 +320,7 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <text x="404" y="424" textAnchor="end" fontFamily={FONT} fontSize="12" fill={CORAL}>Declined: paused, open</text>
         </svg>
         {/* Phone: one column with the loops kept as side lanes. No sideways scroll. */}
-        <svg viewBox="0 0 380 1300" role="img" aria-label="Workflow, one column: brief, Claude check, questions. Yes: a human reviews, and it stays open until a human says end. No: Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Then a human direction, the spend with a spend cap, the tools, the deck approval with the same reject rule, the email, a human sends, and the work closes when a human says end. Client changes after sending restart the proposal." className="block w-full sm:hidden">
+        <svg viewBox="0 0 380 1300" role="img" aria-label="Workflow, one column: brief, Claude check, questions. Yes: a human reviews, and it stays open until a human says to end. No: Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Then a human direction, the spend with a spend cap, the tools, the deck approval with the same reject rule, the email, a human sends, and the work closes when a human says to end. Client changes after sending restart the proposal." className="block w-full sm:hidden">
           <defs>
             <marker id="wf-m-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill={INK} />
@@ -344,7 +344,7 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <text x="218" y="254" fontFamily={FONT} fontSize="14" fill={butter}>Yes</text>
           <path d="M 320 208 H 340 V 420 H 320" fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <text x="326" y="200" fontFamily={FONT} fontSize="14" fill={butter}>No</text>
-          <Node active={cur === "review"} x={100} y={262} w={220} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: CORAL }, { t: "a human says end", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "review"} x={100} y={262} w={220} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: CORAL }, { t: "a human says to end", c: CORAL }]} human butter={butter} />
           {/* Answers: up the left edge into the brief, as an email */}
           <path d="M 100 300 H 20 V 44 H 100" fill="none" stroke={butter} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-butter)" />
           <text x="12" y="170" textAnchor="middle" fontFamily={FONT} fontSize="12" letterSpacing="1" fill={butter} transform="rotate(-90 12 170)">ANSWERS</text>
@@ -371,7 +371,7 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <line x1="210" y1="1106" x2="210" y2="1134" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <Node active={cur === "send"} x={100} y={1134} w={220} h={58} title="Human sends" lines={[{ t: "To the client" }]} human butter={butter} />
           <line x1="210" y1="1192" x2="210" y2="1220" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
-          <Node active={cur === "closed"} x={100} y={1220} w={220} h={58} title="Closed" lines={[{ t: "Human says end" }]} human butter={butter} />
+          <Node active={cur === "closed"} x={100} y={1220} w={220} h={58} title="Closed" lines={[{ t: "Human says to end" }]} human butter={butter} />
 
           {/* Client changes after sending: back up the right lane into the proposal */}
           <path d="M 320 1163 H 358 V 445 H 320" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
