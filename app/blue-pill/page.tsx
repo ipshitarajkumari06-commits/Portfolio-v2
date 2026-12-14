@@ -303,7 +303,7 @@ export default function BluePillPage() {
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Web portfolio</h3>
               <p className="text-justify">This portfolio is built with an AI coding assistant that drafts components, layout and copy. I review each change, request revisions, and decide what ships.</p>
               <p className="text-justify">Tools: Claude.</p>
-              <p className="text-justify">Every change was type-checked before it was committed, and most were checked in the browser at desktop and phone widths. Nothing was pushed without my approval.</p>
+              <p className="text-justify">Every change was type-checked before it was committed, and most were checked at desktop and phone widths. Nothing was pushed without my approval.</p>
               <div className="grid gap-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Brief and review</p>
                 <p className="text-justify"><span className="font-semibold">Brief:</span> describe the AI work plainly, with every claim checked against what was done.</p>
@@ -320,7 +320,7 @@ export default function BluePillPage() {
                   <li className="text-justify"><span className="font-semibold">A style per case:</span> each case study takes its own visual language from the brand and the work's inspiration, not one house look.</li>
                 </ol>
               </div>
-                            <p className="text-justify">What it shows: I can direct AI through real product work, keep the decisions human, and test before anything goes live.</p>
+                            <p className="text-justify">What it shows: how I use AI on real work, where I keep the decisions, and how I check the output before it ships.</p>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
