@@ -121,13 +121,9 @@ export default function ContactPage() {
           </Reveal>
           <Reveal delay={0.24}>
             <p className="mt-12 font-sans text-base font-light text-fg/70">
-              Or see the work first:{" "}
+              Or{" "}
               <Link href="/#selected-work" className="underline decoration-line underline-offset-4 hover:text-accent">
-                Selected work
-              </Link>
-              {" · "}
-              <Link href="/blue-pill" className="underline decoration-line underline-offset-4 hover:text-accent">
-                Blue pill
+                go back to home
               </Link>
             </p>
           </Reveal>
