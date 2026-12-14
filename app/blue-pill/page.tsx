@@ -328,12 +328,19 @@ export default function BluePillPage() {
             { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
             <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
-              <p className="text-justify">Five separate AI agents check this portfolio's copy, design and live site before a change goes live.</p>
-              <p className="text-justify">Each agent has one job: copy, design, inspiration, site health, and the live site.</p>
+              <p className="text-justify">Five AI review agents keep this portfolio clean and working. None of them changes a file, and a human approves, skips or holds each item before anything changes.</p>
+              <p className="text-justify">Each agent has one job: copy, design, outside references, site health and the live site.</p>
               <AgentDiagram />
-              <p className="text-justify">Each agent reads and reports. None of them changes a file. Their findings go to the lead reviewer, which combines them into one list without repetition for human approval before anything changes.</p>
+              <div className="grid gap-2">
+                <p className="text-justify">Each agent reports to the lead reviewer, which removes duplicates, flags conflicts and returns one list.</p>
+                <ul className="list-disc space-y-1 pl-5 text-justify">
+                  <li>Copy stress test on this card: 4 issues found, 4 fixed.</li>
+                  <li>Browser check of the diagram: no overlapping labels.</li>
+                  <li>Type check: passing.</li>
+                </ul>
+              </div>
               <p className="text-justify">Tools: Claude.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">AI agents · Evaluation · Process design</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Human-in-the-loop · Evaluation · Process design</p>
             </article>
             ) },
             { id: "next", tag: "Coming soon", title: "Two AI products", content: (

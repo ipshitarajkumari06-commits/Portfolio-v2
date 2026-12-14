@@ -27,7 +27,7 @@ export default function ContactPage() {
           <Reveal delay={0.16}>
             <a
               href={`mailto:${contact.email}`}
-              className="mt-10 inline-block font-serif text-2xl text-fg underline decoration-line underline-offset-8 transition-colors hover:text-accent md:text-3xl"
+              className="mt-10 inline-block max-w-full break-all font-serif text-2xl text-fg underline decoration-line underline-offset-8 transition-colors hover:text-accent md:text-3xl"
             >
               {contact.email}
             </a>

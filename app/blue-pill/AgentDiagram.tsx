@@ -1,5 +1,5 @@
 "use client";
-// The agent loop as a clean flow: five report tiles feed the lead reviewer, which hands one list to You.
+// The agent loop as a clean flow: five report tiles feed the lead reviewer, which returns one list to the human.
 // Design inspiration sends its brief to design review. Lines are straight runs with rounded elbows and arrows show direction.
 // Hover or focus previews a part; click or Enter pins it.
 import { useState } from "react";
@@ -16,21 +16,21 @@ const TILE = "rgba(8,24,34,0.92)";
 
 const AGENTS = [
   { t: "Copy stress test", d: "Strategy, flow, grammar", detail: "Checks the copy for strategy, flow, narrative, grammar, visual language and repetition, then proposes exact fixes." },
-  { t: "Design review", d: "Palette, type, motion", detail: "Compares the code with the design rules: palette, type, layout, motion and the checks before a change ships." },
-  { t: "Design inspiration", d: "Outside references", detail: "Looks at well-made sites for ideas, flags dated sections, and hands a brief to design review. It only reads." },
-  { t: "Site health", d: "Type check, git, drift", detail: "Runs the type check, reads the git state, and checks that agent and skill files still match the code." },
-  { t: "Live-site checks", d: "Console, images, access", detail: "Opens each page in the browser and checks loading, console errors, broken images, phone-width overflow and access." },
+  { t: "Design review", d: "Palette, type, motion", detail: "Compares the code with the design rules for palette, type, layout and motion, and checks each change before it ships." },
+  { t: "Design inspiration", d: "Outside references", detail: "Looks at well-made sites for ideas, flags dated sections, and sends a brief to design review. It only reads." },
+  { t: "Site health", d: "Type check, git, drift", detail: "Reports on the type check, the git status and the agent files. It runs a command only after a human approves it." },
+  { t: "Live-site checks", d: "Errors, images, access", detail: "Opens each page in the browser and checks that it loads, has no browser errors or broken images, fits phone width, and meets basic accessibility checks." },
 ];
 
 const LEAD_DETAIL = "Combines all five reports into one list, removes duplicates and flags conflicts. It reads files only.";
-const YOU_DETAIL = "You approve, skip or hold each item. Nothing changes until you say yes.";
-const IDLE_DETAIL = "Hover or tap an agent, the lead reviewer or you to see what it does.";
+const YOU_DETAIL = "Each item waits here for one decision: approve, skip or hold.";
+const IDLE_DETAIL = "Hover or tap an agent, the lead reviewer or the human to see what it does.";
 
 const STEP_LIST = [
-  { t: "Check the work", d: "Design inspiration hands a brief to design review. Each agent writes a report, and none changes a file.", human: false },
-  { t: "Combine the reports", d: "It removes duplicates, marks conflicts, and returns one list.", human: false },
-  { t: "Approve, skip or hold each item", d: "Nothing changes until you say yes.", human: true },
-  { t: "Make approved changes", d: "Only the items you approved are changed.", human: false },
+  { t: "Checks", d: "Design inspiration sends its brief to design review. Every agent reports back.", human: false },
+  { t: "Combines", d: "The lead reviewer returns one list.", human: false },
+  { t: "Approves", d: "A human approves, skips or holds each item before anything changes.", human: true },
+  { t: "Makes", d: "Only the approved items are changed.", human: false },
 ];
 
 // Flow layout, in SVG units. Five report tiles sit in one row under the lead reviewer.
@@ -126,7 +126,7 @@ export default function AgentDiagram() {
   return (
     <div>
       <div className="w-full min-w-0 overflow-x-auto">
-      <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Agent loop as a flow: five review agents each send a report to the lead reviewer, which combines them into one list. Design inspiration hands its brief to design review. A human approves, skip or hold each item. Nothing changes until you say yes." className="mx-auto h-auto w-full max-w-[800px]" style={{ minWidth: 640, fontFamily: "var(--font-body), ui-sans-serif, system-ui" }}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Agent loop as a flow: five review agents each send a report to the lead reviewer, which combines them into one list. Design inspiration sends its brief to design review. A human approves, skips or holds each item before anything changes." className="mx-auto h-auto w-full max-w-[800px]" style={{ minWidth: 640, fontFamily: "var(--font-body), ui-sans-serif, system-ui" }}>
         <defs>
           <linearGradient id="keyFace" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="rgba(34,70,86,0.96)" />
@@ -197,7 +197,7 @@ export default function AgentDiagram() {
         })}
 
         {/* Human: approval console */}
-        <g {...interactive("you")} aria-label="Human: approve, skip or hold each item. Nothing changes until you say yes." opacity={youLit ? 1 : 0.6}>
+        <g {...interactive("you")} aria-label="Human: approves, skips or holds each item before anything changes." opacity={youLit ? 1 : 0.6}>
           <Slab x={YOU.x} y={YOU.y} w={YOU.w} h={YOU.h} rx={12} fill="url(#keyFaceWarm)" stroke={BUTTER} strokeWidth={pinned === "you" ? 2.4 : 1.4} />
           {focus === "you" && <rect x={YOU.x - 8} y={YOU.y - 8} width={YOU.w + 16} height={YOU.h + 16} rx={14} fill="none" stroke={BUTTER} strokeWidth="2" strokeDasharray="4 3" />}
           <text x={YOU.x + YOU.w / 2} y={YOU.y + 22} textAnchor="middle" fontFamily={MONO} fontSize="11" letterSpacing="2" fill={BUTTER}>HUMAN</text>
@@ -209,7 +209,7 @@ export default function AgentDiagram() {
 
       <p className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.12em]">
         <span style={{ color: CYAN }}>— Reports (cyan)</span>
-        <span style={{ color: BUTTER }}>— Brief (3 → 2) and the one list to you</span>
+        <span style={{ color: BUTTER }}>— Brief (3 → 2) and the one list to the human</span>
       </p>
 
       <div className="mt-4 min-h-[4.5rem] rounded-2xl border p-6 font-sans text-base leading-relaxed text-justify" style={{ borderColor: "rgba(92,225,230,0.3)", background: PANEL }}>
