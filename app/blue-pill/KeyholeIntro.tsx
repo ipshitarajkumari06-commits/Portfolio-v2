@@ -72,7 +72,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const keyScale = useTransform(p, [0, 0.3, 0.45], [1, 1.4, 12]);
   const keyStyle = { scale: keyScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
   const pushScale = useTransform(p, [0.3, 0.6, 0.84], [1, 6, 14]);
-  const stageBlur = useTransform(p, [0.6, 0.84], [0, 2]);
+  const stageBlur = useTransform(p, [0.6, 0.84], [0, 0]);
   const stageFilter = useTransform(stageBlur, (b) => `blur(${b}px)`);
   // The corridor is an HTML layer, so its zoom origin is a percentage: the doorway cloud at 50% / 46.6% (cloud centre in corridor.jpg, 540px / 895px of 1080x1920).
   const corridorStyle = { scale: pushScale, transformOrigin: "50% 46.6%" } as const;
@@ -81,7 +81,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   // Late in the scroll the cloud swells, darkens and blurs into smoke.
   const smokeOpacity = useTransform(p, [0.6, 0.84], [0, 0.45]);
   // Once the keyhole opens, the smoke goes solid so the page only shows through the hole.
-  const solidOpacity = useTransform(p, [0.82, 0.83], [0, 1]);
+  const solidOpacity = useTransform(p, [0.8, 0.84], [0, 1]);
   // Drifting cloud texture over the purple, so the camera reads as moving through cloud.
   const cloudFx = useTransform(p, [0.82, 0.9], [0, 0.9]);
   // The keyhole in the smoke zooms open onto the UN section, the same way the first keyhole opened the corridor.
@@ -95,8 +95,6 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const holeScale = useTransform(p, [0.84, 0.86, 0.98], [0, 1, 14]);
   const holeStyle = { scale: holeScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
   const titleOpacity = useTransform(p, [0, 0.2, 0.27], [1, 1, 0]);
-  // Soft focus on the doorway cloud while the keyhole is the picture; it clears as the camera moves in.
-  const doorBlur = useTransform(p, [0, 0.2, 0.36], [1, 1, 0]);
 
   return (
     // While the intro runs, the stage is pinned inside a 400vh track. Once the keyhole has opened,
@@ -152,7 +150,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             {/* Smoke: soft, low-contrast cloud billows. No displacement, so it reads as vapour rather than a map. */}
             <filter id="smoke-swirl" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
               <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0032" numOctaves="4" seed="5">
-                <animate attributeName="baseFrequency" dur="30s" values="0.0022 0.0032;0.0028 0.004;0.0022 0.0032" repeatCount="indefinite" />
+                <animate attributeName="baseFrequency" dur="60s" values="0.0022 0.0032;0.0026 0.0036;0.0022 0.0032" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite" />
               </feTurbulence>
               <feGaussianBlur stdDeviation="22" />
               <feColorMatrix type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.74  0 0 0 0 0.92  0 0 0 1.6 -0.55" />
@@ -180,23 +178,6 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
                 <motion.div style={{ ...corridorStyle, width: "100%", height: "100%", position: "relative" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/blue-pill/corridor.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                  {/* Soft-focus the doorway cloud: a blurred patch over it, feathered at the edges */}
-                  <motion.div
-                    aria-hidden
-                    style={{
-                      opacity: doorBlur,
-                      position: "absolute",
-                      left: `${(CLOUD_X / 1080) * 100}%`,
-                      top: `${(CLOUD_Y / 1920) * 100}%`,
-                      width: "30%",
-                      height: "18%",
-                      transform: "translate(-50%, -50%)",
-                      backdropFilter: "blur(7px)",
-                      WebkitBackdropFilter: "blur(7px)",
-                      maskImage: "radial-gradient(closest-side, #000 35%, transparent 100%)",
-                      WebkitMaskImage: "radial-gradient(closest-side, #000 35%, transparent 100%)",
-                    }}
-                  />
                 </motion.div>
               </foreignObject>
             </g>
