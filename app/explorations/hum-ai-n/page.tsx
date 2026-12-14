@@ -59,11 +59,11 @@ export default function HumAiNPage() {
       <div className="mx-auto mt-[clamp(1.5rem,4vh,2.5rem)] flex max-w-2xl flex-col">
         {c.firstInstinct.lines.map((line, i) => (
           <Reveal key={i} delay={i * 0.08} className={i === 0 ? "" : "mt-3"}>
-            <p className="font-serif text-xl leading-snug text-fg/75 text-justify md:text-2xl">{line}</p>
+            <p className="font-serif text-xl leading-snug text-fg/75 text-justify hyphens-auto md:text-2xl">{line}</p>
           </Reveal>
         ))}
         <Reveal delay={0.4} className="mt-8">
-          <p className="font-serif text-lg text-fg/75 text-justify md:text-xl">{c.firstInstinct.displayLead}</p>
+          <p className="font-serif text-lg text-fg/75 text-justify hyphens-auto md:text-xl">{c.firstInstinct.displayLead}</p>
         </Reveal>
         <Reveal delay={0.5} className="mt-1">
           <p className="font-serif text-[clamp(1.75rem,5.5vw,3.25rem)] font-light leading-snug text-fg">
@@ -75,15 +75,15 @@ export default function HumAiNPage() {
       {/* Research */}
       <div className="mx-auto mt-[clamp(4rem,10vh,6rem)] max-w-2xl">
         <Reveal>
-          <p className="font-serif text-xl leading-snug text-fg/75 text-justify md:text-2xl">{c.research.opening}</p>
+          <p className="font-serif text-xl leading-snug text-fg/75 text-justify hyphens-auto md:text-2xl">{c.research.opening}</p>
         </Reveal>
         <Reveal delay={0.05}>
-          <p className="mt-4 font-serif text-lg text-fg/75 text-justify md:text-xl">{c.research.summary}</p>
+          <p className="mt-4 font-serif text-lg text-fg/75 text-justify hyphens-auto md:text-xl">{c.research.summary}</p>
         </Reveal>
         <div className="mt-4">
           {c.research.reflection.map((line, i) => (
             <Reveal key={line} delay={i * 0.08} className={i === 0 ? "" : "mt-1"}>
-              <p className="font-serif text-lg leading-relaxed text-fg/75 text-justify md:text-xl">{line}</p>
+              <p className="font-serif text-lg leading-relaxed text-fg/75 text-justify hyphens-auto md:text-xl">{line}</p>
             </Reveal>
           ))}
         </div>
@@ -95,7 +95,7 @@ export default function HumAiNPage() {
         <div className="mt-6 flex flex-col gap-8">
           {c.insights.items.map((item, i) => (
             <Reveal key={item.text} delay={i * 0.08}>
-              <p className="font-serif text-lg leading-relaxed text-fg/75 text-justify md:text-xl">{item.text}</p>
+              <p className="font-serif text-lg leading-relaxed text-fg/75 text-justify hyphens-auto md:text-xl">{item.text}</p>
               <p className="mt-2 font-sans text-[12px] uppercase tracking-[0.16em] text-fg/75">{item.source}</p>
             </Reveal>
           ))}
@@ -105,7 +105,7 @@ export default function HumAiNPage() {
       {/* Research closing: lands after the evidence, not before it. */}
       <div className="mx-auto mt-[clamp(3rem,8vh,5rem)] max-w-2xl">
         <Reveal>
-          <p className="font-serif text-2xl font-light text-fg text-justify md:text-3xl">{c.research.closing}</p>
+          <p className="font-serif text-2xl font-light text-fg text-justify hyphens-auto md:text-3xl">{c.research.closing}</p>
         </Reveal>
       </div>
 

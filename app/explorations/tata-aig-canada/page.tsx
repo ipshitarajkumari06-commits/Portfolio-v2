@@ -98,7 +98,7 @@ export default function TataAigCanadaPage() {
         <section className="mt-section">
           <ScrollWords
             text={c.answer}
-            className="max-w-6xl font-sans text-4xl font-semibold leading-[1.05] tracking-tight text-left sm:text-left md:text-justify hyphens-auto md:text-7xl"
+            className="max-w-6xl font-sans text-4xl font-semibold leading-[1.05] tracking-tight text-left sm:text-left md:text-left hyphens-auto md:text-7xl"
           />
         </section>
 
@@ -294,7 +294,7 @@ export default function TataAigCanadaPage() {
         <section className="mt-section pb-section">
           <ScrollWords
             text={c.thesis}
-            className="font-sans text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-left sm:text-left md:text-justify hyphens-auto md:text-8xl"
+            className="font-sans text-5xl font-extrabold uppercase leading-[0.95] tracking-tight text-left sm:text-left md:text-left hyphens-auto md:text-8xl"
           />
           <p className={`${BODY} mx-auto mt-12 max-w-2xl`}>{c.outcome}</p>
         </section>

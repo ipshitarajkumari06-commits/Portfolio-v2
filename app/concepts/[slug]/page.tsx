@@ -1083,11 +1083,11 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
         <section className={themed ? "mx-auto mt-16 grid w-full max-w-[52rem] gap-10 md:grid-cols-2" : "mt-16 grid gap-10 md:grid-cols-2"}>
           <div className={scrap ? "scrap-paper" : ""} style={scrap ? { color: "#1F1F1C", transform: "rotate(-0.6deg)" } : undefined}>
             <p className={label}>Structure</p>
-            <p className="mt-3 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.structure}</p>
+            <p className="mt-3 text-justify hyphens-auto font-sans text-[17px] leading-relaxed opacity-90">{c.structure}</p>
           </div>
           <div className={scrap ? "scrap-paper" : ""} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.8deg)" } : undefined}>
             <p className={label}>Narrative</p>
-            <p className="mt-3 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.narrative}</p>
+            <p className="mt-3 text-justify hyphens-auto font-sans text-[17px] leading-relaxed opacity-90">{c.narrative}</p>
           </div>
         </section>
 
@@ -1136,10 +1136,10 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
             <p className={scrap ? "mt-4 font-serif text-[clamp(24px,3vw,36px)] font-light leading-tight scrap-underline inline-block" : "mt-4 font-serif text-[clamp(24px,3vw,36px)] font-light leading-tight"} style={{ color: c.tone.accent }}>
               {c.theme.names.join("  ·  ")}
             </p>
-            <p className="mt-4 text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.theme.why}</p>
+            <p className="mt-4 text-justify hyphens-auto font-sans text-[17px] leading-relaxed opacity-90">{c.theme.why}</p>
             <ul className="mt-5 grid gap-3">
               {c.theme.translation.map((t) => (
-                <li key={t} className="border-t pt-3 text-justify font-sans text-[16px] leading-relaxed" style={{ borderColor: scrap ? "#1F1F1C33" : `${c.tone.fg}33` }}>
+                <li key={t} className="border-t pt-3 text-left font-sans text-[16px] leading-relaxed" style={{ borderColor: scrap ? "#1F1F1C33" : `${c.tone.fg}33` }}>
                   {t}
                 </li>
               ))}
@@ -1152,7 +1152,7 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
           <section className={scrap ? "scrap-paper mt-16 max-w-[52rem]" : themed ? "mx-auto mt-16 w-full max-w-[52rem]" : "mt-16 max-w-[52rem]"} style={scrap ? { color: "#1F1F1C", transform: "rotate(0.5deg)" } : undefined}>
             <input type="checkbox" id="hibiki-walk-toggle" className="hibiki-walk-toggle" />
             <p className={label}>Walkthrough</p>
-            <p className="mt-4 whitespace-pre-line text-justify font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
+            <p className="mt-4 whitespace-pre-line text-justify hyphens-auto font-sans text-[17px] leading-relaxed opacity-90">{c.walkthrough}</p>
                           <label htmlFor="hibiki-walk-toggle" className="hibiki-walk-more">
                 <span className="more">Read more</span>
                 <span className="less">Show less</span>
