@@ -206,30 +206,30 @@ export default function BluePillPage() {
             <article id="jonaki" className="grid gap-8 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <header className="grid gap-4 md:max-w-2xl">
                 <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Jonaki</h3>
-                <p className="font-serif text-xl leading-snug md:text-2xl">An AI co-presenter that turns a client pitch into a live, guided experience.</p>
+                <p className="font-serif text-xl leading-snug md:text-2xl">An AI co-presenter for live client pitches. It suggests, and the presenters decide.</p>
               </header>
               <div className="grid gap-6 font-sans text-base leading-relaxed md:grid-cols-2">
-                <p>Jonaki is built for the pitch room. Presenters must answer questions from the proposal while they manage the room, and details get lost. Jonaki is an AI co-presenter. She answers from the proposal, on screen or through the presenters, and the minutes are ready the moment the meeting ends.</p>
-                <p>Used live in a pitch to a luxury brand. In silent mode, she listened and suggested answers for the presenters. The client moved to the next stage.</p>
-                <p>One presence across every screen. When the screen is split, the client sees Jonaki working alongside the presenters. Most assistants answer every time they hear a question, and a room full of answers loses its thread. Jonaki has two modes. In silent mode she stays quiet and gives presenters prompts for exactly what the client asked. A presenter always has the final say, and voices are used only with consent and kept private to the presenting team.</p>
-                <p>My role: concept, experience design, creative direction and visual language.</p>
+                <p className="text-justify">Jonaki was used live in a pitch to a luxury brand. Presenters fielded questions from the proposal while managing the room, and details are easy to lose. Flipping back or ahead through slides mid-answer is a hassle. Jonaki answers from the proposal, on screen or through the presenters, and scrolls to the exact section or slide to point at it. The minutes are ready the moment the meeting ends. Unlike a meeting recorder, Jonaki works live during the pitch, not after it.</p>
+                <p className="text-justify">The room has more than one screen, and Jonaki appears on all of them. When the screen splits, the client sees Jonaki beside the presenters. Automatic answers can flood a room and drown out the conversation, so Jonaki has two modes. In silent mode, it stays quiet and gives presenters the exact prompt for what the client asked. Voices are used only with consent, to tag who said what in the minutes, and are kept private to the presenting team. A presenter always has the final say.</p>
+                <p className="text-justify">My role: concept, experience design, creative direction and visual language.</p>
               </div>
               <div className="grid gap-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">How it works</p>
-                <ol className="grid gap-3 md:grid-cols-3">
-                  <li className="text-justify"><span className="font-semibold">Listens and matches:</span> follows the pitch and links what is said to the proposal.</li>
-                  <li className="text-justify"><span className="font-semibold">Suggests, never decides:</span> presenters choose what, if anything, to use.</li>
-                  <li className="text-justify"><span className="font-semibold">Guardrails:</span> nothing reaches the room without a presenter in control, and voices are used only with consent and kept private.</li>
+                <ol className="grid gap-3 sm:grid-cols-2">
+                  <li className="text-justify"><span className="font-semibold">Listens:</span> follows the speaker and highlights the matching line in the proposal.</li>
+                  <li className="text-justify"><span className="font-semibold">Suggests:</span> offers answers to presenters, who choose what, if anything, to use.</li>
+                  <li className="text-justify"><span className="font-semibold">Points:</span> scrolls to the exact section or slide and points to it.</li>
+                  <li className="text-justify"><span className="font-semibold">Decides:</span> nothing reaches the room without a presenter in control.</li>
+                  <li className="text-justify"><span className="font-semibold">Minutes:</span> tags each point to the speaker, ready the moment the meeting ends.</li>
                 </ol>
               </div>
               <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
               <ol className="grid gap-4 font-sans text-sm leading-snug sm:grid-cols-3">
-                <li><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures she shows.</li>
-                <li><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as she says it.</li>
-                <li><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and the room read. The client never sees it.</li>
+                <li className="text-justify"><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures on screen.</li>
+                <li className="text-justify"><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as Jonaki says it.</li>
+                <li className="text-justify"><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and a read of the room. The client never sees it.</li>
               </ol>
-              <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">What the room sees / What only you see</p>
-              <video
+                            <video
                 className="aspect-video w-full rounded-2xl border"
                 style={{ borderColor: "rgba(251,246,234,0.35)", background: "#0F1B33" }}
                 src="/blue-pill/jonaki/demo.mp4"
@@ -241,7 +241,7 @@ export default function BluePillPage() {
               />
               <ol className="grid gap-x-8 gap-y-0 md:grid-cols-3">
                 {[
-                  "Answered every question put to her from the proposal, and in silent mode suggested answers for the presenters to use",
+                  "Answered every question put to Jonaki from the proposal, and in silent mode suggested answers for the presenters to use",
                   "Minutes updated as figures came in, shared the same day, with each point tagged to the speaker",
                   "Read the room and flagged when interest peaked",
                 ].map((line, i) => (
@@ -259,23 +259,9 @@ export default function BluePillPage() {
             <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
-              <p className="font-sans text-sm leading-snug opacity-80">The AI does the first pass. A person checks every output before it goes live.</p>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Each step has one owner: the AI drafts, and you approve before anything moves on.</p>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
-            ) },
-            { id: "adhd-app", tag: "In progress", title: "Adaptive AI for ADHD", content: (
-            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Adaptive AI for ADHD</h3>
-              <p className="text-justify">In ideation. Defining who it serves and what it should adapt to, before anything is built.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Product design · AI · Research</p>
-            </article>
-            ) },
-            { id: "events-app", tag: "In progress", title: "AI app for events", content: (
-            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI app for events</h3>
-              <p className="text-justify">In the making. Defining the event brief, and what the app does for guests and the team.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Event design · AI · Product</p>
-            </article>
             ) },
             { id: "stress-test", tag: "Evaluation", title: "Evaluating AI output", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
@@ -283,7 +269,7 @@ export default function BluePillPage() {
               <ol className="grid gap-3">
                 <li className="text-justify"><span className="font-semibold">Test set:</span> every AI draft is checked against a fixed list of facts from the source material before it ships.</li>
                 <li className="text-justify"><span className="font-semibold">Rubric:</span> each draft is judged on facts, voice, repeated words and tone, and whether it lectures the reader.</li>
-                <li className="text-justify"><span className="font-semibold">Failure caught:</span> an AI draft stated a data-handling policy I had not confirmed. It stayed out until I confirmed it.</li>
+                <li className="text-justify"><span className="font-semibold">Failure caught:</span> an AI draft stated a data-handling policy I had not confirmed. The policy stayed out of the copy until I confirmed it.</li>
               </ol>
               <p className="text-justify"><span className="font-semibold">Design stress tests:</span> the layout is checked at two widths for overflow, spacing and readability before release.</p>
               <p className="text-justify"><span className="font-semibold">Copy stress tests:</span> each case is checked for flow, narrative, grammar, facts and tone, and compared with the other cases.</p>
@@ -315,12 +301,22 @@ export default function BluePillPage() {
                   <li className="text-justify"><span className="font-semibold">A style per case:</span> each case study takes its own visual language from the brand and the work's inspiration, not one house look.</li>
                 </ol>
               </div>
-              <div className="grid gap-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Skills I built</p>
-                <p className="text-justify"><span className="font-semibold">portfolio-copy:</span> a skill that writes in my voice, not generic AI copy. It keeps copy concrete and fact-based, and leaves locked case studies alone without my say.</p>
-              </div>
-              <p className="text-justify">What it shows: I can direct AI through real product work, keep the decisions human, and test before anything goes live.</p>
+                            <p className="text-justify">What it shows: I can direct AI through real product work, keep the decisions human, and test before anything goes live.</p>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
+            </article>
+            ) },
+            { id: "adhd-app", tag: "In progress", title: "Adaptive AI for ADHD", content: (
+            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Adaptive AI for ADHD</h3>
+              <p className="text-justify">In ideation. Defining who it serves and what it should adapt to, before anything is built.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Product design · AI · Research</p>
+            </article>
+            ) },
+            { id: "events-app", tag: "In progress", title: "AI app for events", content: (
+            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI app for events</h3>
+              <p className="text-justify">In the making. Defining the event brief, and what the app does for guests and the team.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Event design · AI · Product</p>
             </article>
             ) },
           ]} skills={["Creative direction", "Experience design", "Copy and narrative", "Prompt design", "Real-time AI", "Human-in-the-loop", "Evaluation", "AI-assisted production"]} />
