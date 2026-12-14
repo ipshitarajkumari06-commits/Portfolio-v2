@@ -68,6 +68,24 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // The router's own scroll-to-top runs after the layout effects above, so the intro can latch
+  // "done" from the previous page's scroll. Once the page settles at the top, reset and re-measure.
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      if (window.location.hash) return;
+      if (window.scrollY === 0 && doneRef.current) {
+        doneRef.current = false;
+        setDone(false);
+      }
+      window.requestAnimationFrame(() => {
+        measure();
+        update(window.scrollY);
+      });
+    }, 0);
+    return () => window.clearTimeout(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   useLayoutEffect(() => {
     return scrollY.on("change", (y) => {
       if (!doneRef.current) measure();
