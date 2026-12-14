@@ -191,7 +191,6 @@ export default function BluePillPage() {
         pinned={false}
         showIndex={false}
         title="Thinking with Machines"
-        kicker=""
         showCount={false}
         bg="#04090F"
         fg="#E6FBFC"
