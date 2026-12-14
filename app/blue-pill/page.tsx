@@ -257,6 +257,25 @@ export default function BluePillPage() {
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
+            { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
+            <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
+              <p className="text-justify">Five AI review agents keep this portfolio clean and working. None of them changes a file, and a human approves, skips or holds each item before anything changes.</p>
+              <p className="text-justify">Each agent has one job: copy, design, outside references, site health and the live site.</p>
+              <AgentDiagram />
+              <div className="grid gap-2">
+                <p className="text-justify">Each agent reports to the lead reviewer, which removes duplicates, flags conflicts and returns one list.</p>
+                <ul className="list-disc space-y-2 pl-5 text-justify">
+                  <li><span className="font-semibold">Copy stress test</span> (this card): 4 issues found, 4 fixed.</li>
+                  <li><span className="font-semibold">Browser check</span> (diagram): no overlapping labels.</li>
+                  <li><span className="font-semibold">Health check</span> (agents, skills, imports, image paths, git, type check): 6 agents and 4 skill files present, no missing imports or images, type check passing.</li>
+                  <li><span className="font-semibold">Live-site check</span> (19 routes, phone width): 6 issues found, 1 fixed (contact email now wraps on phones). 5 left unchanged by choice: the blue pill page has no main heading, and four case studies skip a heading level.</li>
+                </ul>
+              </div>
+              <p className="text-justify">Tools: Claude.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Human-in-the-loop · Evaluation · Process design</p>
+            </article>
+            ) },
             { id: "workflow", tag: "Process", title: "Workflow", content: (
             <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
@@ -266,24 +285,6 @@ export default function BluePillPage() {
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">Tools: n8n for the workflow, Nano Banana for images and Higgsfield for video.</p>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
-            ) },
-            { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
-            <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
-              <p className="text-justify">Five AI review agents keep this portfolio clean and working. None of them changes a file, and a human approves, skips or holds each item before anything changes.</p>
-              <p className="text-justify">Each agent has one job: copy, design, outside references, site health and the live site.</p>
-              <AgentDiagram />
-              <div className="grid gap-2">
-                <p className="text-justify">Each agent reports to the lead reviewer, which removes duplicates, flags conflicts and returns one list.</p>
-                <ul className="list-disc space-y-1 pl-5 text-justify">
-                  <li>Copy stress test on this card: 4 issues found, 4 fixed.</li>
-                  <li>Browser check of the diagram: no overlapping labels.</li>
-                  <li>Type check: passing.</li>
-                </ul>
-              </div>
-              <p className="text-justify">Tools: Claude.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Human-in-the-loop · Evaluation · Process design</p>
-            </article>
             ) },
             { id: "stress-test", tag: "Evaluation", title: "Evaluating AI output", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
