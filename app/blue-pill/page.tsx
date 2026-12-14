@@ -212,7 +212,7 @@ export default function BluePillPage() {
               <div className="grid gap-6 font-sans text-base leading-relaxed md:grid-cols-2">
                 <p className="text-justify">Jonaki was used live in a pitch to a luxury brand. Presenters fielded questions from the proposal while managing the room, and details are easy to lose. Flipping back or ahead through slides mid-answer is a hassle. Jonaki answers from the proposal, on screen or through the presenters, and scrolls to the exact section or slide to point at it. Unlike a meeting recorder, Jonaki works live during the pitch, not after it.</p>
                 <p className="text-justify">For presenters, when a question wasn't understood, silent mode gave them a prompt. Asking Jonaki to go to a section replaced scrolling by hand. For the client, the moment Jonaki took over and showed how deep its knowledge went, the room lit up with excitement.</p>
-                <p className="text-justify">The room has more than one screen, and Jonaki appears on all of them. When the screen splits, the client sees Jonaki beside the presenters. Being on every screen raises the stakes. Automatic answers can flood a room and talk over the presenters, so Jonaki has two modes. In silent mode, it stays quiet and only offers answers the presenters can use. Voices are used only with consent, to tag who said what in the minutes, and are kept private to the presenting team. A presenter always has the final say.</p>
+                <p className="text-justify">The room has more than one screen, and Jonaki appears on all of them. When the screen splits, the client sees Jonaki beside the presenters. Automatic answers can flood a room and talk over the presenters, so Jonaki has two modes. In silent mode, it stays quiet and only offers answers the presenters can use. Voices are used only with consent, to tag who said what in the minutes, and are kept private to the presenting team.</p>
                 <p className="text-justify">My role: concept, experience design, creative direction and visual language.</p>
                 <p className="text-justify">Tools: Claude and ChatGPT.</p>
               </div>
@@ -261,24 +261,42 @@ export default function BluePillPage() {
             { id: "workflow", tag: "Process", title: "Workflow", content: (
             <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
-              <p className="font-sans text-sm leading-snug opacity-80 text-justify">How a client brief moves from email to close, with your approval at about six of its fourteen steps.</p>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">An example of how a client brief moves from email to Closed. A human acts at the seven steps marked in gold.</p>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
-              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Each step has a clear owner, and no step moves on until its owner signs off.</p>
-              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Tools: n8n.</p>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Claude checks, drafts and runs tools. A human reviews, approves, sends and sets the direction. The client sends the brief and replies.</p>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Tools: n8n for the workflow, Nano Banana for images and Higgsfield for video.</p>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
+            ) },
+            { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
+            <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
+              <p className="text-justify">Five AI review agents keep this portfolio clean and working. None of them changes a file, and a human approves, skips or holds each item before anything changes.</p>
+              <p className="text-justify">Each agent has one job: copy, design, outside references, site health and the live site.</p>
+              <AgentDiagram />
+              <div className="grid gap-2">
+                <p className="text-justify">Each agent reports to the lead reviewer, which removes duplicates, flags conflicts and returns one list.</p>
+                <ul className="list-disc space-y-1 pl-5 text-justify">
+                  <li>Copy stress test on this card: 4 issues found, 4 fixed.</li>
+                  <li>Browser check of the diagram: no overlapping labels.</li>
+                  <li>Type check: passing.</li>
+                </ul>
+              </div>
+              <p className="text-justify">Tools: Claude.</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Human-in-the-loop · Evaluation · Process design</p>
+            </article>
             ) },
             { id: "stress-test", tag: "Evaluation", title: "Evaluating AI output", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Evaluating AI output</h3>
               <ol className="grid gap-3">
                 <li className="text-justify"><span className="font-semibold">Test set:</span> every AI draft is compared against a fixed list of facts from the source material.</li>
-                <li className="text-justify"><span className="font-semibold">Rubric:</span> each draft is judged on facts, voice, repeated words and tone, and whether it lectures the reader.</li>
+                <li className="text-justify"><span className="font-semibold">Rubric:</span> each draft is judged on strategy, narrative, flow, grammar, visual language and repetition.</li>
                 <li className="text-justify"><span className="font-semibold">Failure caught:</span> an AI draft stated a data-handling policy I had not confirmed. The policy stayed out of the copy until I confirmed it.</li>
               </ol>
               <p className="text-justify"><span className="font-semibold">Result:</span> 9 of 10 reviewed AI drafts changed before they shipped.</p>
               <p className="text-justify"><span className="font-semibold">Design:</span> the layout is checked at two widths, desktop and phone, for overflow, spacing and readability.</p>
-              <p className="text-justify"><span className="font-semibold">Copy:</span> each case is read for flow, narrative, grammar, facts and tone, and compared with the other cases.</p>
+              <p className="text-justify"><span className="font-semibold">Copy:</span> each case is read against the same six points, so the cases read as one set.</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Evaluation</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
@@ -302,7 +320,7 @@ export default function BluePillPage() {
             { id: "web-portfolio", tag: "AI-assisted production", title: "Web portfolio", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Web portfolio</h3>
-              <p className="text-justify">This portfolio is built with an AI coding assistant that drafts components, layout and copy. I review each change, request revisions, and decide what ships. The site is live, and this is how it was made.</p>
+              <p className="text-justify">This portfolio is built with an AI coding assistant that drafts components, layout and copy. I review each change and request revisions. The site is live, and this is how it was made.</p>
               <p className="text-justify">Tools: Claude.</p>
               <p className="text-justify">Every change was type-checked before it was committed, and most were checked at two widths, desktop and phone.</p>
               <div className="grid gap-3">
@@ -321,26 +339,8 @@ export default function BluePillPage() {
                   <li className="text-justify"><span className="font-semibold">A style per case:</span> each case study takes its own visual language from the brand and the work's inspiration, not one house look.</li>
                 </ol>
               </div>
-                            <p className="text-justify">What it shows: how I use AI on real work, where I keep the decisions, and how I check the output before it ships.</p>
+                            <p className="text-justify">What it shows: how I use AI on real work and how I check the output.</p>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
-            </article>
-            ) },
-            { id: "agentic-workflow", tag: "Process", title: "Agentic workflow", content: (
-            <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Agentic workflow</h3>
-              <p className="text-justify">Five AI review agents keep this portfolio clean and working. None of them changes a file, and a human approves, skips or holds each item before anything changes.</p>
-              <p className="text-justify">Each agent has one job: copy, design, outside references, site health and the live site.</p>
-              <AgentDiagram />
-              <div className="grid gap-2">
-                <p className="text-justify">Each agent reports to the lead reviewer, which removes duplicates, flags conflicts and returns one list.</p>
-                <ul className="list-disc space-y-1 pl-5 text-justify">
-                  <li>Copy stress test on this card: 4 issues found, 4 fixed.</li>
-                  <li>Browser check of the diagram: no overlapping labels.</li>
-                  <li>Type check: passing.</li>
-                </ul>
-              </div>
-              <p className="text-justify">Tools: Claude.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Human-in-the-loop · Evaluation · Process design</p>
             </article>
             ) },
             { id: "next", tag: "Coming soon", title: "Two AI products", content: (
