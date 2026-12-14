@@ -394,6 +394,8 @@ export default function TataOneWorldPage() {
                   <Tilt3D className="h-full">
                     <a
                       href={video.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="group relative flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] p-8 transition-colors hover:bg-white/[0.07] active:scale-[0.98] active:bg-white/[0.07] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-300"
                     >
                       <span
