@@ -258,8 +258,9 @@ export default function BluePillPage() {
             { id: "workflow", tag: "Process", title: "Workflow", content: (
             <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">How a client brief moves from email to close, with you approving each step.</p>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
-              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Each step has one owner: the AI drafts, and you approve before anything moves on.</p>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Each step has a clear owner, and you approve before anything moves on.</p>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
             ) },
