@@ -206,12 +206,14 @@ export default function BluePillPage() {
             <article id="jonaki" className="grid gap-8 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <header className="grid gap-4 md:max-w-2xl">
                 <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Jonaki</h3>
-                <p className="font-serif text-xl leading-snug md:text-2xl">An AI co-presenter for live client pitches. It suggests, and the presenters decide.</p>
+                <p className="font-serif text-xl leading-snug md:text-2xl">Chose a suggest-only design so presenters stay in control. An AI co-presenter for live client pitches.</p>
               </header>
               <div className="grid gap-6 font-sans text-base leading-relaxed md:grid-cols-2">
                 <p className="text-justify">Jonaki was used live in a pitch to a luxury brand. Presenters fielded questions from the proposal while managing the room, and details are easy to lose. Flipping back or ahead through slides mid-answer is a hassle. Jonaki answers from the proposal, on screen or through the presenters, and scrolls to the exact section or slide to point at it. Unlike a meeting recorder, Jonaki works live during the pitch, not after it.</p>
+                <p className="text-justify">For presenters, when a question wasn't understood, silent mode gave them a prompt. Asking Jonaki to go to a section replaced scrolling by hand. For the client, the moment Jonaki took over and showed how deep its knowledge went, the room lit up with excitement.</p>
                 <p className="text-justify">The room has more than one screen, and Jonaki appears on all of them. When the screen splits, the client sees Jonaki beside the presenters. Being on every screen raises the stakes. Automatic answers can flood a room and talk over the presenters, so Jonaki has two modes. In silent mode, it stays quiet and gives presenters the exact prompt for what the client asked. Voices are used only with consent, to tag who said what in the minutes, and are kept private to the presenting team. A presenter always has the final say.</p>
                 <p className="text-justify">My role: concept, experience design, creative direction and visual language.</p>
+                <p className="text-justify">Tools: Claude and ChatGPT.</p>
               </div>
               <div className="grid gap-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">How it works</p>
@@ -220,7 +222,7 @@ export default function BluePillPage() {
                   <li className="text-justify"><span className="font-semibold">Suggests:</span> offers answers the presenters can use or leave.</li>
                   <li className="text-justify"><span className="font-semibold">Points:</span> scrolls to the exact section or slide and points to it.</li>
                   <li className="text-justify"><span className="font-semibold">Decides:</span> nothing reaches the room without a presenter in control.</li>
-                  <li className="text-justify"><span className="font-semibold">Minutes:</span> tags each point to the speaker, ready the moment the meeting ends.</li>
+                  <li className="text-justify"><span className="font-semibold">Tags:</span> every point to its speaker, so the minutes are ready the moment the meeting ends.</li>
                 </ol>
               </div>
               <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
@@ -261,6 +263,7 @@ export default function BluePillPage() {
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">How a client brief moves from email to close, with you approving each step.</p>
               <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">Each step has a clear owner, and you approve before anything moves on.</p>
+              <p className="font-sans text-sm leading-snug opacity-80 text-justify">Tools: n8n.</p>
               <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </section>
             ) },
@@ -272,8 +275,9 @@ export default function BluePillPage() {
                 <li className="text-justify"><span className="font-semibold">Rubric:</span> each draft is judged on facts, voice, repeated words and tone, and whether it lectures the reader.</li>
                 <li className="text-justify"><span className="font-semibold">Failure caught:</span> an AI draft stated a data-handling policy I had not confirmed. The policy stayed out of the copy until I confirmed it.</li>
               </ol>
-              <p className="text-justify"><span className="font-semibold">Design stress tests:</span> the layout is checked at two widths for overflow, spacing and readability before release.</p>
-              <p className="text-justify"><span className="font-semibold">Copy stress tests:</span> each case is checked for flow, narrative, grammar, facts and tone, and compared with the other cases.</p>
+              <p className="text-justify"><span className="font-semibold">Result:</span> 9 of 10 reviewed AI drafts changed before they shipped.</p>
+              <p className="text-justify"><span className="font-semibold">Design:</span> the layout is checked at two widths for overflow, spacing and readability before release.</p>
+              <p className="text-justify"><span className="font-semibold">Copy:</span> each case is checked for flow, narrative, grammar, facts and tone, and compared with the other cases.</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Evaluation · QA · Interaction testing</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
@@ -281,8 +285,15 @@ export default function BluePillPage() {
             { id: "copy-skill", tag: "AI tool", title: "Copy skill", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Copy skill</h3>
-              <p className="text-justify">A Claude skill that enforces my copy rules: concrete, facts only, and no change to locked case studies without my approval.</p>
+              <p className="text-justify">A skill that enforces my copy rules: concrete, facts only, and no change to locked case studies without my approval.</p>
               <p className="text-justify">Used whenever case-study copy is written or edited, so the voice stays mine rather than generic AI copy.</p>
+              <div className="grid gap-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Brief and review</p>
+                <p className="text-justify"><span className="font-semibold">Brief:</span> keep case-study copy free of repeated words, in my voice.</p>
+                <p className="text-justify"><span className="font-semibold">First draft:</span> "assistant" repeated in the first paragraph.</p>
+                <p className="text-justify"><span className="font-semibold">Review:</span> the second use was replaced with "It."</p>
+              </div>
+              <p className="text-justify">Tools: Claude.</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Prompt design · Editorial · Copy</p>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
@@ -290,8 +301,15 @@ export default function BluePillPage() {
             { id: "web-portfolio", tag: "AI-assisted production", title: "Web portfolio", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Web portfolio</h3>
-              <p className="text-justify">This portfolio is built with an AI coding assistant. It drafts components, layout and copy; I review each change, ask for revisions, and decide what ships.</p>
-              <p className="text-justify">Every change was type-checked before I committed it, and most were checked in the browser at desktop and phone widths. Nothing was pushed without my approval.</p>
+              <p className="text-justify">This portfolio is built with an AI coding assistant that drafts components, layout and copy. I review each change, request revisions, and decide what ships.</p>
+              <p className="text-justify">Tools: Claude.</p>
+              <p className="text-justify">Every change was type-checked before it was committed, and most were checked in the browser at desktop and phone widths. Nothing was pushed without my approval.</p>
+              <div className="grid gap-3">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Brief and review</p>
+                <p className="text-justify"><span className="font-semibold">Brief:</span> describe the AI work plainly, with every claim checked against what was done.</p>
+                <p className="text-justify"><span className="font-semibold">First draft:</span> "Every change was checked in the browser."</p>
+                <p className="text-justify"><span className="font-semibold">Review:</span> changed to "most were checked in the browser," because not every change was.</p>
+              </div>
               <div className="grid gap-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Design directions</p>
                 <ol className="grid gap-3">
@@ -306,21 +324,18 @@ export default function BluePillPage() {
                             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
-            { id: "adhd-app", tag: "In progress", title: "Adaptive AI for ADHD", content: (
+            { id: "next", tag: "Coming soon", title: "Two AI products", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Adaptive AI for ADHD</h3>
-              <p className="text-justify">In ideation. Defining who it serves and what it should adapt to, before anything is built.</p>
+              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Two AI products</h3>
+              <p className="text-justify">In definition. The open question for each: who it serves, and what it should adapt to or do for them.</p>
+              <ul className="grid gap-2 text-justify">
+                <li><span className="font-semibold">Adaptive AI for ADHD:</span> defining who it serves and what it should adapt to, before anything is built.</li>
+                <li><span className="font-semibold">AI app for events:</span> defining the event brief, and what the app does for guests and the team.</li>
+              </ul>
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Product design · AI · Research</p>
             </article>
             ) },
-            { id: "events-app", tag: "In progress", title: "AI app for events", content: (
-            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px dashed rgba(92,225,230,0.4)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">AI app for events</h3>
-              <p className="text-justify">In the making. Defining the event brief, and what the app does for guests and the team.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Event design · AI · Product</p>
-            </article>
-            ) },
-          ]} skills={["Creative direction", "Experience design", "Copy and narrative", "Prompt design", "Real-time AI", "Human-in-the-loop", "Evaluation", "AI-assisted production"]} />
+          ]} skills={["AI product", "Process design", "Evaluation", "Human-in-the-loop", "Creative direction", "Experience design", "Copy and narrative", "Content strategy", "Prompt design", "Real-time AI", "AI-assisted production"]} />
           </div>
         }
       >
