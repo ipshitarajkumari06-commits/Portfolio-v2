@@ -9,6 +9,7 @@ import BackPrompt from "@/components/collections/BackPrompt";
 import { CHANNELS } from "@/components/collections/PlatformMarks";
 import Realisation from "@/components/collections/Realisation";
 import Transformation from "@/components/collections/Transformation";
+import VideoOverlay from "@/components/collections/VideoOverlay";
 import { humAiN as c } from "@/lib/collections/hum-ai-n";
 
 // The five published episodes. Five more are coming.
@@ -162,12 +163,7 @@ export default function HumAiNPage() {
         <ol className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-5">
           {EPISODES.map((ep) => (
             <li key={ep.n}>
-              <a
-                href={`https://www.youtube.com/watch?v=${ep.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block"
-              >
+              <VideoOverlay url={`https://www.youtube.com/watch?v=${ep.id}`} title={`Episode ${ep.n}`} className="group block">
                 <div className="relative aspect-video overflow-hidden border border-fg/20">
                   <Image
                     src={`/images/tata/ep0${ep.n}-still.jpg`}
@@ -179,7 +175,7 @@ export default function HumAiNPage() {
                 </div>
                 <p className="mt-3 font-sans text-xs uppercase tracking-[0.14em] text-fg/75">E{String(ep.n).padStart(2, "0")}</p>
                 <p className="mt-1 font-serif text-lg font-light leading-snug text-fg md:text-xl">{ep.title}</p>
-              </a>
+              </VideoOverlay>
             </li>
           ))}
         </ol>

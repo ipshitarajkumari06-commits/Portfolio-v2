@@ -3,6 +3,7 @@ import Image from "next/image";
 import Container from "@/components/layout/Container";
 import Reveal from "@/components/motion/Reveal";
 import BackPrompt from "@/components/collections/BackPrompt";
+import VideoOverlay from "@/components/collections/VideoOverlay";
 import { tataOneWorld as c } from "@/lib/collections/tata-one-world";
 import ContinuityCompare from "./ContinuityCompare";
 import Tilt3D from "./Tilt3D";
@@ -392,12 +393,7 @@ export default function TataOneWorldPage() {
               {c.videos.map((video, i) => (
                 <Reveal key={video.url} delay={i * 0.08}>
                   <Tilt3D className="h-full">
-                    <a
-                      href={video.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] p-8 transition-colors hover:bg-white/[0.07] active:scale-[0.98] active:bg-white/[0.07] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-300"
-                    >
+                    <VideoOverlay url={video.url} title={video.label} className="group relative flex h-full min-h-[200px] flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 bg-white/[0.03] p-8 transition-colors hover:bg-white/[0.07] active:scale-[0.98] active:bg-white/[0.07] transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-fuchsia-300">
                       <span
                         aria-hidden="true"
                         className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-fuchsia-300/0 via-sky-300/20 to-amber-200/0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
@@ -414,7 +410,7 @@ export default function TataOneWorldPage() {
                           ↗
                         </span>
                       </span>
-                    </a>
+                    </VideoOverlay>
                   </Tilt3D>
                 </Reveal>
               ))}
