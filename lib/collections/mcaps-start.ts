@@ -44,7 +44,7 @@ export const mcapsStart = {
     ],
     image: {
       src: "/images/mcaps-start/greatness-machine-chain.webp",
-      alt: "Render of the Greatness Machine chain reaction, with four teams and a final bell",
+      alt: "Render of the Greatness Machine chain reaction, with five teams and a final bell",
       caption: "The Greatness Machine.",
       width: 1200,
       height: 800,

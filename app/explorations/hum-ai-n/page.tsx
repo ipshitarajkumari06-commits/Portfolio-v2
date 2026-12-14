@@ -152,7 +152,7 @@ export default function HumAiNPage() {
         <div className="mt-10">
           <EpisodePlayer
             id="85CHxzHnCCI"
-            title="Hum.AI.n S1 E03: From Millimetres to Millions"
+            title="HUM.AI.N S1 E03: From Millimetres to Millions"
             poster="/images/tata/ep03-still.jpg"
           />
         </div>
@@ -167,7 +167,7 @@ export default function HumAiNPage() {
                 <div className="relative aspect-video overflow-hidden border border-fg/20">
                   <Image
                     src={`/images/tata/ep0${ep.n}-still.jpg`}
-                    alt={`Hum.AI.n Season 1, Episode ${ep.n}`}
+                    alt={`HUM.AI.N Season 1, Episode ${ep.n}`}
                     fill
                     sizes="(min-width: 768px) 18vw, 45vw"
                     className="object-cover transition-opacity group-hover:opacity-80"
