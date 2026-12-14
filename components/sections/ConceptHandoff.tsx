@@ -153,6 +153,8 @@ export default function ConceptHandoff({
 
   return (
     <>
+      {/* Anchor for /#concepts: the links from concept notes and the case pages scroll here. */}
+      <span id="concepts" aria-hidden="true" className="pointer-events-none absolute left-0 top-0 h-px w-px" />
       <motion.div
         className="pointer-events-none absolute left-6 top-[72px] sm:top-[calc(96px+4vh)] z-30 font-mono text-[11px] tracking-[0.2em] text-[#F3EDE0]/70 sm:left-12"
         style={{ opacity: useTransform(h, (t) => step(t, 0.9, 1)) }}
