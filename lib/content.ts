@@ -64,7 +64,7 @@ export const featuredWork = {
 };
 
 export const contact = {
-  line: "Every brief starts another chapter.",
-  sub: "Send a brief, a problem or a room that needs building. I would love to hear it.",
+  line: "Let's start the next chapter.",
+  sub: "Send a brief, a problem or a room that needs building.",
   email: "ipshita.rajkumari06@gmail.com",
 };
