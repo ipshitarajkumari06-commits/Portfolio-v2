@@ -8,7 +8,14 @@ const ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
 
 type Step = "topic" | "name" | "email" | "message" | "sending" | "sent" | "error";
 
-const TOPICS = ["A brief", "A room to build", "Agency role", "Client-facing role", "Business opportunity", "Consulting"];
+const TOPICS = [
+  { label: "A brief", detail: "A project with a clear goal" },
+  { label: "A room to build", detail: "An event, space or experience" },
+  { label: "Agency role", detail: "A role inside an agency" },
+  { label: "Client-facing role", detail: "Working directly with brands" },
+  { label: "Business opportunity", detail: "A partnership or commercial idea" },
+  { label: "Consulting", detail: "Advice or a short engagement" },
+];
 
 const INPUT =
   "w-full rounded-full border border-white/15 bg-white/[0.04] px-5 py-3 font-sans text-base font-light text-fg placeholder:text-fg/35 transition-colors focus:border-[#8E2B40] focus:outline-none";
@@ -140,16 +147,17 @@ export default function ContactChat() {
       </div>
 
       {step === "topic" && !typing ? (
-        <div className="grid grid-cols-2 gap-3 pl-[4.5rem] sm:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 pl-0 sm:grid-cols-2 sm:pl-[4.5rem]">
           {TOPICS.map((t, i) => (
             <button
-              key={t}
+              key={t.label}
               type="button"
-              onClick={() => pickTopic(t)}
+              onClick={() => pickTopic(t.label)}
               style={{ animationDelay: `${i * 70}ms` }}
-              className={`rounded-full border border-white/15 bg-white/[0.03] px-4 py-3 text-center font-sans text-[15px] font-light text-fg/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8E2B40] hover:bg-[#8E2B40]/25 hover:text-fg active:scale-95 motion-safe:animate-[chat-in_0.45s_ease-out_both] ${topic === t ? "border-[#8E2B40] bg-[#8E2B40] text-fg" : ""}`}
+              className={`flex flex-col gap-1 rounded-2xl border border-white/15 bg-white/[0.03] px-5 py-4 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8E2B40] hover:bg-[#8E2B40]/25 active:scale-95 motion-safe:animate-[chat-in_0.45s_ease-out_both] ${topic === t.label ? "border-[#8E2B40] bg-[#8E2B40]" : ""}`}
             >
-              {t}
+              <span className="font-sans text-[15px] font-light text-fg">{t.label}</span>
+              <span className="font-sans text-[13px] font-light text-fg/55">{t.detail}</span>
             </button>
           ))}
         </div>

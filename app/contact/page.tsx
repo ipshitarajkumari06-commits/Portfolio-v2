@@ -19,9 +19,9 @@ export default function ContactPage() {
         className="pointer-events-none absolute -left-32 top-48 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(circle,rgba(142,43,64,0.3),transparent_65%)] blur-2xl"
       />
       <Section>
-        <div className="relative mx-auto max-w-2xl">
-          <Reveal>
-            <div className="relative mx-auto mb-10 w-full max-w-md md:mx-0 md:mb-12">
+        <div className="relative mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:gap-16">
+          <Reveal className="md:sticky md:top-32">
+            <div className="relative mx-auto mb-10 w-full max-w-md md:mx-0 md:mb-0">
               <style
                 dangerouslySetInnerHTML={{
                   __html:
@@ -29,11 +29,11 @@ export default function ContactPage() {
                 }}
               />
               <img
-                src="/contact/caricature-notails.webp"
+                src="/contact/caricature-cutout.webp"
                 alt="Ipshita Rajkumari with her three dogs, drawn as a caricature"
                 width={1152}
                 height={864}
-                className="block h-auto w-full mix-blend-screen"
+                className="block h-auto w-full"
               />
               {/* The two tails, cut out of the drawing so they can wag. Each rotates from its base. */}
               <img
@@ -52,6 +52,7 @@ export default function ContactPage() {
               />
             </div>
           </Reveal>
+          <div className="relative max-w-2xl">
           <Reveal>
             <Display as="h1" size="sm">
               {contact.line}
@@ -87,6 +88,7 @@ export default function ContactPage() {
               </Link>
             </p>
           </Reveal>
+          </div>
         </div>
       </Section>
     </div>
