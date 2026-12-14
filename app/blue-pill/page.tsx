@@ -306,22 +306,6 @@ export default function BluePillPage() {
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
-            { id: "copy-skill", tag: "AI tool", title: "Copy skill", content: (
-            <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
-              <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Copy skill</h3>
-              <p className="text-justify">A skill that enforces my copy rules: concrete, facts only, and no change to locked case studies without my approval.</p>
-              <p className="text-justify">Used whenever case-study copy is written or edited, so the voice stays mine rather than generic AI copy.</p>
-              <div className="grid gap-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Brief and review</p>
-                <p className="text-justify"><span className="font-semibold">Brief:</span> keep case-study copy free of repeated words, in my voice.</p>
-                <p className="text-justify"><span className="font-semibold">First draft:</span> "assistant" repeated in the first paragraph.</p>
-                <p className="text-justify"><span className="font-semibold">Review:</span> the second use was replaced with "It."</p>
-              </div>
-              <p className="text-justify">Tools: Claude.</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Prompt design · Copy and narrative</p>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
-            </article>
-            ) },
             { id: "web-portfolio", tag: "AI-assisted production", title: "Web portfolio", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Web portfolio</h3>
@@ -334,17 +318,7 @@ export default function BluePillPage() {
                 <p className="text-justify"><span className="font-semibold">First draft:</span> "Every change was checked in the browser."</p>
                 <p className="text-justify"><span className="font-semibold">Review:</span> changed to "most were checked in the browser," because not every change was.</p>
               </div>
-              <div className="grid gap-3">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">Design directions</p>
-                <ol className="grid gap-3">
-                  <li className="text-justify"><span className="font-semibold">One orb, two pills:</span> the home orb asks the reader to choose. Red pill plays the experiential work; blue pill opens beyond experiential, this page.</li>
-                  <li className="text-justify"><span className="font-semibold">One continuous motion:</span> after a pick, the page moves forward from the orb into the work, without a restart.</li>
-                  <li className="text-justify"><span className="font-semibold">Scroll as the story:</span> a keyhole intro and iris transitions open each section as you scroll.</li>
-                  <li className="text-justify"><span className="font-semibold">Editorial type and dark glass:</span> large serif titles, with translucent cyan HUD panels for the AI section.</li>
-                  <li className="text-justify"><span className="font-semibold">A style per case:</span> each case study takes its own visual language from the brand and the work's inspiration, not one house look.</li>
-                </ol>
-              </div>
-                            <p className="text-justify">What it shows: how I use AI on real work and how I check the output.</p>
+                                          <p className="text-justify">What it shows: how I use AI on real work and how I check the output.</p>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">© Ipshita Rajkumari. Concept and design. All rights reserved.</p>
             </article>
             ) },
