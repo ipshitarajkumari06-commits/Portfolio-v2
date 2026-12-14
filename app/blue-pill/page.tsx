@@ -209,15 +209,15 @@ export default function BluePillPage() {
                 <p className="font-serif text-xl leading-snug md:text-2xl">An AI co-presenter for live client pitches. It suggests, and the presenters decide.</p>
               </header>
               <div className="grid gap-6 font-sans text-base leading-relaxed md:grid-cols-2">
-                <p className="text-justify">Jonaki was used live in a pitch to a luxury brand. Presenters fielded questions from the proposal while managing the room, and details are easy to lose. Flipping back or ahead through slides mid-answer is a hassle. Jonaki answers from the proposal, on screen or through the presenters, and scrolls to the exact section or slide to point at it. The minutes are ready the moment the meeting ends. Unlike a meeting recorder, Jonaki works live during the pitch, not after it.</p>
-                <p className="text-justify">The room has more than one screen, and Jonaki appears on all of them. When the screen splits, the client sees Jonaki beside the presenters. Automatic answers can flood a room and drown out the conversation, so Jonaki has two modes. In silent mode, it stays quiet and gives presenters the exact prompt for what the client asked. Voices are used only with consent, to tag who said what in the minutes, and are kept private to the presenting team. A presenter always has the final say.</p>
+                <p className="text-justify">Jonaki was used live in a pitch to a luxury brand. Presenters fielded questions from the proposal while managing the room, and details are easy to lose. Flipping back or ahead through slides mid-answer is a hassle. Jonaki answers from the proposal, on screen or through the presenters, and scrolls to the exact section or slide to point at it. Unlike a meeting recorder, Jonaki works live during the pitch, not after it.</p>
+                <p className="text-justify">The room has more than one screen, and Jonaki appears on all of them. When the screen splits, the client sees Jonaki beside the presenters. Being on every screen raises the stakes. Automatic answers can flood a room and talk over the presenters, so Jonaki has two modes. In silent mode, it stays quiet and gives presenters the exact prompt for what the client asked. Voices are used only with consent, to tag who said what in the minutes, and are kept private to the presenting team. A presenter always has the final say.</p>
                 <p className="text-justify">My role: concept, experience design, creative direction and visual language.</p>
               </div>
               <div className="grid gap-3">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.2em] opacity-70">How it works</p>
                 <ol className="grid gap-3 sm:grid-cols-2">
                   <li className="text-justify"><span className="font-semibold">Listens:</span> follows the speaker and highlights the matching line in the proposal.</li>
-                  <li className="text-justify"><span className="font-semibold">Suggests:</span> offers answers to presenters, who choose what, if anything, to use.</li>
+                  <li className="text-justify"><span className="font-semibold">Suggests:</span> offers answers the presenters can use or leave.</li>
                   <li className="text-justify"><span className="font-semibold">Points:</span> scrolls to the exact section or slide and points to it.</li>
                   <li className="text-justify"><span className="font-semibold">Decides:</span> nothing reaches the room without a presenter in control.</li>
                   <li className="text-justify"><span className="font-semibold">Minutes:</span> tags each point to the speaker, ready the moment the meeting ends.</li>
@@ -227,7 +227,7 @@ export default function BluePillPage() {
               <ol className="grid gap-4 font-sans text-sm leading-snug sm:grid-cols-3">
                 <li className="text-justify"><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures on screen.</li>
                 <li className="text-justify"><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as Jonaki says it.</li>
-                <li className="text-justify"><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and a read of the room. The client never sees it.</li>
+                <li className="text-justify"><span className="font-semibold">The cockpit</span> is for presenters only: transcript, suggested answers and flagged moments of interest. The client never sees it.</li>
               </ol>
                             <video
                 className="aspect-video w-full rounded-2xl border"
