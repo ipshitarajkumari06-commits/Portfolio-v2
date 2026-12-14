@@ -63,7 +63,7 @@ export default function ReelFrame({
             <img src={src} alt={alt} className="max-h-[78vh] max-w-[88vw] rounded-sm bg-[#FBF6EA] object-contain" />
             <div className="flex items-center gap-6 font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FBF6EA]">
               {href && (
-                <a href={href} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+                <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">
                   View the post
                 </a>
               )}

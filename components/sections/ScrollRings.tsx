@@ -248,7 +248,7 @@ function Gallery({
     hits.sort((a, b) => Math.abs(e.clientX - (a.r.left + a.r.width / 2)) - Math.abs(e.clientX - (b.r.left + b.r.width / 2)));
     const { index, r } = hits[0];
     const centred = Math.abs(r.left + r.width / 2 - window.innerWidth / 2) < r.width * 0.25;
-    if (centred) window.location.assign(PROJECTS[index].href);
+    if (centred) window.open(PROJECTS[index].href, "_blank", "noopener,noreferrer");
     else onBringForward(index);
   };
   // Distance between neighbouring cards in px, kept in sync with the window size.
@@ -310,7 +310,7 @@ function StaticRings() {
       </div>
       <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3">
         {PROJECTS.map((project) => (
-          <Link key={project.href} href={project.href} className="group block">
+          <Link key={project.href} href={project.href} target="_blank" rel="noopener noreferrer" className="group block">
             {project.image ? (
               <div className="relative aspect-[4/3] w-full">
                 <Image src={project.image} alt="" fill unoptimized sizes="(min-width: 768px) 1600px, 100vw" className="object-cover" />

@@ -70,7 +70,7 @@ export default function UNTabs({ papers, events, press }: { papers: Entry[]; eve
                   <a
                     href={a.href}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="group font-serif text-2xl font-normal leading-snug underline decoration-1 underline-offset-[6px]"
                     style={{ textDecorationColor: RED }}
                   >

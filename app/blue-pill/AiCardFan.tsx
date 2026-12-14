@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 export type FanCard = { id: string; tag: string; title: string; content: ReactNode };
@@ -12,6 +12,14 @@ const CYAN = "#5CE1E6";
 export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanCard[]; heading: string; skills?: string[] }) {
   const [open, setOpen] = useState<string | null>(null);
   const selected = cards.find((c) => c.id === open);
+  const detailRef = useRef<HTMLDivElement>(null);
+
+  // Opening a case brings its panel to the top of the screen, so the reader sees where the case starts.
+  useEffect(() => {
+    if (!open) return;
+    const t = window.setTimeout(() => detailRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+    return () => window.clearTimeout(t);
+  }, [open]);
 
   // Closing a case returns the reader to the top of this dashboard, inside the AI section.
   function closeCase() {
@@ -95,6 +103,8 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
         {selected && (
           <motion.div
             key={selected.id}
+            ref={detailRef}
+            style={{ scrollMarginTop: 96 }}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
