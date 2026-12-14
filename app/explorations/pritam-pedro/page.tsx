@@ -240,7 +240,7 @@ export default function PritamPedroPage() {
 
       {/* The way back to the selected work, as in the other case studies. */}
       <div className={LARGE}>
-        <BackPrompt />
+        <BackPrompt blue="/blue-pill" />
       </div>
     </div>
   );

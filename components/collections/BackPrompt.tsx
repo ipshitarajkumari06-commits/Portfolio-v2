@@ -12,6 +12,7 @@ export default function BackPrompt({
   back,
   next = NEXT,
   previous,
+  blue,
   redPill = false,
 }: {
   question?: string;
@@ -19,6 +20,8 @@ export default function BackPrompt({
   next?: string;
   // An optional third reply that goes to an earlier section, such as the selected work.
   previous?: string;
+  // An optional reply that goes to the blue pill page.
+  blue?: string;
   // The red pill variant: Yes lets the reader choose between the selected work and the concept section; No goes to the contact page.
   redPill?: boolean;
 } = {}) {
@@ -133,6 +136,15 @@ export default function BackPrompt({
               className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
             >
               Take me to the selected work
+            </button>
+          ) : null}
+          {blue ? (
+            <button
+              type="button"
+              onClick={() => answer(blue, "give me blue pill", "Giving you the blue pill.")}
+              className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
+            >
+              Give me blue pill
             </button>
           ) : null}
         </div>

@@ -180,7 +180,7 @@ export default function McapsStartPage() {
         </section>
       </Container>
 
-      <BackPrompt />
+      <BackPrompt blue="/blue-pill" />
     </main>
   );
 }

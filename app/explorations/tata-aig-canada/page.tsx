@@ -301,7 +301,7 @@ export default function TataAigCanadaPage() {
       </Container>
       </SeaBackdrop>
 
-      <BackPrompt />
+      <BackPrompt blue="/blue-pill" />
     </main>
   );
 }

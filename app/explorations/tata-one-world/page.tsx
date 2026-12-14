@@ -437,7 +437,7 @@ export default function TataOneWorldPage() {
         </Container>
       </CursorGlow>
 
-      <BackPrompt />
+      <BackPrompt blue="/blue-pill" />
     </main>
   );
 }

@@ -190,7 +190,7 @@ export default function CollinsAerospacePage() {
       </Container>
 
       <CollinsProgress />
-      <BackPrompt />
+      <BackPrompt blue="/blue-pill" />
     </main>
   );
 }

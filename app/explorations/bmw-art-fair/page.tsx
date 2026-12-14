@@ -297,7 +297,7 @@ export default function BMWArtFairPage() {
       {/* Back to the selected work on the homepage, directly above the footer. */}
       <div className={CONTAINER}>
         <Reveal>
-          <BackPrompt />
+          <BackPrompt blue="/blue-pill" />
         </Reveal>
       </div>
     </>

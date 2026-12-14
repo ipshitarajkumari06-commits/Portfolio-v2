@@ -231,7 +231,7 @@ export default function InternationalAirportsPage() {
       {/* The way back to the selected work, as in the BMW case study. */}
       <div className="relative mx-auto flex min-h-screen w-full max-w-container items-center overflow-hidden px-gutter py-section">
         <BambooStrands />
-        <BackPrompt />
+        <BackPrompt blue="/blue-pill" />
       </div>
     </div>
   );

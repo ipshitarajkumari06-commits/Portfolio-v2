@@ -196,7 +196,7 @@ export default function HumAiNPage() {
 
 
 
-      <BackPrompt />
+      <BackPrompt blue="/blue-pill" />
     </Container>
   );
 }
