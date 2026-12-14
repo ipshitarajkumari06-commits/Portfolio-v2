@@ -301,7 +301,7 @@ export default function BluePillPage() {
             { id: "web-portfolio", tag: "AI-assisted production", title: "Web portfolio", content: (
             <article className="grid gap-6 rounded-2xl p-6 font-sans text-base leading-relaxed sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Web portfolio</h3>
-              <p className="text-justify">This portfolio is built with an AI coding assistant that drafts components, layout and copy. I review each change, request revisions, and decide what ships.</p>
+              <p className="text-justify">This portfolio is built with an AI coding assistant that drafts components, layout and copy. I review each change, request revisions, and decide what ships. The site is live, and this is how it was made.</p>
               <p className="text-justify">Tools: Claude.</p>
               <p className="text-justify">Every change was type-checked before it was committed, and most were checked at desktop and phone widths. Nothing was pushed without my approval.</p>
               <div className="grid gap-3">
