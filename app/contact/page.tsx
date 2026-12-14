@@ -21,13 +21,36 @@ export default function ContactPage() {
       <Section>
         <div className="relative mx-auto max-w-2xl">
           <Reveal>
-            <img
-              src="/contact/caricature.webp"
-              alt="Ipshita Rajkumari with her three dogs, drawn as a caricature"
-              width={1152}
-              height={864}
-              className="mx-auto mb-10 h-auto w-full max-w-md mix-blend-screen md:mx-0 md:mb-12"
-            />
+            <div className="relative mx-auto mb-10 w-full max-w-md md:mx-0 md:mb-12">
+              <style
+                dangerouslySetInnerHTML={{
+                  __html:
+                    "@keyframes tail-wag { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }",
+                }}
+              />
+              <img
+                src="/contact/caricature-notails.webp"
+                alt="Ipshita Rajkumari with her three dogs, drawn as a caricature"
+                width={1152}
+                height={864}
+                className="block h-auto w-full mix-blend-screen"
+              />
+              {/* The two tails, cut out of the drawing so they can wag. Each rotates from its base. */}
+              <img
+                src="/contact/tail-left.png"
+                alt=""
+                aria-hidden="true"
+                className="absolute motion-safe:animate-[tail-wag_1.6s_ease-in-out_infinite_alternate] mix-blend-screen"
+                style={{ left: "1.5625%", top: "81.02%", width: "7.29%", aspectRatio: "84 / 46", transformOrigin: "92% 40%" }}
+              />
+              <img
+                src="/contact/tail-right.png"
+                alt=""
+                aria-hidden="true"
+                className="absolute motion-safe:animate-[tail-wag_1.6s_ease-in-out_infinite_alternate] mix-blend-screen"
+                style={{ left: "78.65%", top: "84.72%", width: "7.12%", aspectRatio: "82 / 40", transformOrigin: "8% 40%" }}
+              />
+            </div>
           </Reveal>
           <Reveal>
             <Display as="h1" size="sm">
