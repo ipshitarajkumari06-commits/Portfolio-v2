@@ -35,12 +35,12 @@ export default function Area({
   index: number;
   total: number;
   title: string;
-  kicker: string;
+  kicker?: string;
   bg: string;
   fg: string;
   accent: string;
   quote?: string;
-  children: ReactNode;
+  children?: ReactNode;
   media: ReactNode;
   pinned?: boolean;
   titleSize?: string;

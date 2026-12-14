@@ -12,8 +12,8 @@ const config: Config = {
         accent: "rgb(var(--accent) / <alpha-value>)",
       },
       fontFamily: {
-        serif: ["var(--font-display)", "serif"],
-        sans: ["var(--font-body)", "sans-serif"],
+        serif: ["'Fraunces Variable'", "serif"],
+        sans: ["'Inter Variable'", "sans-serif"],
       },
       fontSize: {
         display: ["clamp(1.75rem, 6vw, 6.5rem)", { lineHeight: "1.02", letterSpacing: "-0.02em" }],

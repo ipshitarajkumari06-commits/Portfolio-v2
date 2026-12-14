@@ -1121,12 +1121,12 @@ export default async function ConceptNote({ params }: { params: Promise<{ slug: 
                   scrap ? (
                     <div key={src} className="scrap-polaroid" style={{ transform: `rotate(${POLAROID_TILTS[i % POLAROID_TILTS.length]}deg)` }}>
                       <div className="relative aspect-[4/3] overflow-hidden">
-                        <Image src={src} alt={`${c.theme?.names.join(", ")}, ${c.client}`} fill unoptimized sizes="(min-width: 768px) 33vw, 100vw" className={c.theme.fit === "contain" ? "object-contain" : "object-cover"} />
+                        <Image src={src} alt={`${c.theme?.names.join(", ")}, ${c.client}`} fill unoptimized sizes="(min-width: 768px) 33vw, 100vw" className={c.theme?.fit === "contain" ? "object-contain" : "object-cover"} />
                       </div>
                     </div>
                   ) : (
                     <div key={src} className="relative aspect-[4/3] overflow-hidden rounded-[6px]">
-                      <Image src={src} alt={`${c.theme?.names.join(", ")}, ${c.client}`} fill unoptimized sizes="(min-width: 768px) 33vw, 100vw" className={c.theme.fit === "contain" ? "object-contain" : "object-cover"} />
+                      <Image src={src} alt={`${c.theme?.names.join(", ")}, ${c.client}`} fill unoptimized sizes="(min-width: 768px) 33vw, 100vw" className={c.theme?.fit === "contain" ? "object-contain" : "object-cover"} />
                     </div>
                   ),
                 )}
