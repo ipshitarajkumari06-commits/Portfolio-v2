@@ -141,10 +141,10 @@ export default function BackPrompt({
           {blue ? (
             <button
               type="button"
-              onClick={() => answer(blue, "give me blue pill", "Giving you the blue pill.")}
+              onClick={() => answer(blue, "give me the blue pill", "Giving you the blue pill.")}
               className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
             >
-              Give me blue pill
+              Give me the blue pill
             </button>
           ) : null}
         </div>
