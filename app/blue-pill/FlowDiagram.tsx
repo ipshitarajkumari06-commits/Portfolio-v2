@@ -2,18 +2,19 @@
 
 import { useRef } from "react";
 import { useInView } from "framer-motion";
+import { route } from "./diagramKit";
 
 // The presenter says "Hello, Jonaki", she wakes, listens, and feeds three screens. Only the room is for the client.
-const FONT = "ui-sans-serif, system-ui";
+const FONT = "var(--font-body), ui-sans-serif, system-ui";
 
-export default function FlowDiagram({ cream, butter, red }: { cream: string; butter: string; red: string }) {
+export default function FlowDiagram({ cream, butter }: { cream: string; butter: string }) {
   // The loop runs only while the diagram is on screen, so the greeting plays when the reader gets to it.
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { amount: 0.4 });
   const outputs = [
     { y: 14, title: "THE ROOM", tag: "CLIENT SEES", tagColor: butter, desc: "Figures around her" },
     { y: 96, title: "THE PROPOSAL", tag: "PRESENTERS", tagColor: cream, desc: "Page follows her" },
-    { y: 178, title: "THE COCKPIT", tag: "PRESENTERS ONLY", tagColor: red, desc: "Transcript and answers" },
+    { y: 178, title: "THE COCKPIT", tag: "PRESENTERS ONLY", tagColor: cream, desc: "Transcript and answers" },
   ];
   const svg = (
     <svg viewBox="0 0 380 260" role="img" aria-label="A presenter says Hello, Jonaki. She wakes, listens to the pitch, and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see" className="w-full">
@@ -66,7 +67,7 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
       {/* Three outputs, each lit in turn */}
       {outputs.map((o, i) => (
         <g key={o.title}>
-          <path d={`M158 130 Q 196 130 214 ${o.y + 28}`} pathLength={1} fill="none" stroke={butter} strokeOpacity="0.8" strokeWidth="1.3" markerEnd="url(#fd-arrow)" className="fd-line" style={{ animationDelay: `${i * 0.25}s` }} />
+          <path d={route([{ x: 158, y: 130 }, { x: 186, y: 130 }, { x: 186, y: o.y + 28 }, { x: 214, y: o.y + 28 }], 12)} pathLength={1} fill="none" stroke={butter} strokeOpacity="0.8" strokeWidth="1.3" markerEnd="url(#fd-arrow)" className="fd-line" style={{ animationDelay: `${i * 0.25}s` }} />
           <rect x="218" y={o.y} width="156" height="56" rx="6" fill="none" stroke={o.tagColor} strokeWidth="1.2" className="fd-out" style={{ animationDelay: `${i * 0.6}s` }} />
           <text x="232" y={o.y + 20} fontFamily={FONT} fontSize="12" letterSpacing="1.5" fill={cream}>{o.title}</text>
           <text x="232" y={o.y + 34} fontFamily={FONT} fontSize="10.5" fill={cream} fillOpacity="0.75">{o.desc}</text>
@@ -80,8 +81,8 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
   const cardStyle = { borderColor: "rgba(251,246,234,0.35)" };
   return (
     <div ref={ref} data-live={inView ? "true" : "false"} className="w-full">
-      <div className="hidden sm:block">{svg}</div>
-      <div className="flex flex-col items-stretch gap-3 font-sans sm:hidden" role="img" aria-label="A presenter says Hello, Jonaki. Jonaki listens to the pitch and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see">
+      <div className="hidden lg:block">{svg}</div>
+      <div className="flex flex-col items-stretch gap-3 font-sans lg:hidden" role="img" aria-label="A presenter says Hello, Jonaki. Jonaki listens to the pitch and feeds three screens: the room the client sees, the proposal the presenters follow, and the cockpit only the presenters see">
         <div className="mx-auto rounded-full px-5 py-2 text-[15px] font-semibold" style={{ background: butter, color: "#0F1B33" }}>“Hello, Jonaki”</div>
         <div className="mx-auto w-[70%] rounded-md border px-4 py-3 text-center" style={cardStyle}>
           <div className="text-[13px] font-semibold uppercase tracking-[0.12em]" style={{ color: cream }}>The pitch</div>
@@ -103,7 +104,7 @@ export default function FlowDiagram({ cream, butter, red }: { cream: string; but
         {[
           { title: "The room", desc: "Figures around her", tag: "Client sees", color: butter },
           { title: "The proposal", desc: "Page follows her", tag: "Presenters", color: cream },
-          { title: "The cockpit", desc: "Transcript and answers", tag: "Presenters only", color: red },
+          { title: "The cockpit", desc: "Transcript and answers", tag: "Presenters only", color: cream },
         ].map((o) => (
           <div key={o.title} className="rounded-md border px-4 py-3" style={{ borderColor: o.color, opacity: 1 }}>
             <div className="text-[15px] font-semibold uppercase tracking-[0.12em]" style={{ color: cream }}>{o.title}</div>

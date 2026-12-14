@@ -97,8 +97,10 @@ function PhotoReel({ items }: { items: { src: string; alt: string; cap: string; 
         .un-reel-progress { animation: un-reel-bar 36s linear infinite; transform-origin: left; }
         body:has(#un-reel-pause:checked) .un-reel-progress, body:has(.un-reel:hover) .un-reel-progress, body:has(.un-reel:active) .un-reel-progress { animation-play-state: paused; }
         @media (prefers-reduced-motion: reduce) { .un-reel-progress { animation: none; } }
-        .un-frame { transition: transform 400ms ease; }
-        .un-frame:hover { transform: translateY(-4px); }
+        @media (prefers-reduced-motion: no-preference) {
+          .un-frame { transition: transform 400ms ease; }
+          .un-frame:hover { transform: translateY(-4px); }
+        }
         @media (prefers-reduced-motion: reduce) { .un-reel-track { animation: none; } }
       `}</style>
       <input id="un-reel-pause" type="checkbox" className="peer sr-only" aria-label="Pause the photo reel" />
@@ -143,8 +145,8 @@ export default function BluePillPage() {
           index={0}
           total={3}
           title="United Nations"
-          titleSize="text-[clamp(4rem,13vw,13rem)]"
-          titleClass="font-serif font-medium not-italic uppercase"
+          titleSize="text-[clamp(2rem,6vw,5rem)]"
+          titleClass="font-sans font-light uppercase tracking-[0.06em]"
           showIndex={false}
           pinned={false}
           mediaAlign="start"
@@ -225,7 +227,7 @@ export default function BluePillPage() {
                   <li className="text-justify"><span className="font-semibold">Tags:</span> every point to its speaker, so the minutes are ready the moment the meeting ends.</li>
                 </ol>
               </div>
-              <FlowDiagram cream={CREAM} butter={BUTTER} red={RED} />
+              <FlowDiagram cream={CREAM} butter={BUTTER} />
               <ol className="grid gap-4 font-sans text-sm leading-snug sm:grid-cols-3">
                 <li className="text-justify"><span className="font-semibold">The room</span> is what the client sees: Jonaki and the figures on screen.</li>
                 <li className="text-justify"><span className="font-semibold">The proposal</span> is the presenters' page, lighting up each sentence as Jonaki says it.</li>
@@ -280,7 +282,7 @@ export default function BluePillPage() {
             <section id="workflow" className="grid gap-6 rounded-2xl p-6 sm:p-10" style={{ background: "rgba(92,225,230,0.04)", border: "1px solid rgba(92,225,230,0.3)", boxShadow: "0 0 40px rgba(92,225,230,0.08)" }}>
               <h3 className="font-serif text-4xl font-normal italic leading-[1] md:text-5xl">Workflow</h3>
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">An example of how a client brief moves from email to Closed. A human acts at the seven steps marked in gold.</p>
-              <WorkflowDiagram cream={CREAM} butter={BUTTER} red={RED} />
+              <WorkflowDiagram cream={CREAM} butter={BUTTER} />
               <p className="font-sans text-sm leading-snug opacity-80 text-justify">Claude checks, drafts and runs tools. A human reviews, approves, sends and sets the direction. The client sends the brief and replies.</p>
               <ul className="list-disc space-y-1 pl-5 font-sans text-sm leading-snug opacity-80 text-justify">
                 <li><span className="font-semibold">Output:</span> 2 to 3 pitches a week.</li>

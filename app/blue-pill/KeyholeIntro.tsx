@@ -1,7 +1,7 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useMotionValue, useScroll, useTransform } from "framer-motion";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
 // One continuous scroll move. The corridor sits full-screen underneath; a keyhole window shows it,
 // grows until it fills the screen, the camera pushes through the far doorway into the cloud,
@@ -13,11 +13,6 @@ const KEY_STEM = "M470 1000 L610 1000 L680 1400 L400 1400 Z";
 const RIM_HEAD = { cx: 540, cy: 880, r: 194 };
 const RIM_STEM = "M446 1000 L634 1000 L706 1424 L374 1424 Z";
 const KEY_ORIGIN = "540px 1055px";
-// Far doorway of the corridor, where the cloud sits.
-const DOOR = { x: 466, y: 785, w: 149, h: 269 };
-// Centre of the doorway cloud in corridor.jpg (measured), so the zoom stays locked to it.
-const CLOUD_X = 535;
-const CLOUD_Y = 890;
 
 export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -28,6 +23,11 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const { scrollY } = useScroll();
   const [done, setDone] = useState(false);
   const doneRef = useRef(false);
+  // The UN page takes focus and clicks only once its keyhole is open (progress 0.84).
+  const [shown, setShown] = useState(false);
+  const shownRef = useRef(false);
+  const unRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   const span = useRef({ top: 0, range: 1 });
 
   const measure = () => {
@@ -45,6 +45,11 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
     if (d !== doneRef.current) {
       doneRef.current = d;
       setDone(d);
+    }
+    const sh = v >= 0.84;
+    if (sh !== shownRef.current) {
+      shownRef.current = sh;
+      setShown(sh);
     }
   };
 
@@ -68,31 +73,31 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scrollY]);
 
-  const ringsScale = useTransform(p, [0, 0.3, 0.9], [1, 1.12, 2.4]);
-  const keyScale = useTransform(p, [0, 0.3, 0.45], [1, 1.4, 12]);
+  // Reduced motion: the same sequence of states, with the camera moves and drift held still.
+  const ringsScale = useTransform(p, [0, 0.3, 0.9], reduce ? [1, 1, 1] : [1, 1.12, 2.4]);
+  const keyScale = useTransform(p, [0, 0.3, 0.45], reduce ? [1, 1, 1] : [1, 1.4, 12]);
   const keyStyle = { scale: keyScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
-  const pushScale = useTransform(p, [0.3, 0.6, 0.84], [1, 6, 14]);
-  const stageBlur = useTransform(p, [0.6, 0.84], [0, 0]);
-  const stageFilter = useTransform(stageBlur, (b) => `blur(${b}px)`);
+  const pushScale = useTransform(p, [0.3, 0.6, 0.84], reduce ? [1, 1, 1] : [1, 6, 14]);
   // The corridor is an HTML layer, so its zoom origin is a percentage: the doorway cloud at 50% / 46.6% (cloud centre in corridor.jpg, 540px / 895px of 1080x1920).
   const corridorStyle = { scale: pushScale, transformOrigin: "50% 46.6%" } as const;
-  const stageStyle = { filter: stageFilter } as const;
   // The cloud softens as the camera nears it, so it turns to mist rather than a hard-edged photo.
   // Late in the scroll the cloud swells, darkens and blurs into smoke.
   const smokeOpacity = useTransform(p, [0.6, 0.84], [0, 0.45]);
   // Once the keyhole opens, the smoke goes solid so the page only shows through the hole.
   const solidOpacity = useTransform(p, [0.8, 0.84], [0, 1]);
   // Drifting cloud texture over the purple, so the camera reads as moving through cloud.
-  const cloudFx = useTransform(p, [0.82, 0.9], [0, 0.9]);
+  const cloudFx = useTransform(p, [0.82, 0.9], reduce ? [0, 0] : [0, 0.9]);
   // The keyhole in the smoke zooms open onto the UN section, the same way the first keyhole opened the corridor.
   // Hidden until the stage covers the screen, so the rings show through at the start.
   const childrenOpacity = useTransform(p, [0.83, 0.84], [0, 1]);
   // The UN page is at full size underneath from the start, so the keyhole window shows it at its true framing,
   // the same way the corridor showed through the first keyhole.
-  // Once the intro has finished, the UN page can scroll on its own, so its lower sections are reachable.
-  const childrenOverflow = useTransform(p, [0.98, 0.99], ["hidden", "auto"]);
-  const childrenStyle = { opacity: childrenOpacity, overflowY: childrenOverflow } as const;
-  const holeScale = useTransform(p, [0.84, 0.86, 0.98], [0, 1, 14]);
+  const childrenStyle = { opacity: childrenOpacity } as const;
+  // Set on the element itself: React 18 does not take a boolean inert prop.
+  useEffect(() => {
+    unRef.current?.toggleAttribute("inert", !shown);
+  }, [shown]);
+  const holeScale = useTransform(p, [0.84, 0.86, 0.98], reduce ? [14, 14, 14] : [0, 1, 14]);
   const holeStyle = { scale: holeScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
   const titleOpacity = useTransform(p, [0, 0.2, 0.27], [1, 1, 0]);
 
@@ -109,7 +114,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
           >
             {/* Gentle breathing pulse, so the rings stay alive while the page sits still */}
             <motion.div
-              animate={{ scale: [1, 1.035, 1] }}
+              animate={reduce ? undefined : { scale: [1, 1.035, 1] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
               className="h-full w-full rounded-full"
               style={{
@@ -120,7 +125,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
         </div>
 
         {/* The page sits under the stage and shows through the keyhole window */}
-        <motion.div style={childrenStyle} className={done ? "relative z-0 isolate" : "absolute inset-0 z-0 isolate [scrollbar-width:none]"}>{children}</motion.div>
+        <motion.div ref={unRef} style={childrenStyle} className={done ? "relative z-0 isolate" : "absolute inset-0 z-0 isolate [scrollbar-width:none]"}>{children}</motion.div>
 
         {/* The stage: corridor, keyhole window, cloud doorway. Same framing as the full-screen image. */}
         <svg
@@ -150,22 +155,15 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             {/* Smoke: soft, low-contrast cloud billows. No displacement, so it reads as vapour rather than a map. */}
             <filter id="smoke-swirl" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
               <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0032" numOctaves="4" seed="5">
-                <animate attributeName="baseFrequency" dur="60s" values="0.0022 0.0032;0.0026 0.0036;0.0022 0.0032" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite" />
+                {!reduce && <animate attributeName="baseFrequency" dur="60s" values="0.0022 0.0032;0.0026 0.0036;0.0022 0.0032" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" repeatCount="indefinite" />}
               </feTurbulence>
               <feGaussianBlur stdDeviation="22" />
               <feColorMatrix type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.74  0 0 0 0 0.92  0 0 0 1.6 -0.55" />
             </filter>
-            <radialGradient id="cloud-fade" cx="50%" cy="50%" r="50%">
-              <stop offset="0.25" stopColor="#fff" />
-              <stop offset="1" stopColor="#000" />
-            </radialGradient>
-            <mask id="cloud-mask" maskUnits="userSpaceOnUse" x={DOOR.x} y={DOOR.y} width={DOOR.w} height={DOOR.h}>
-              <rect x={DOOR.x} y={DOOR.y} width={DOOR.w} height={DOOR.h} fill="url(#cloud-fade)" />
-            </mask>
           </defs>
 
           <g mask="url(#un-window)">
-          <motion.g style={stageStyle}>
+          <g>
             {/* Dark rim around the keyhole, under the window */}
             <motion.g style={keyStyle} fill="#05030A">
               <circle cx={RIM_HEAD.cx} cy={RIM_HEAD.cy} r={RIM_HEAD.r} />
@@ -187,7 +185,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: smokeOpacity }} />
             <motion.rect width="1080" height="1920" fill="#3A2658" style={{ opacity: solidOpacity }} />
             <motion.rect width="1080" height="1920" filter="url(#smoke-swirl)" style={{ opacity: cloudFx }} />
-          </motion.g>
+          </g>
           </g>
 
         </svg>

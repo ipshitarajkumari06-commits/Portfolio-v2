@@ -44,13 +44,13 @@ export default function UNTabs({ papers, events, press }: { papers: Entry[]; eve
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(t.key)}
               onKeyDown={(e) => onKey(e, i)}
-              className="relative -mb-px pb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] transition-opacity"
+              className="relative -mb-px pb-3 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] motion-safe:transition-opacity"
               style={{ color: INK, opacity: selected ? 1 : 0.5 }}
             >
               {t.label} <span className="opacity-60">{String(t.items.length).padStart(2, "0")}</span>
               <span
                 aria-hidden
-                className="absolute inset-x-0 bottom-0 h-[2px] origin-left transition-transform duration-300"
+                className="absolute inset-x-0 bottom-0 h-[2px] origin-left motion-safe:transition-transform duration-300"
                 style={{ background: RED, transform: selected ? "scaleX(1)" : "scaleX(0)" }}
               />
             </button>
@@ -75,7 +75,7 @@ export default function UNTabs({ papers, events, press }: { papers: Entry[]; eve
                     style={{ textDecorationColor: RED }}
                   >
                     {a.title}
-                    <span aria-hidden className="ml-2 inline-block transition-transform group-hover:translate-x-1">→</span>
+                    <span aria-hidden className="ml-2 inline-block motion-safe:transition-transform group-hover:translate-x-1">→</span>
                   </a>
                 ) : (
                   <span className="block font-serif text-2xl font-normal leading-snug">{a.title}</span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 export type FanCard = { id: string; tag: string; title: string; content: ReactNode };
 
@@ -13,6 +13,7 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
   const [open, setOpen] = useState<string | null>(null);
   const selected = cards.find((c) => c.id === open);
   const detailRef = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
 
   // Opening a case brings its panel to the top of the screen, so the reader sees where the case starts.
   useEffect(() => {
@@ -44,17 +45,17 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
       {/* HUD rings, slowly turning behind the panels */}
       <svg aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 opacity-30" viewBox="0 0 200 200">
         <circle cx="100" cy="100" r="96" fill="none" stroke={CYAN} strokeWidth="0.6" strokeDasharray="2 6" >
-          <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="60s" repeatCount="indefinite" />
+          {!reduce && <animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="60s" repeatCount="indefinite" />}
         </circle>
         <circle cx="100" cy="100" r="70" fill="none" stroke={CYAN} strokeWidth="1" strokeDasharray="60 380" >
-          <animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="24s" repeatCount="indefinite" />
+          {!reduce && <animateTransform attributeName="transform" type="rotate" from="360 100 100" to="0 100 100" dur="24s" repeatCount="indefinite" />}
         </circle>
       </svg>
 
       <div className="relative mb-6 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em]" style={{ color: CYAN }}>
         <span>{heading}</span>
         <span className="flex items-center gap-2">
-          <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full" style={{ background: CYAN }} />
+          <span className="inline-block h-1.5 w-1.5 motion-safe:animate-pulse rounded-full" style={{ background: CYAN }} />
           Online
         </span>
       </div>
@@ -68,7 +69,7 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
               type="button"
               aria-pressed={active}
               onClick={() => (active ? closeCase() : setOpen(c.id))}
-              className={`group relative flex min-h-[150px] w-[72%] shrink-0 snap-start flex-col p-5 sm:w-auto sm:col-span-3 sm:min-h-[200px] text-left font-sans transition duration-300 hover:-translate-y-1 focus-visible:outline focus-visible:outline-2`}
+              className={`group relative flex min-h-[150px] w-[72%] shrink-0 snap-start flex-col p-5 sm:w-auto sm:col-span-3 sm:min-h-[200px] text-left font-sans motion-safe:transition motion-safe:duration-300 motion-safe:hover:-translate-y-1 focus-visible:outline focus-visible:outline-2`}
               style={{
                 background: active ? "rgba(92,225,230,0.16)" : "rgba(92,225,230,0.06)",
                 border: `1px solid ${CYAN}${active ? "" : "55"}`,
@@ -77,7 +78,7 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
               }}
             >
               {/* scan line on hover */}
-              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-all duration-700 group-hover:translate-y-[200px] group-hover:opacity-100" style={{ background: `linear-gradient(90deg, transparent, ${CYAN}, transparent)` }} />
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-px opacity-0 transition-all duration-700 motion-safe:group-hover:translate-y-[200px] group-hover:opacity-100" style={{ background: `linear-gradient(90deg, transparent, ${CYAN}, transparent)` }} />
               {/* corner brackets, as on the reference */}
               {["left-0 top-0 border-l border-t", "right-0 top-0 border-r border-t", "left-0 bottom-0 border-l border-b", "right-0 bottom-0 border-r border-b"].map((pos) => (
                 <span key={pos} aria-hidden="true" className={`absolute h-3 w-3 ${pos}`} style={{ borderColor: CYAN }} />
@@ -105,10 +106,10 @@ export default function AiCardFan({ cards, heading, skills = [] }: { cards: FanC
             key={selected.id}
             ref={detailRef}
             style={{ scrollMarginTop: 96 }}
-            initial={{ opacity: 0, y: 14 }}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: reduce ? 0 : 0.3 }}
             className="relative mt-8 grid gap-6"
           >
             {selected.content}

@@ -19,7 +19,7 @@ export default function BackPrompt({
   next?: string;
   // An optional third reply that goes to an earlier section, such as the selected work.
   previous?: string;
-  // The red pill variant: Yes lets the reader choose between the selected work and the concept section; No ends the chat.
+  // The red pill variant: Yes lets the reader choose between the selected work and the concept section; No goes to the contact page.
   redPill?: boolean;
 } = {}) {
   const router = useRouter();
@@ -85,13 +85,10 @@ export default function BackPrompt({
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setReply("no");
-                  setSent("Thank you for your time.");
-                }}
+                onClick={() => answer("/contact", "take me to the contact page", "Taking you to the contact page.")}
                 className="rounded-full border border-current px-6 py-3 font-sans text-[15px] text-current opacity-80 transition-opacity hover:opacity-100"
               >
-                No
+                Take me to contact
               </button>
             </>
           ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type ReactNode } from "react";
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "framer-motion";
 
 // The reel's progress bar. It sits just under the reel and fills red as the reel plays. As the reader
 // scrolls, it sticks to the screen and drifts down with them, turns cyan on the way, and settles into
@@ -15,19 +15,20 @@ export default function DescendLine({
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
   // Progress across the sticky stretch: 0 when the bar reaches its sticky point, 1 when the bridge leaves.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const progress = useSpring(scrollYProgress, { stiffness: 200, damping: 32, restDelta: 0.001 });
 
   // While stuck, the bar drifts down the screen with the reader.
-  const drift = useTransform(progress, [0, 1], ["0vh", "24vh"]);
+  const drift = useTransform(progress, [0, 1], reduce ? ["0vh", "0vh"] : ["0vh", "24vh"]);
   // Red while it leaves the reel, cyan once it matches the AI section's colour.
-  const cyanAmount = useTransform(progress, [0.15, 0.6], [0, 1]);
+  const cyanAmount = useTransform(progress, [0.15, 0.6], reduce ? [1, 1] : [0, 1]);
   const redAmount = useTransform(cyanAmount, (v) => 1 - v);
   // The cream section turns into the AI section's navy as the reader scrolls.
   const navyAmount = useTransform(progress, [0.1, 0.7], [0, 1]);
-  // The line uncovers the AI section from its top edge as the reader scrolls.
-  const reveal = useTransform(progress, [0.5, 1], ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
+  // The AI section is uncovered from its top edge once the cream has turned navy, so the two never show half-changed.
+  const reveal = useTransform(progress, [0.7, 1], reduce ? ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"] : ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
 
   return (
     <>

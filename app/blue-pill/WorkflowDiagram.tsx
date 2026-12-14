@@ -1,15 +1,16 @@
 "use client";
 import { useEffect, useState } from "react";
+import { Slab, route as elbow } from "./diagramKit";
 // The proposal workflow. Top row: brief, Claude, questions. Below: the yes path on the left,
 // the approval chain on the right, and Claude's parts under the yes path. The list below is the
 // same steps as text, for screen readers and as a fallback.
-const FONT = "ui-sans-serif, system-ui";
+const FONT = "var(--font-body), ui-sans-serif, system-ui";
 const CARD = "#161D33";
 const EDGE = "rgba(251,246,234,0.3)";
 const INK = "rgba(251,246,234,0.9)";
 const SUB = "rgba(251,246,234,0.65)";
-// Lighter coral for text on the dark card; the saturated red stays on the lines.
-const CORAL = "#F4A58E";
+// Warnings and reject labels use the cream ink, so the one butter accent stays for the human steps.
+const WARN = "rgba(251,246,234,0.9)";
 
 type Line = { t: string; c?: string };
 
@@ -30,14 +31,29 @@ const STEP_LIST = [
   { t: "If the client asks for changes", d: "After sending, changes restart the proposal and reset both reject counts. Copy and visuals are redone where they change, the cap carries over, and both approvals run again. Changes have no round limit.", human: false },
 ];
 
+// Long labels wrap onto extra rows, so no line runs past its box.
+function wrapRows(lines: Line[], w: number): Line[] {
+  const max = Math.max(8, Math.floor((w - 16) / 6.9));
+  return lines.flatMap((l) => {
+    const out: string[] = [];
+    let cur = "";
+    for (const word of l.t.split(" ")) {
+      const next = cur ? `${cur} ${word}` : word;
+      if (next.length > max && cur) { out.push(cur); cur = word; } else cur = next;
+    }
+    if (cur) out.push(cur);
+    return out.map((t) => ({ t, c: l.c }));
+  });
+}
+
 function Node({ x, y, w, h, title, lines, human, butter, active }: { x: number; y: number; w: number; h: number; title: string; lines: Line[]; human?: boolean; butter: string; active?: boolean }) {
   const cx = x + w / 2;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx="12" fill={active ? "#2A3F6B" : CARD} stroke={active ? INK : human ? butter : EDGE} strokeWidth={active ? 3.5 : human ? 1.75 : 1.5} />
+      <Slab x={x} y={y} w={w} h={h} rx={12} fill={active ? "#2A3F6B" : CARD} stroke={active ? INK : human ? butter : EDGE} strokeWidth={active ? 3.5 : human ? 1.75 : 1.5} />
       <text x={cx} y={y + 24} textAnchor="middle" fontFamily={FONT} fontSize="16" fontWeight="600" fill={INK}>{title}</text>
-      {lines.map((l, i) => (
-        <text key={i} x={cx} y={y + 44 + i * 19} textAnchor="middle" fontFamily={FONT} fontSize="14" fill={l.c ?? SUB}>{l.t}</text>
+      {wrapRows(lines, w).map((l, i) => (
+        <text key={i} x={cx} y={y + 44 + i * 17} textAnchor="middle" fontFamily={FONT} fontSize="14" fill={l.c ?? SUB}>{l.t}</text>
       ))}
     </g>
   );
@@ -148,7 +164,7 @@ function matchScenario(text: string): { idx: number; keyword: string } | null {
   return null;
 }
 
-export default function WorkflowDiagram({ cream, butter, red }: { cream: string; butter: string; red: string }) {
+export default function WorkflowDiagram({ cream, butter }: { cream: string; butter: string }) {
   const [scenario, setScenario] = useState(SCENARIOS.length - 1);
   const [situation, setSituation] = useState("");
   const [matched, setMatched] = useState<string | null>(null);
@@ -235,13 +251,13 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
         </p>
       </div>
       <div>
-        <svg viewBox="0 0 960 500" role="img" aria-label="Workflow: a brief arrives by email and Claude checks it. If there are questions, Claude drafts them and a human sends them; answers return to Claude and can go back and forth until a human says to end. A client reject also stays open until a human says to end. If there are no questions, Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Human gives the creative direction and approve the spend, with a spend cap and top-ups only on approval. Claude runs Nano Banana for images and Higgsfield for video, Claude drafts the deck and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Claude drafts the email, labelled by version, and a human sends it. Client changes after sending restart the proposal, and the work closes only when a human says to end." className="hidden sm:block sm:mx-auto sm:w-full sm:max-w-[880px]">
+        <svg viewBox="0 0 960 500" role="img" aria-label="Workflow: a brief arrives by email and Claude checks it. If there are questions, Claude drafts them and a human sends them; answers return to Claude and can go back and forth until a human says to end. A client reject also stays open until a human says to end. If there are no questions, Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Human gives the creative direction and approve the spend, with a spend cap and top-ups only on approval. Claude runs Nano Banana for images and Higgsfield for video, Claude drafts the deck and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Claude drafts the email, labelled by version, and a human sends it. Client changes after sending restart the proposal, and the work closes only when a human says to end." className="hidden lg:block lg:mx-auto lg:w-full lg:max-w-[880px]">
           <defs>
             <marker id="wf-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill={INK} />
             </marker>
             <marker id="wf-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill={red} />
+              <path d="M0 0 L10 5 L0 10 z" fill={INK} />
             </marker>
             <marker id="wf-arrow-butter" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill={butter} />
@@ -256,18 +272,18 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <Node active={cur === "questions"} x={440} y={16} w={140} h={56} title="Questions?" lines={[{ t: "In the brief" }]} butter={butter} />
 
           {/* Yes: left, to a human. No: down, to the proposal */}
-          <path d="M 470 72 V 96 H 110 V 120" fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
+          <path d={elbow([{ x: 470, y: 72 }, { x: 470, y: 96 }, { x: 110, y: 96 }, { x: 110, y: 120 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <text x="478" y="92" fontFamily={FONT} fontSize="14" fill={butter}>Yes</text>
           <path d="M 510 72 V 120" fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <text x="518" y="100" fontFamily={FONT} fontSize="14" fill={butter}>No</text>
 
-          <Node active={cur === "review"} x={40} y={120} w={140} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: CORAL }, { t: "a human says to end", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "review"} x={40} y={120} w={140} h={150} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: WARN }, { t: "a human says to end", c: WARN }]} human butter={butter} />
           {/* Answers: back up the left edge into the brief, as an email */}
-          <path d="M 40 176 H 16 V 44 H 40" fill="none" stroke={butter} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-butter)" />
+          <path d={elbow([{ x: 40, y: 176 }, { x: 16, y: 176 }, { x: 16, y: 44 }, { x: 40, y: 44 }], 12)} fill="none" stroke={butter} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-butter)" />
           <text x="10" y="110" textAnchor="middle" fontFamily={FONT} fontSize="12" letterSpacing="1" fill={butter} transform="rotate(-90 10 110)">ANSWERS</text>
 
           {/* Who does what: left, under the review box */}
-          <text x="40" y="270" fontFamily={FONT} fontSize="12" letterSpacing="1.5" fill={SUB}>WHO DOES WHAT</text>
+          <text x="40" y="306" fontFamily={FONT} fontSize="12" letterSpacing="1.5" fill={SUB}>WHO DOES WHAT</text>
           {[
             { n: "Claude", d: "Reads, drafts, runs tools" },
             { n: "Records", d: "Brief and proposal" },
@@ -275,26 +291,26 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
             { n: "Human", d: "Approves and sends" },
           ].map((p, i) => (
             <g key={p.n}>
-              <line x1="40" y1={290 + i * 52 - 14} x2="180" y2={290 + i * 52 - 14} stroke={EDGE} strokeWidth="1" />
-              <text x="40" y={290 + i * 52} fontFamily={FONT} fontSize="15" fontWeight="600" fill={INK}>{p.n}</text>
-              <text x="40" y={290 + i * 52 + 18} fontFamily={FONT} fontSize="13" fill={SUB}>{p.d}</text>
+              <line x1="40" y1={326 + i * 52 - 14} x2="180" y2={326 + i * 52 - 14} stroke={EDGE} strokeWidth="1" />
+              <text x="40" y={326 + i * 52} fontFamily={FONT} fontSize="15" fontWeight="600" fill={INK}>{p.n}</text>
+              <text x="40" y={326 + i * 52 + 18} fontFamily={FONT} fontSize="13" fill={SUB}>{p.d}</text>
             </g>
           ))}
 
           {/* Column A: the proposal and the direction */}
           <Node active={cur === "proposal"} x={440} y={120} w={140} h={58} title="Claude drafts" lines={[{ t: "Proposal, versioned" }]} butter={butter} />
           <line x1="510" y1="178" x2="510" y2="200" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
-          <Node active={cur === "approve1"} x={440} y={200} w={140} h={80} title="Human approves" lines={[{ t: "The proposal" }, { t: "Reject: redraft", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "approve1"} x={440} y={200} w={140} h={80} title="Human approves" lines={[{ t: "The proposal" }, { t: "Reject: redraft", c: WARN }]} human butter={butter} />
           <line x1="510" y1="280" x2="510" y2="300" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <Node active={cur === "direction"} x={440} y={300} w={140} h={80} title="Creative direction" lines={[{ t: "Brainstorm → brief" }]} human butter={butter} />
           <line x1="510" y1="380" x2="510" y2="400" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
-          <Node active={cur === "spend"} x={440} y={400} w={140} h={80} title="Human approves" lines={[{ t: "Spend capped" }, { t: "Top-up: a human approves", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "spend"} x={440} y={400} w={140} h={80} title="Human approves" lines={[{ t: "Spend capped" }, { t: "Top-up: a human approves", c: WARN }]} human butter={butter} />
 
           {/* Column B: tools, deck, email, send, closed */}
           <line x1="580" y1="440" x2="660" y2="440" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <Node active={cur === "tools"} x={660} y={400} w={140} h={80} title="Claude runs tools" lines={[{ t: "Nano Banana: images" }, { t: "Higgsfield: video" }]} butter={butter} />
           <line x1="730" y1="400" x2="730" y2="370" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
-          <Node active={cur === "approve2"} x={660} y={290} w={140} h={80} title="Human approves" lines={[{ t: "Deck and visuals" }, { t: "Reject: redraft", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "approve2"} x={660} y={290} w={140} h={80} title="Human approves" lines={[{ t: "Deck and visuals" }, { t: "Reject: redraft", c: WARN }]} human butter={butter} />
           <line x1="730" y1="290" x2="730" y2="258" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
           <Node active={cur === "email"} x={660} y={200} w={140} h={58} title="Claude drafts" lines={[{ t: "Labelled v1, v2..." }]} butter={butter} />
           <line x1="730" y1="200" x2="730" y2="178" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-arrow)" />
@@ -305,28 +321,28 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <text x="890" y="280" textAnchor="middle" fontFamily={FONT} fontSize="12" fill={SUB}>End, from any step</text>
 
           {/* Rejects. Proposal: first reject redrafts; second goes to a fresh direction */}
-          <path d="M 440 240 H 420 V 148 H 440" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
-          <path d="M 580 240 H 596 V 306 H 580" fill="none" stroke={red} strokeWidth="1.75" markerEnd="url(#wf-arrow-red)" />
+          <path d={elbow([{ x: 440, y: 240 }, { x: 420, y: 240 }, { x: 420, y: 148 }, { x: 440, y: 148 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
+          <path d={elbow([{ x: 580, y: 240 }, { x: 596, y: 240 }, { x: 596, y: 306 }, { x: 580, y: 306 }], 12)} fill="none" stroke={INK} strokeWidth="1.75" markerEnd="url(#wf-arrow-red)" />
           {/* Deck: first reject re-runs generation through the spend step; second goes to a fresh direction */}
-          <path d="M 660 350 H 620 V 420 H 580" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
-          <path d="M 660 330 H 612 V 322 H 580" fill="none" stroke={red} strokeWidth="1.75" markerEnd="url(#wf-arrow-red)" />
+          <path d={elbow([{ x: 660, y: 350 }, { x: 620, y: 350 }, { x: 620, y: 420 }, { x: 580, y: 420 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
+          <path d={elbow([{ x: 660, y: 330 }, { x: 612, y: 330 }, { x: 612, y: 322 }, { x: 580, y: 322 }], 12)} fill="none" stroke={INK} strokeWidth="1.75" markerEnd="url(#wf-arrow-red)" />
 
           {/* Client changes after sending: back to the proposal */}
-          <path d="M 680 176 V 188 H 612 V 148 H 580" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
-          <text x="620" y="108" fontFamily={FONT} fontSize="11" letterSpacing="1" fill={CORAL}>CLIENT CHANGES, AFTER SENDING</text>
+          <path d={elbow([{ x: 680, y: 176 }, { x: 680, y: 188 }, { x: 612, y: 188 }, { x: 612, y: 148 }, { x: 580, y: 148 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
+          <text x="620" y="108" fontFamily={FONT} fontSize="11" letterSpacing="1" fill={WARN}>CLIENT CHANGES, AFTER SENDING</text>
 
           {/* Declined top-up: paused, kept open */}
-          <path d="M 440 420 H 412" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
-          <text x="404" y="424" textAnchor="end" fontFamily={FONT} fontSize="12" fill={CORAL}>Declined: paused, open</text>
+          <path d="M 440 420 H 412" fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-arrow-red)" />
+          <text x="404" y="424" textAnchor="end" fontFamily={FONT} fontSize="12" fill={WARN}>Declined: paused, open</text>
         </svg>
         {/* Phone: one column with the loops kept as side lanes. No sideways scroll. */}
-        <svg viewBox="0 0 380 1300" role="img" aria-label="Workflow, one column: brief, Claude check, questions. Yes: a human reviews, and it stays open until a human says to end. No: Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Then a human direction, the spend with a spend cap, the tools, the deck approval with the same reject rule, the email, a human sends, and the work closes when a human says to end. Client changes after sending restart the proposal." className="block w-full sm:hidden">
+        <svg viewBox="0 0 380 1300" role="img" aria-label="Workflow, one column: brief, Claude check, questions. Yes: a human reviews, and it stays open until a human says to end. No: Claude drafts the proposal and a human approves it; a reject redrafts it, and after two rejects a human sets a fresh direction. Then a human direction, the spend with a spend cap, the tools, the deck approval with the same reject rule, the email, a human sends, and the work closes when a human says to end. Client changes after sending restart the proposal." className="block w-full lg:hidden">
           <defs>
             <marker id="wf-m-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill={INK} />
             </marker>
             <marker id="wf-m-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M0 0 L10 5 L0 10 z" fill={red} />
+              <path d="M0 0 L10 5 L0 10 z" fill={INK} />
             </marker>
             <marker id="wf-m-butter" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
               <path d="M0 0 L10 5 L0 10 z" fill={butter} />
@@ -342,30 +358,30 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           {/* Yes: into review. No: down the right lane into the proposal */}
           <line x1="210" y1="236" x2="210" y2="262" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <text x="218" y="254" fontFamily={FONT} fontSize="14" fill={butter}>Yes</text>
-          <path d="M 320 208 H 340 V 420 H 320" fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
+          <path d={elbow([{ x: 320, y: 208 }, { x: 340, y: 208 }, { x: 340, y: 420 }, { x: 320, y: 420 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <text x="326" y="200" fontFamily={FONT} fontSize="14" fill={butter}>No</text>
-          <Node active={cur === "review"} x={100} y={262} w={220} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: CORAL }, { t: "a human says to end", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "review"} x={100} y={262} w={220} h={116} title="Human reviews" lines={[{ t: "Send the questions" }, { t: "No reply: a human chases" }, { t: "Stays open until", c: WARN }, { t: "a human says to end", c: WARN }]} human butter={butter} />
           {/* Answers: up the left edge into the brief, as an email */}
-          <path d="M 100 300 H 20 V 44 H 100" fill="none" stroke={butter} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-butter)" />
+          <path d={elbow([{ x: 100, y: 300 }, { x: 20, y: 300 }, { x: 20, y: 44 }, { x: 100, y: 44 }], 12)} fill="none" stroke={butter} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-butter)" />
           <text x="12" y="170" textAnchor="middle" fontFamily={FONT} fontSize="12" letterSpacing="1" fill={butter} transform="rotate(-90 12 170)">ANSWERS</text>
 
           <Node active={cur === "proposal"} x={100} y={404} w={220} h={58} title="Claude drafts" lines={[{ t: "Proposal, versioned" }]} butter={butter} />
           <line x1="210" y1="462" x2="210" y2="490" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
-          <Node active={cur === "approve1"} x={100} y={490} w={220} h={80} title="Human approves" lines={[{ t: "The proposal" }, { t: "Reject: redraft", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "approve1"} x={100} y={490} w={220} h={80} title="Human approves" lines={[{ t: "The proposal" }, { t: "Reject: redraft", c: WARN }]} human butter={butter} />
           {/* Proposal rejects: first back to the draft, second to a fresh direction */}
-          <path d="M 100 510 H 64 V 433 H 100" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
-          <path d="M 100 550 H 56 V 638 H 100" fill="none" stroke={red} strokeWidth="1.75" markerEnd="url(#wf-m-red)" />
+          <path d={elbow([{ x: 100, y: 510 }, { x: 64, y: 510 }, { x: 64, y: 433 }, { x: 100, y: 433 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
+          <path d={elbow([{ x: 100, y: 550 }, { x: 56, y: 550 }, { x: 56, y: 638 }, { x: 100, y: 638 }], 12)} fill="none" stroke={INK} strokeWidth="1.75" markerEnd="url(#wf-m-red)" />
           <line x1="210" y1="570" x2="210" y2="598" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <Node active={cur === "direction"} x={100} y={598} w={220} h={80} title="Creative direction" lines={[{ t: "Brainstorm → brief" }]} human butter={butter} />
           <line x1="210" y1="678" x2="210" y2="706" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
-          <Node active={cur === "spend"} x={100} y={706} w={220} h={98} title="Human approves the spend" lines={[{ t: "Spend capped" }, { t: "Top-up: a human approves", c: CORAL }, { t: "Decline: paused, open", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "spend"} x={100} y={706} w={220} h={98} title="Human approves the spend" lines={[{ t: "Spend capped" }, { t: "Top-up: a human approves", c: WARN }, { t: "Decline: paused, open", c: WARN }]} human butter={butter} />
           <line x1="210" y1="804" x2="210" y2="832" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <Node active={cur === "tools"} x={100} y={832} w={220} h={80} title="Claude runs tools" lines={[{ t: "Nano Banana: images" }, { t: "Higgsfield: video" }]} butter={butter} />
           <line x1="210" y1="912" x2="210" y2="940" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
-          <Node active={cur === "approve2"} x={100} y={940} w={220} h={80} title="Human approves the deck" lines={[{ t: "Deck and visuals" }, { t: "Reject: redraft", c: CORAL }]} human butter={butter} />
+          <Node active={cur === "approve2"} x={100} y={940} w={220} h={80} title="Human approves the deck" lines={[{ t: "Deck and visuals" }, { t: "Reject: redraft", c: WARN }]} human butter={butter} />
           {/* Deck rejects: first through the spend step again; second to a fresh direction */}
-          <path d="M 100 960 H 64 V 755 H 100" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
-          <path d="M 100 1000 H 52 V 638 H 100" fill="none" stroke={red} strokeWidth="1.75" markerEnd="url(#wf-m-red)" />
+          <path d={elbow([{ x: 100, y: 960 }, { x: 64, y: 960 }, { x: 64, y: 755 }, { x: 100, y: 755 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
+          <path d={elbow([{ x: 100, y: 1000 }, { x: 52, y: 1000 }, { x: 52, y: 638 }, { x: 100, y: 638 }], 12)} fill="none" stroke={INK} strokeWidth="1.75" markerEnd="url(#wf-m-red)" />
           <line x1="210" y1="1020" x2="210" y2="1048" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
           <Node active={cur === "email"} x={100} y={1048} w={220} h={58} title="Claude drafts the email" lines={[{ t: "Labelled v1, v2..." }]} butter={butter} />
           <line x1="210" y1="1106" x2="210" y2="1134" stroke={INK} strokeWidth="1.5" markerEnd="url(#wf-m-arrow)" />
@@ -374,12 +390,12 @@ export default function WorkflowDiagram({ cream, butter, red }: { cream: string;
           <Node active={cur === "closed"} x={100} y={1220} w={220} h={58} title="Closed" lines={[{ t: "Human says to end" }]} human butter={butter} />
 
           {/* Client changes after sending: back up the right lane into the proposal */}
-          <path d="M 320 1163 H 358 V 445 H 320" fill="none" stroke={red} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
-          <text x="374" y="800" textAnchor="middle" fontFamily={FONT} fontSize="11" letterSpacing="1" fill={CORAL} transform="rotate(-90 374 800)">CLIENT CHANGES</text>
+          <path d={elbow([{ x: 320, y: 1163 }, { x: 358, y: 1163 }, { x: 358, y: 445 }, { x: 320, y: 445 }], 12)} fill="none" stroke={INK} strokeWidth="1.5" strokeDasharray="5 4" markerEnd="url(#wf-m-red)" />
+          <text x="374" y="800" textAnchor="middle" fontFamily={FONT} fontSize="11" letterSpacing="1" fill={WARN} transform="rotate(-90 374 800)">CLIENT CHANGES</text>
         </svg>
       </div>
 
-      <details className="mt-6 sm:hidden">
+      <details className="mt-6">
         <summary className="cursor-pointer font-sans text-sm underline">Read the steps as a list</summary>
         <ol className="mt-4 grid gap-3">
           {STEP_LIST.map((s, i) => (
