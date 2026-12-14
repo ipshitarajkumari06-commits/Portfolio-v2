@@ -54,6 +54,9 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   };
 
   useLayoutEffect(() => {
+    // Client navigation (from a concept note's "blue pill" reply) keeps the previous page's scroll
+    // until after this layout effect runs. Start the intro at the top so the scroll-driven states match.
+    if (!window.location.hash && window.scrollY > 0) window.scrollTo(0, 0);
     measure();
     update(window.scrollY);
     const onResize = () => {
