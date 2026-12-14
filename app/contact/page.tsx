@@ -28,12 +28,19 @@ export default function ContactPage() {
                     "@keyframes tail-wag { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }",
                 }}
               />
+              {/* The setting: a warm light pool behind the family, a wine glow on the floor, and a soft contact shadow under them. */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+                <div className="absolute left-1/2 top-[30%] h-[70%] w-[92%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(243,237,224,0.10),transparent_70%)]" />
+                <div className="absolute bottom-[4%] left-[6%] h-[22%] w-[88%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(142,43,64,0.35),transparent_70%)] blur-md" />
+                <div className="absolute bottom-[14%] left-[18%] h-[7%] w-[64%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.95),transparent_70%)]" />
+                <div className="absolute bottom-[12%] left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#8E2B40]/50 to-transparent" />
+              </div>
               <img
-                src="/contact/caricature-cutout.webp"
+                src="/contact/caricature-solid.webp"
                 alt="Ipshita Rajkumari with her three dogs, drawn as a caricature"
                 width={1152}
                 height={864}
-                className="block h-auto w-full"
+                className="relative block h-auto w-full"
               />
               {/* The two tails, cut out of the drawing so they can wag. Each rotates from its base. */}
               <img
