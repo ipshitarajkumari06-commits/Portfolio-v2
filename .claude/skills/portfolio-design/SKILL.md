@@ -63,6 +63,34 @@ Concepts are concept-only work: none were executed. Copy is draft until the auth
 - Easing: `cinematic` is `cubic-bezier(0.22, 1, 0.36, 1)`, defined in `tailwind.config`.
 - Headline sizes come from `Display` (`text-display`, `text-display-sm`).
 
+## Home page sections (detail)
+
+- **Hero sequence (`SequenceHome`):** a full-screen wine `#6B1E2E` section with a cream `#F3EDE0` text panel that sits at `top-[42vh]` on phones and `top-[58vh]` from `sm`. The name is a bold sans, `clamp(3.5rem, min(11vw, 17vh), 11rem)`, tight leading and tracking. A silhouette photo (`/images/personal/silhouette-hd.jpg`) sits behind it and is scroll-linked. The sticky stage is `h-screen` inside a `h-[200vh]` wrapper, so the reader scrolls through the sequence before the page moves on.
+- **Scroll rings (`ScrollRings`):** the orb drum runs for 460vh, then a two-round card glide, then a 100vh handoff where the card lands on the first concept. Each further concept advances by 1vh of scroll. Cards are cream `#F3EDE0` frames with a wine `#6B1E2E` inner panel, 70vh tall (capped so the top clears the fixed 96px header), at a 0.565 width-to-height ratio. Cards lift on hover (`-translate-y-1`) and carry a red `rgba(224,51,79,0.45)` glow. Labels are small uppercase sans with `tracking-[0.12em]`.
+- **Orb (`NeuronOrb`, `OrbPrompt`):** the orb asks the reader to choose. Keep the three stages (first line, "The choice is yours.", then the pills) on one grid cell so the box keeps the pill size throughout.
+- **Home hero (`HomeStory`):** the `#home-hero` block is hidden when a reader comes back from a case with `#selected-work` and `?case=`, so they land on the work cards rather than the orb. Keep that behaviour when restyling the hero.
+
+## Thin case studies (detail)
+
+- **Pritam & Pedro:** body is sans light at `text-xl md:text-2xl` with `text-justify hyphens-auto`. Emphasis lines are serif light at `text-3xl md:text-4xl`. Labels are sans caps at `tracking-[0.16em]`. Cards are `aspect-video` by default and `aspect-[4/5]` for portrait stills. The hero is `aspect-[4/3]`, going to `aspect-[16/9]` from `sm`, in a `max-w-4xl` rounded frame. The main call to action is a full-width filled button (`bg-fg`) that jumps to episode one. Episode blocks use a serif `h3` at `text-3xl font-light`.
+- **MCAPS Start:** body is sans light at `text-lg md:text-xl`. Headings are serif light at `text-2xl md:text-3xl`. Section labels have a short amber rule (`before:bg-amber-200/70`) in sans caps at `tracking-[0.14em]`. Section numbers are large outlined serif numerals (`text-transparent` with a faint text stroke). The hero is `h-[280px]` on phones and `h-[60vh]` (min 360px) from `sm`. Diagrams (`TimelineDiagram`, `SyncDiagram`) sit on a two-column layout from `md`: a narrow label column and a wider content column.
+- **Tata One World:** body is sans light at `text-lg md:text-xl`, with `text-justify`. Headings are serif light at `text-2xl md:text-3xl`. Labels are sans medium caps at `tracking-[0.22em]`. The opening statement is serif at `clamp(2.5rem, 6vw, 5.5rem)`, light and tight. Stats use `dl` with serif `text-4xl` values in a two-column grid. Scene images are `aspect-[4/3]` rounded at 20px, offset in alternating columns from `md`. The closing headline is serif extra-light at `clamp(3rem, 6vw, 5.5rem)` with `tracking-[-0.03em]`. Its gallery is `xl:grid-cols-3`.
+
+## Shared chrome (nav, footer, contact, social image)
+
+- **Nav (`Nav`):** fixed to the top, `z-50`, colour transitions with `ease-cinematic`. Logo is serif `text-lg`, hover fades to 70%. Links are sans caps at `12px`, `tracking-[0.1em]`, rising to `13px` with `tracking-[0.14em]` from `sm`. Idle links are `text-fg/70`; hover is full `text-fg`. Tap targets get `py-3 -my-3` so they stay comfortable without changing the layout.
+- **Footer (`Footer`):** top border in `border-line`, `max-w-container`. A sans caps credit line in `text-muted`, links at 13px in `text-fg/70`, and a copyright with the current year. Stacks on phones, sits in a row from `sm`.
+- **Contact (`app/contact`):** starts at `pt-32 sm:pt-40`, narrow `max-w-2xl`. Body is sans light `text-lg md:text-xl` at `text-fg/80`. The email is a serif `text-2xl md:text-3xl` link with an underline (`decoration-line`, offset 8), hovering to the accent colour.
+- **Explorations index (`app/explorations/page.tsx`):** lists the case studies. Keep the same card and label treatment as the home rings.
+- **Social image (`opengraph-image.tsx`):** 1200 by 630, black `#000000` ground, cream `#F5F4F0` text. Name at 64px, weight 300, with a 28px muted `#8C8C86` line below. A short `#B34A22` rule (64 by 3) closes it. Keep this in step with the site's type and accent.
+
+## Case studies: layouts and motion (detail)
+
+- **Hum.AI.n (Tata Motors, Season One):** all serif body at `text-lg md:text-xl`, `text-justify`, in `text-fg/75`. Kickers are caps (`text-kicker`). The brief has a serif statement at `clamp(1.75rem, 5.5vw, 3.25rem)` light. Episodes sit in a five-column grid from `md` (two columns on phones), each a thin-bordered `aspect-video` tile with an `E01`-style caps number. Insights carry a caps source line under each claim. Closing lines are centred serif.
+- **BMW Art Fair:** body sans light `text-lg md:text-xl`, emphasis serif `text-2xl md:text-3xl`. The brief card has an animated conic-gradient border (`var(--brief-angle)`) in cream `#F3EDE0` through burgundy `#8E2B40`. Images use `ImagePlaceholder` and `CycleImages` with `aspect` set to `square`, `video` or `wide`. The opener sits over a full-bleed image with a `bg-black/80` overlay.
+- **Collins Aerospace:** a sticky scroll story (`h-screen`, two columns: `1.3fr` images beside `1fr` text). Step numbers are large serif light `text-7xl` at 40% opacity, with the step label in serif `text-4xl`. The route map is a `h-[320px]` SVG with a red `#E0334F` route, mono caps labels at `11px` with `tracking-[0.12em]`, and a two-column entrance picker with a red-bordered active state. A thin red progress bar (`h-[2px]`) fixed to the bottom tracks the scroll. The hero is `h-[360px]` on phones and `h-[60vh]` (min 360px) from `sm`, on black, with a red route line. Mono and sans are the voice here, not serif.
+- **Tata AIG Canada:** navy `#03263D` and deep navy `#041E33` ground, gold `#C9A46A`, pale cyan `#A8DCE0` and ice `#F3FBFC`. The opener is `min-h-[100svh]`, with an extra-bold uppercase sans title at `clamp(3rem, 9.5vw, 9rem)`, leading `0.9`. Labels are pill chips (`rounded-full`, cyan border, mono caps `12px`). Tiles are `rounded-3xl` with a blurred navy glass fill (`backdrop-blur-md`) and a cyan border on hover. Stops are a `md:grid-cols-[5fr_7fr]` layout, with a gold left rule on the quotations. Stop titles are extra-bold uppercase sans at `text-5xl md:text-7xl`. Aerial images sit in `md:grid-cols-6` tiles, with large outlined "water" numerals.
+
 ## Palette (blue pill and AI section)
 
 Use these values; do not introduce new colours without a reason.
