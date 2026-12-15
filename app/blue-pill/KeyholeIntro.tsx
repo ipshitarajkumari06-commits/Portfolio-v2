@@ -22,95 +22,51 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const p = useMotionValue(0);
   const { scrollY } = useScroll();
   const [done, setDone] = useState(false);
-  const doneRef = useRef(false);
   // The UN page takes focus and clicks only once its keyhole is open (progress 0.84).
   const [shown, setShown] = useState(false);
-  const shownRef = useRef(false);
   const unRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const span = useRef({ top: 0, range: 1 });
 
-  const measure = () => {
-    const el = ref.current;
-    const stage = stageRef.current;
-    if (!el || !stage) return;
-    span.current = { top: el.getBoundingClientRect().top + window.scrollY, range: el.offsetHeight - stage.offsetHeight };
-  };
-
+  // Progress is a pure function of the current scroll position. Nothing is latched, so a
+  // client navigation that arrives with a stale scroll position is corrected on the next update.
+  // The track is 400vh and the stage is one screen tall, so the scrolled range is always 300vh.
   const update = (y: number) => {
-    const { top, range } = span.current;
-    const v = Math.min(1, Math.max(0, (y - top) / Math.max(range, 1)));
+    const el = ref.current;
+    const top = el ? el.getBoundingClientRect().top + window.scrollY : 0;
+    const range = window.innerHeight * 3;
+    const v = Math.min(1, Math.max(0, (y - top) / range));
     p.set(v);
-    const d = v >= 1;
-    if (d !== doneRef.current) {
-      doneRef.current = d;
-      setDone(d);
-    }
-    const sh = v >= 0.84;
-    if (sh !== shownRef.current) {
-      shownRef.current = sh;
-      setShown(sh);
-    }
+    setDone(v >= 1);
+    setShown(v >= 0.84);
   };
 
   useLayoutEffect(() => {
-    // Client navigation (from a concept note's "blue pill" reply) keeps the previous page's scroll
-    // until after this layout effect runs. Start the intro at the top so the scroll-driven states match.
+    // Client navigation keeps the previous page's scroll position until the router resets it.
+    // Start the intro at the top so the scroll-driven states match a fresh arrival.
     if (!window.location.hash && window.scrollY > 0) window.scrollTo(0, 0);
-    measure();
     update(window.scrollY);
-    const onResize = () => {
-      if (!doneRef.current) measure();
-      update(window.scrollY);
-    };
+    const onResize = () => update(window.scrollY);
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // The router's own scroll-to-top runs after the layout effects above, so the intro can latch
-  // "done" from the previous page's scroll. Once the page settles at the top, reset and re-measure.
+  // Re-run once fonts and images have loaded, since they can move the track.
   useEffect(() => {
-    const id = window.setTimeout(() => {
-      if (window.location.hash) return;
-      if (window.scrollY === 0 && doneRef.current) {
-        doneRef.current = false;
-        setDone(false);
-      }
-      window.requestAnimationFrame(() => {
-        measure();
-        update(window.scrollY);
-      });
-    }, 0);
-    // Fonts and images that finish after mount change the layout, so the measured range goes stale.
-    // Re-measure once they have loaded, and keep the browser from restoring an old scroll position.
-    const settle = () => {
-      if (window.location.hash) return;
-      if (window.scrollY === 0 && doneRef.current) {
-        doneRef.current = false;
-        setDone(false);
-      }
-      measure();
-      update(window.scrollY);
-    };
-    const onLoad = () => settle();
-    window.addEventListener("load", onLoad);
+    const settle = () => update(window.scrollY);
+    window.addEventListener("load", settle);
     document.fonts?.ready.then(settle);
     const prevRestore = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
     return () => {
-      window.clearTimeout(id);
-      window.removeEventListener("load", onLoad);
+      window.removeEventListener("load", settle);
       window.history.scrollRestoration = prevRestore;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useLayoutEffect(() => {
-    return scrollY.on("change", (y) => {
-      if (!doneRef.current) measure();
-      update(y);
-    });
+    return scrollY.on("change", (y) => update(y));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scrollY]);
 
