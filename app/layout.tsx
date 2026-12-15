@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/inter";
+import "./globals.css";
+import Nav from "@/components/layout/Nav";
+import Footer from "@/components/layout/Footer";
+import PageTransition from "@/components/layout/PageTransition";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  title: "Ipshita Rajkumari",
+  description: "Ipshita Rajkumari. Events, brands, stories and AI.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="bg-bg text-fg">
+        <Nav />
+        <main>
+          <PageTransition>{children}</PageTransition>
+        </main>
+        <Footer />
+      </body>
+    </html>
+  );
+}

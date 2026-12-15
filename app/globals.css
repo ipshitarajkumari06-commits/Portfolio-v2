@@ -1,0 +1,89 @@
+:root {
+  --font-display: 'Fraunces Variable', serif;
+  --font-body: 'Inter Variable', sans-serif;
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* space-separated rgb triplets so Tailwind's text-fg/NN opacity modifiers work */
+  --bg: 0 0 0;
+  --fg: 245 244 240;
+  --fg-muted: 140 140 134;
+  --line: 31 31 30;
+  --accent: 179 74 34;
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  background: rgb(var(--bg));
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+html.home-theme {
+  --bg: 237 230 214;
+  --fg: 31 31 28;
+  --fg-muted: 100 97 89;
+  --line: 200 191 172;
+  --accent: 36 70 184;
+  color-scheme: light;
+}
+
+html.home-theme,
+html.home-theme body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+html.home-theme ::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+html.home-theme {
+  --bg: 107 30 46;
+  --fg: 243 237 224;
+  --fg-muted: 230 210 200;
+  --line: 150 80 90;
+  --accent: 243 237 224;
+  color-scheme: light;
+}
+
+html.home-theme,
+html.home-theme body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}
+
+html.home-theme ::selection {
+  background: rgb(var(--fg));
+  color: rgb(var(--bg));
+}
+
+/* Arriving from a case page's "take me back": show the selected-work cards straight away, not the hero above them. */
+html[data-land="work"] #home-hero {
+  display: none;
+}
