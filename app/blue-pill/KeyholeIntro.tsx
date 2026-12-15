@@ -82,7 +82,27 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
         update(window.scrollY);
       });
     }, 0);
-    return () => window.clearTimeout(id);
+    // Fonts and images that finish after mount change the layout, so the measured range goes stale.
+    // Re-measure once they have loaded, and keep the browser from restoring an old scroll position.
+    const settle = () => {
+      if (window.location.hash) return;
+      if (window.scrollY === 0 && doneRef.current) {
+        doneRef.current = false;
+        setDone(false);
+      }
+      measure();
+      update(window.scrollY);
+    };
+    const onLoad = () => settle();
+    window.addEventListener("load", onLoad);
+    document.fonts?.ready.then(settle);
+    const prevRestore = window.history.scrollRestoration;
+    window.history.scrollRestoration = "manual";
+    return () => {
+      window.clearTimeout(id);
+      window.removeEventListener("load", onLoad);
+      window.history.scrollRestoration = prevRestore;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
