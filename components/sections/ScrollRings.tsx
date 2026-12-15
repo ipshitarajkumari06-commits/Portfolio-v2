@@ -153,11 +153,14 @@ function Card({
       <span className="mb-2 font-sans text-[10px] uppercase tracking-[0.16em] text-[#F3EDE0]">{String((index % N) + 1).padStart(2, "0")}</span>
       <div className="h-[4vh] w-px bg-[#F3EDE0]/60" />
       {/* A soft red glow behind the focused card, as in the streaming-bar pin. */}
+      {/* Clipped to the card, so the blur never spills past its edges. */}
       <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-[10%] -z-10 rounded-[32px] bg-[radial-gradient(circle,rgba(224,51,79,0.45),transparent_70%)] blur-2xl"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-[18px]"
         style={{ opacity: glow }}
-      />
+      >
+        <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(224,51,79,0.45),transparent_70%)] blur-2xl" />
+      </motion.div>
       <motion.div className="w-full" style={{ boxShadow: shadow, borderRadius: "18px" }}>
         {/* The gallery's click handler decides which card was clicked, so the link itself never navigates. */}
         <Link
