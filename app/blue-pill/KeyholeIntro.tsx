@@ -41,13 +41,20 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   };
 
   useLayoutEffect(() => {
-    // Client navigation keeps the previous page's scroll position until the router resets it.
-    // Start the intro at the top so the scroll-driven states match a fresh arrival.
+    // The site scrolls smoothly, so the router's scroll-to-top on client navigation animates from the
+    // previous page's position and the intro plays backward through its states. Make the reset instant
+    // while the intro is mounted, then start at the top.
+    const root = document.documentElement;
+    const prevBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
     if (!window.location.hash && window.scrollY > 0) window.scrollTo(0, 0);
     update(window.scrollY);
     const onResize = () => update(window.scrollY);
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("resize", onResize);
+      root.style.scrollBehavior = prevBehavior;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
