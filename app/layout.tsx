@@ -6,6 +6,7 @@ import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
 import ScrollDebug from "@/components/layout/ScrollDebug";
+import RouteScrollReset from "@/components/layout/RouteScrollReset";
 
 export const metadata: Metadata = {
   // Link previews (og:image, twitter:image) must use the public address, not a local dev one.
@@ -24,6 +25,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <Footer />
         <ScrollDebug />
+        <RouteScrollReset />
       </body>
     </html>
   );

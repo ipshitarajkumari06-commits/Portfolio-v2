@@ -62,7 +62,7 @@ export default function Brands() {
         </div>
 
         <div className="mt-12 flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: RULE }}>
-          <h2 className="max-w-[24ch] font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15]" style={{ textWrap: "balance" }}>
+          <h2 className="max-w-[24ch] font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15]" style={{ textWrap: "balance" , color: CREAM }}>
             More of the work, and the brands behind it
           </h2>
           <button
@@ -70,7 +70,7 @@ export default function Brands() {
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="brands-list"
-            className="flex shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em]"
+            className="flex shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: CREAM }}
           >
             {open ? "Close" : "Open"}
             <span aria-hidden className="relative h-5 w-5 transition-transform duration-500" style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}>
