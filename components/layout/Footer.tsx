@@ -7,9 +7,14 @@ export default function Footer() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto flex w-full max-w-container flex-col gap-6 px-gutter py-10 sm:flex-row sm:items-center sm:justify-between">
-        <span className="font-sans text-[13px] uppercase tracking-[0.14em] text-muted">
-          Ipshita Rajkumari
-        </span>
+        <div className="flex flex-col gap-2">
+          <span className="font-sans text-[13px] uppercase tracking-[0.14em] text-muted">
+            Ipshita Rajkumari
+          </span>
+          <span className="font-sans text-[12px] text-muted/80">
+            Designed and built by Ipshita, with AI as a working tool.
+          </span>
+        </div>
 
         <div className="flex items-center gap-6">
           <Link

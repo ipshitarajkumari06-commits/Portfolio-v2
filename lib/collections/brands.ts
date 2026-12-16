@@ -11,6 +11,7 @@ export type Brand = {
 };
 
 export const brands: Brand[] = [
+  { client: "Porsche", role: "Cayenne Electric launch" },
   { client: "Corteva", role: "Springboard 2026" },
   { client: "Assam Premier League", role: "Launch event's theme song concept" },
   { client: "World Health Organization", role: "Launch of TB Free India campaign" },
