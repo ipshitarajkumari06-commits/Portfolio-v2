@@ -5,8 +5,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { concepts } from "@/lib/collections/concepts";
 
-// Each item opens a short list on hover (desktop) or tap (phones).
-const MENU = [
+type Child = { label: string; href: string };
+
+// Experiential and Beyond open a short list on hover (desktop) or tap (phones).
+const MENU: { label: string; href: string; children: Child[] }[] = [
   {
     label: "Experiential",
     href: "/#selected-work",
@@ -23,7 +25,6 @@ const MENU = [
       { label: "Thinking with Machines", href: "/blue-pill#ai-work" },
     ],
   },
-  { label: "Contact", href: "/contact", children: [] as { label: string; href: string }[] },
 ];
 
 export default function Nav() {
@@ -66,13 +67,6 @@ export default function Nav() {
 
         <nav className="flex items-center gap-4 sm:gap-10">
           {MENU.map((item) => {
-            if (item.children.length === 0) {
-              return (
-                <Link key={item.href} href={item.href} style={linkStyle} className={linkClass}>
-                  {item.label}
-                </Link>
-              );
-            }
             const open = openMenu === item.label;
             return (
               <div key={item.label} className="group relative">
@@ -82,28 +76,53 @@ export default function Nav() {
                   aria-expanded={open}
                   aria-haspopup="true"
                   onClick={() => setOpenMenu(open ? null : item.label)}
-                  className={`${linkClass} flex items-center gap-1.5`}
+                  className={`${linkClass} flex items-center gap-2`}
                 >
                   {item.label}
-                  <span aria-hidden className="text-[9px] opacity-70">▾</span>
+                  <span
+                    aria-hidden
+                    className={`inline-block text-[10px] transition-transform duration-300 ${open ? "rotate-180" : ""} group-hover:rotate-180`}
+                  >
+                    ↓
+                  </span>
                 </button>
+
+                {/* Panel: hidden until hover or tap, and out of the tab order while hidden. */}
                 <div
-                  className={`${open ? "block" : "hidden"} absolute right-0 top-full z-50 mt-2 min-w-[220px] rounded-md border border-line bg-bg/95 py-2 shadow-lg backdrop-blur-md group-hover:block`}
+                  className={`absolute right-0 top-full mt-5 w-[290px] border border-line bg-bg/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300 ease-out ${
+                    open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
+                  } group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}
                 >
-                  {item.children.map((child) => (
-                    <Link
-                      key={child.href}
-                      href={child.href}
-                      onClick={() => setOpenMenu(null)}
-                      className="block whitespace-nowrap px-4 py-2 font-sans text-[12px] uppercase tracking-[0.1em] text-fg/80 transition-colors hover:text-fg sm:text-[13px]"
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
+                  <p className="border-b border-line px-5 py-3 font-mono text-[10px] uppercase tracking-[0.16em] text-fg/50">
+                    {item.label}
+                  </p>
+                  <ul>
+                    {item.children.map((child, i) => (
+                      <li key={child.href} className="border-b border-line last:border-b-0">
+                        <Link
+                          href={child.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="group/item flex items-baseline gap-4 px-5 py-4 transition-colors hover:bg-fg/[0.04]"
+                        >
+                          <span className="font-mono text-[10px] tracking-[0.14em] text-fg/40">0{i + 1}</span>
+                          <span className="flex-1 font-serif text-[20px] font-light leading-tight text-fg">{child.label}</span>
+                          <span
+                            aria-hidden
+                            className="translate-x-[-4px] text-fg/40 opacity-0 transition-all duration-300 group-hover/item:translate-x-0 group-hover/item:opacity-100"
+                          >
+                            →
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </div>
             );
           })}
+          <Link href="/contact" style={linkStyle} className={linkClass}>
+            Contact
+          </Link>
         </nav>
       </div>
     </header>
