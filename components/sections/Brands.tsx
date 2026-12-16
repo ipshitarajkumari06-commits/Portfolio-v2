@@ -48,8 +48,8 @@ function Row({ b }: { b: Brand }) {
 
 export default function Brands() {
   const [open, setOpen] = useState(false);
-  // Phones start with the list showing; the + button closes and reopens it.
-  const [phoneOpen, setPhoneOpen] = useState(true);
+  // Phones start with the list closed; the + button opens and closes it.
+  const [phoneOpen, setPhoneOpen] = useState(false);
   // A fixed background, not a scroll-linked one: on phones the scroll-linked colour stayed wine and the heading
   // did not paint. The section starts in the wine of the band above it, then goes to ink lower down.
   return (
