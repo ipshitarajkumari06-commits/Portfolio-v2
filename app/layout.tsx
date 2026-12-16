@@ -5,6 +5,7 @@ import "./globals.css";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
+import ScrollDebug from "@/components/layout/ScrollDebug";
 
 export const metadata: Metadata = {
   // Link previews (og:image, twitter:image) must use the public address, not a local dev one.
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PageTransition>{children}</PageTransition>
         </main>
         <Footer />
+        <ScrollDebug />
       </body>
     </html>
   );
