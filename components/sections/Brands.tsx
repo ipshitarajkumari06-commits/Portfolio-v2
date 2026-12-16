@@ -48,6 +48,8 @@ function Row({ b }: { b: Brand }) {
 
 export default function Brands() {
   const [open, setOpen] = useState(false);
+  // Phones start with the list showing; the + button closes and reopens it.
+  const [phoneOpen, setPhoneOpen] = useState(true);
   // A fixed background, not a scroll-linked one: on phones the scroll-linked colour stayed wine and the heading
   // did not paint. The section starts in the wine of the band above it, then goes to ink lower down.
   return (
@@ -64,6 +66,19 @@ export default function Brands() {
           </h2>
           <button
             type="button"
+            onClick={() => setPhoneOpen((o) => !o)}
+            aria-expanded={phoneOpen}
+            aria-controls="brands-list-phone"
+            className="flex shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] sm:hidden" style={{ color: CREAM }}
+          >
+            {phoneOpen ? "Close" : "Open"}
+            <span aria-hidden className="relative h-5 w-5 transition-transform duration-500" style={{ transform: phoneOpen ? "rotate(45deg)" : "rotate(0deg)" }}>
+              <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-current" />
+              <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-current" />
+            </span>
+          </button>
+          <button
+            type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="brands-list"
@@ -78,11 +93,13 @@ export default function Brands() {
         </div>
 
         {/* Phones: the list is always shown, with no toggle. */}
-        <ul id="brands-list-phone" className="border-b sm:hidden" style={{ borderColor: RULE }}>
-          {brands.map((b) => (
-            <Row key={b.client} b={b} />
-          ))}
-        </ul>
+        {phoneOpen && (
+          <ul id="brands-list-phone" className="border-b sm:hidden" style={{ borderColor: RULE }}>
+            {brands.map((b) => (
+              <Row key={b.client} b={b} />
+            ))}
+          </ul>
+        )}
 
         {/* Wider screens: the list opens and closes with the button. */}
         <AnimatePresence initial={false}>
