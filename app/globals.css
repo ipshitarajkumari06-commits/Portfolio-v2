@@ -22,7 +22,8 @@
 html {
   background: rgb(var(--bg));
   color-scheme: dark;
-  scroll-behavior: smooth;
+  /* Not smooth: the router's scroll-to-top on every page change would animate from the old position,
+     which opened case pages at their end and left the orb's "take me back" landing at the hero on phones. */
 }
 
 body {
