@@ -23,7 +23,21 @@ function Name() {
         Rajkumari
       </h1>
       <p className="relative z-10 mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">
-        <a href="/#selected-work" className="underline-offset-4 transition-opacity hover:underline hover:opacity-80">Events, brands, stories</a>
+        <a
+          href="/#selected-work"
+          onClick={(e) => {
+            // Land on the cards (the first card sits centred at 29% of the section), not on the section's intro.
+            const el = document.getElementById("selected-work");
+            if (!el) return;
+            e.preventDefault();
+            const top = el.getBoundingClientRect().top + window.scrollY;
+            window.scrollTo({ top: top + 0.29 * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
+            history.replaceState(null, "", "/#selected-work");
+          }}
+          className="underline-offset-4 transition-opacity hover:underline hover:opacity-80"
+        >
+          Events, brands, stories
+        </a>
         {" and "}
         <Link href="/blue-pill#ai-work" className="underline-offset-4 transition-opacity hover:underline hover:opacity-80">AI</Link>.
       </p>
