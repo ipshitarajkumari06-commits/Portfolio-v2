@@ -62,7 +62,7 @@ export default function Brands() {
         </div>
 
         <div className="mt-12 flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: RULE }}>
-          <h2 className="max-w-[24ch] font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15]" style={{ textWrap: "balance" , color: CREAM }}>
+          <h2 className="block font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15] sm:max-w-[24ch]" style={{ color: CREAM }}>
             More of the work, and the brands behind it
           </h2>
           <button
