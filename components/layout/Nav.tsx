@@ -28,7 +28,7 @@ export default function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ease-cinematic ${
-        scrolled ? "border-b border-line bg-bg" :"border-b border-transparent bg-transparent"
+        scrolled ? "border-b border-line bg-bg/80 backdrop-blur-md" :"border-b border-transparent bg-transparent"
       }`}
     >
       <div className="mx-auto flex w-full max-w-container items-center justify-between px-gutter py-4 sm:py-5">

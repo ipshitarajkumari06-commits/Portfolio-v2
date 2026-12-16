@@ -50,10 +50,8 @@ export default function Brands() {
   const [open, setOpen] = useState(false);
   // A fixed background, not a scroll-linked one: on phones the scroll-linked colour stayed wine and the heading
   // did not paint. The section starts in the wine of the band above it, then goes to ink lower down.
-  const background = `linear-gradient(to bottom, ${WINE} 0%, ${INK} 22%)`;
-
   return (
-    <section id="brands" className="px-6 py-28 sm:px-10" style={{ background, color: CREAM }}>
+    <section id="brands" className="px-6 py-28 sm:px-10" style={{ background: INK, color: CREAM }}>
       <div className="mx-auto max-w-[1200px]">
         <div>
           <Ticker />
