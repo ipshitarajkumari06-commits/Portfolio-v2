@@ -608,37 +608,8 @@ export default function ScrollRings() {
       const h = holdPos();
       return h !== null && window.scrollY >= h - 2;
     };
-    // Fallback for devices where the block doesn't catch a scroll: the reader is put back on the hold with both pills
-    // showing. If they still don't pick after a few seconds, the red sequence plays, so the transition,
-    // selected work, concepts and brands still follow.
-    let carried = false;
-    let carryTimer = 0;
-    let settleTimer = 0;
-    // Snapping on every scroll event fights the finger and the phone's momentum, which shows as the page jumping
-    // up and then down. So the check waits until the scroll has settled, then puts the reader back on the hold once.
-    const onScroll = () => {
-      window.clearTimeout(settleTimer);
-      settleTimer = window.setTimeout(settle, 120);
-    };
-    const settle = () => {
-      const h = holdPos();
-      const raw = window.scrollY;
-      if (holdLock.current === "done" || h === null || raw <= h) return;
-      window.scrollTo({ top: h, behavior: "instant" as ScrollBehavior });
-      if (holdLock.current === "locked") return;
-      // A small overshoot is just snapped back. Only a scroll well past the hold counts as the block failing.
-      if (!carried && raw > h + 120) {
-        carried = true;
-        carryTimer = window.setTimeout(() => {
-          // Lock the hold, put the reader back on it, and play the red sequence. The lock lifts when it lands.
-          holdLock.current = "locked";
-          const at = holdPos();
-          if (at !== null) window.scrollTo({ top: at, behavior: "instant" as ScrollBehavior });
-          orbReleased.set(1);
-          playThrough();
-        }, 4000);
-      }
-    };
+    // No snap-back on scroll: on phones it fought the reader's scroll and sent the page back to selected work.
+    // The wheel, touch and key handlers below are what hold the orb.
     const onWheel = (e: WheelEvent) => {
       if (holdLock.current !== "done" && e.deltaY > 0 && atHold()) e.preventDefault();
     };
@@ -655,15 +626,11 @@ export default function ScrollRings() {
       const down = ["ArrowDown", "PageDown", "End", " "].includes(e.key);
       if (holdLock.current !== "done" && down && atHold() && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement)) e.preventDefault();
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: false });
     window.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(carryTimer);
-      window.clearTimeout(settleTimer);
-      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
