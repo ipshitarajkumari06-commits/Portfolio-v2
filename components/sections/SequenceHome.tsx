@@ -22,7 +22,7 @@ function Name() {
         <br />
         Rajkumari
       </h1>
-      <p className="mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">
+      <p className="relative z-10 mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">
         <Link href="/#selected-work" className="underline-offset-4 transition-opacity hover:underline hover:opacity-80">Events, brands, stories</Link>
         {" and "}
         <Link href="/blue-pill#ai-work" className="underline-offset-4 transition-opacity hover:underline hover:opacity-80">AI</Link>.
