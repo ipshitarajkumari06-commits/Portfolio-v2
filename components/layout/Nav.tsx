@@ -22,7 +22,7 @@ const MENU: { label: string; href: string; children: Child[] }[] = [
     href: "/blue-pill",
     children: [
       { label: "United Nations", href: "/blue-pill#un-work" },
-      { label: "Thinking with Machines", href: "/blue-pill#ai-work" },
+      { label: "AI", href: "/blue-pill#ai-work" },
     ],
   },
 ];
