@@ -37,7 +37,17 @@ export default function BackPrompt({
   function answer(target: string, text: string, label: string) {
     setSent(label);
     setReply(text);
-    window.setTimeout(() => router.push(target), 2600);
+    window.setTimeout(() => {
+      // The site scrolls smoothly, so the router's scroll-to-top would animate up from the bottom of this page,
+      // then the landing on the destination would snap back down: the jump on case exit. Make the scroll instant
+      // for the length of the navigation, then hand smooth scrolling back.
+      const root = document.documentElement;
+      root.style.scrollBehavior = "auto";
+      window.setTimeout(() => {
+        root.style.scrollBehavior = "";
+      }, 2500);
+      router.push(target);
+    }, 2600);
   }
 
   const open = sent === null;
