@@ -89,7 +89,9 @@ export default function Nav() {
 
                 {/* Panel: hidden until hover or tap, and out of the tab order while hidden. */}
                 <div
-                  className={`absolute right-0 top-full mt-5 w-[290px] border border-line bg-bg/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300 ease-out ${
+                  className={`fixed inset-x-4 top-[68px] border border-line bg-bg/95 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300 ease-out sm:absolute sm:inset-x-auto sm:top-full sm:mt-5 sm:w-[290px] ${
+                    item.label === "Experiential" ? "sm:left-0" : "sm:right-0"
+                  } ${
                     open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
                   } group-hover:visible group-hover:translate-y-0 group-hover:opacity-100`}
                 >
@@ -101,7 +103,14 @@ export default function Nav() {
                       <li key={child.href} className="border-b border-line last:border-b-0">
                         <Link
                           href={child.href}
-                          onClick={() => setOpenMenu(null)}
+                          onClick={(e) => {
+                            setOpenMenu(null);
+                            // On the home page, set the hash so the Selected Work and Concepts landing runs.
+                            if (pathname === "/" && child.href.startsWith("/#")) {
+                              e.preventDefault();
+                              window.location.hash = child.href.slice(2);
+                            }
+                          }}
                           className="group/item flex items-baseline gap-4 px-5 py-4 transition-colors hover:bg-fg/[0.04]"
                         >
                           <span className="font-mono text-[10px] tracking-[0.14em] text-fg/40">0{i + 1}</span>

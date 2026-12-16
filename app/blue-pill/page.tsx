@@ -10,6 +10,7 @@ import KeyholeIntro from "./KeyholeIntro";
 import ReelFrame from "./ReelFrame";
 import DescendLine from "./DescendLine";
 import BackPrompt from "@/components/collections/BackPrompt";
+import HashLanding from "./HashLanding";
 import GlobalReach from "./GlobalReach";
 
 export const metadata: Metadata = {
@@ -347,6 +348,7 @@ export default function BluePillPage() {
         <GlobalReach />
         <BackPrompt question="Red Pill?" back="/#selected-work" next="/#concepts" redPill />
       </div>
+      <HashLanding />
     </main>
   );
 }
