@@ -51,22 +51,23 @@ export default function Brands() {
   // A fixed background, not a scroll-linked one: on phones the scroll-linked colour stayed wine and the heading
   // did not paint. The section starts in the wine of the band above it, then goes to ink lower down.
   return (
-    <section id="brands" className="px-6 py-28 sm:px-10" style={{ background: INK, color: CREAM }}>
+    <section id="brands" className="px-6 py-12 sm:px-10 sm:py-28" style={{ background: INK, color: CREAM }}>
       <div className="mx-auto max-w-[1200px]">
         <div>
           <Ticker />
         </div>
 
-        <div className="mt-12 flex flex-col gap-5 border-t pt-6 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: RULE }}>
+        <div className="mt-6 flex flex-col gap-5 border-t pt-6 sm:mt-12 sm:flex-row sm:items-end sm:justify-between" style={{ borderColor: RULE }}>
           <h2 className="block font-serif text-[clamp(24px,2.6vw,34px)] font-light leading-[1.15] sm:max-w-[24ch]" style={{ color: CREAM }}>
-            More of the work, and the brands behind it
+            <span className="sm:hidden">More brands, more work</span>
+            <span className="hidden sm:inline">More of the work, and the brands behind it</span>
           </h2>
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
             aria-controls="brands-list"
-            className="flex shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em]" style={{ color: CREAM }}
+            className="hidden shrink-0 items-center gap-3 font-mono text-[11px] uppercase tracking-[0.14em] sm:flex" style={{ color: CREAM }}
           >
             {open ? "Close" : "Open"}
             <span aria-hidden className="relative h-5 w-5 transition-transform duration-500" style={{ transform: open ? "rotate(45deg)" : "rotate(0deg)" }}>
@@ -76,6 +77,14 @@ export default function Brands() {
           </button>
         </div>
 
+        {/* Phones: the list is always shown, with no toggle. */}
+        <ul id="brands-list-phone" className="border-b sm:hidden" style={{ borderColor: RULE }}>
+          {brands.map((b) => (
+            <Row key={b.client} b={b} />
+          ))}
+        </ul>
+
+        {/* Wider screens: the list opens and closes with the button. */}
         <AnimatePresence initial={false}>
           {open && (
             <motion.div
@@ -84,7 +93,7 @@ export default function Brands() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.7, ease }}
-              className="overflow-hidden"
+              className="hidden overflow-hidden sm:block"
             >
               <ul className="border-b" style={{ borderColor: RULE }}>
                 {brands.map((b) => (
