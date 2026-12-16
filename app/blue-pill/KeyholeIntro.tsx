@@ -49,9 +49,18 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
     root.style.scrollBehavior = "auto";
     if (!window.location.hash && window.scrollY > 0) window.scrollTo(0, 0);
     update(window.scrollY);
+    // The router's own scroll-to-top can land a frame after this, and iOS can ignore the first reset.
+    // Repeat the reset briefly so the intro never starts partway along the track.
+    const started = Date.now();
+    const reset = () => {
+      if (!window.location.hash && window.scrollY > 0 && Date.now() - started < 1200) window.scrollTo(0, 0);
+      update(window.scrollY);
+    };
+    const timers = [60, 250, 600].map((ms) => window.setTimeout(reset, ms));
     const onResize = () => update(window.scrollY);
     window.addEventListener("resize", onResize);
     return () => {
+      timers.forEach((t) => window.clearTimeout(t));
       window.removeEventListener("resize", onResize);
       root.style.scrollBehavior = prevBehavior;
     };
@@ -82,8 +91,8 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const keyScale = useTransform(p, [0, 0.3, 0.45], reduce ? [1, 1, 1] : [1, 1.4, 12]);
   const keyStyle = { scale: keyScale, transformOrigin: KEY_ORIGIN, transformBox: "view-box" } as const;
   const pushScale = useTransform(p, [0.3, 0.6, 0.84], reduce ? [1, 1, 1] : [1, 6, 14]);
-  // The corridor is an HTML layer, so its zoom origin is a percentage: the doorway cloud at 50% / 46.6% (cloud centre in corridor.jpg, 540px / 895px of 1080x1920).
-  const corridorStyle = { scale: pushScale, transformOrigin: "50% 46.6%" } as const;
+  // Same zoom centre, in the corridor's own 1080x1920 units (540 / 895), for the SVG image.
+  const corridorSvgStyle = { scale: pushScale, transformOrigin: "540px 895px", transformBox: "view-box" } as const;
   // The cloud softens as the camera nears it, so it turns to mist rather than a hard-edged photo.
   // Late in the scroll the cloud swells, darkens and blurs into smoke.
   const smokeOpacity = useTransform(p, [0.6, 0.84], [0, 0.45]);
@@ -175,13 +184,12 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             </motion.g>
 
             {/* The corridor, full-frame, seen through the keyhole window */}
+            {/* A plain SVG image, not a foreignObject: iOS Safari does not apply SVG masks to HTML inside foreignObject,
+                which left the whole corridor (the roof) showing on phones instead of only the keyhole. */}
             <g mask="url(#kh-window)">
-              <foreignObject x="0" y="0" width="1080" height="1920">
-                <motion.div style={{ ...corridorStyle, width: "100%", height: "100%", position: "relative" }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/blue-pill/corridor.jpg" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
-                </motion.div>
-              </foreignObject>
+              <motion.g style={corridorSvgStyle}>
+                <image href="/blue-pill/corridor.jpg" x="0" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMid slice" />
+              </motion.g>
             </g>
 
             {/* The cloud, sitting in the far doorway */}

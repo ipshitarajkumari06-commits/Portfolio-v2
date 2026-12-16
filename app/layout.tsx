@@ -7,7 +7,8 @@ import Footer from "@/components/layout/Footer";
 import PageTransition from "@/components/layout/PageTransition";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  // Link previews (og:image, twitter:image) must use the public address, not a local dev one.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://www.ipshitarajkumari.com"),
   title: "Ipshita Rajkumari",
   description: "Ipshita Rajkumari. Events, brands, stories and AI.",
 };

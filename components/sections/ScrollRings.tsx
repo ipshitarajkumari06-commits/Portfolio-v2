@@ -600,7 +600,14 @@ export default function ScrollRings() {
     // selected work, concepts and brands still follow.
     let carried = false;
     let carryTimer = 0;
+    let settleTimer = 0;
+    // Snapping on every scroll event fights the finger and the phone's momentum, which shows as the page jumping
+    // up and then down. So the check waits until the scroll has settled, then puts the reader back on the hold once.
     const onScroll = () => {
+      window.clearTimeout(settleTimer);
+      settleTimer = window.setTimeout(settle, 120);
+    };
+    const settle = () => {
       const h = holdPos();
       const raw = window.scrollY;
       if (holdLock.current === "done" || h === null || raw <= h) return;
@@ -642,6 +649,7 @@ export default function ScrollRings() {
     window.addEventListener("keydown", onKey);
     return () => {
       window.clearTimeout(carryTimer);
+      window.clearTimeout(settleTimer);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("wheel", onWheel);
       window.removeEventListener("touchstart", onTouchStart);
