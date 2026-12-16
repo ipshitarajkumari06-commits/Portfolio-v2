@@ -1,7 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import { useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { brands, type Brand } from "@/lib/collections/brands";
 
 const CREAM = "#F3EDE0";
@@ -48,14 +48,12 @@ function Row({ b }: { b: Brand }) {
 
 export default function Brands() {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  // The section starts in the same wine as the band above it, so the join is seamless, then deepens to ink as it scrolls in.
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "start 0.25"] });
-  const bg = useTransform(scrollYProgress, [0, 1], [WINE, INK]);
+  // A fixed background, not a scroll-linked one: on phones the scroll-linked colour stayed wine and the heading
+  // did not paint. The section starts in the wine of the band above it, then goes to ink lower down.
+  const background = `linear-gradient(to bottom, ${WINE} 0%, ${INK} 22%)`;
 
   return (
-    <motion.section id="brands" ref={ref} className="px-6 py-28 sm:px-10" style={{ backgroundColor: bg, color: CREAM }}>
+    <section id="brands" className="px-6 py-28 sm:px-10" style={{ background, color: CREAM }}>
       <div className="mx-auto max-w-[1200px]">
         <div>
           <Ticker />
@@ -99,6 +97,6 @@ export default function Brands() {
           )}
         </AnimatePresence>
       </div>
-    </motion.section>
+    </section>
   );
 }
