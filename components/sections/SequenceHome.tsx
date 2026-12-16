@@ -35,10 +35,10 @@ function Name() {
           }}
           className="group inline-flex items-center rounded-full px-3 py-1.5 -mx-3 -my-1.5 transition-colors duration-300 hover:bg-[#E0474C]/25"
         >
-          <span aria-hidden className="mr-2 inline-block h-[6px] w-[6px] translate-y-[-1px] rounded-full transition-transform duration-300 group-hover:scale-150" style={{ background: "#E0474C" }} />Events, brands, stories
+          <span aria-hidden className="mr-2 inline-block h-[6px] w-[6px] translate-y-[-1px] rounded-full motion-safe:animate-pulse transition-transform duration-300 group-hover:scale-150" style={{ background: "#E0474C" }} />Events, brands, stories
         </a>
         {" and "}
-        <Link href="/blue-pill#ai-work" className="group inline-flex items-center rounded-full px-3 py-1.5 -mx-3 -my-1.5 transition-colors duration-300 hover:bg-[#5CE1E6]/20"><span aria-hidden className="mr-2 inline-block h-[6px] w-[6px] translate-y-[-1px] rounded-full transition-transform duration-300 group-hover:scale-150" style={{ background: "#5CE1E6" }} />AI</Link>.
+        <Link href="/blue-pill#ai-work" className="group inline-flex items-center rounded-full px-3 py-1.5 -mx-3 -my-1.5 transition-colors duration-300 hover:bg-[#5CE1E6]/20"><span aria-hidden className="mr-2 inline-block h-[6px] w-[6px] translate-y-[-1px] rounded-full motion-safe:animate-pulse transition-transform duration-300 group-hover:scale-150" style={{ background: "#5CE1E6" }} />AI</Link>.
       </p>
     </div>
   );
