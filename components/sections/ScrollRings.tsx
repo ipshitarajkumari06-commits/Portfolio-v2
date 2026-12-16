@@ -461,9 +461,11 @@ export default function ScrollRings() {
       const top = el.getBoundingClientRect().top + window.scrollY + share * (el.offsetHeight - window.innerHeight);
       if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
     };
-    const timers = [60, 250, 600, 1000].map((ms) =>
+    // The router's own hash scroll can land a second or two after this, on phones, so the landing is held for
+    // longer. Any touch, wheel, key or click ends it (below), so the reader is never pulled back.
+    const timers = [60, 250, 600, 1000, 1500, 2200, 3000].map((ms) =>
       window.setTimeout(() => {
-        if (Date.now() - started < 1200) land();
+        if (Date.now() - started < 3500) land();
       }, ms),
     );
     // Once the reader touches, wheels or keys, they are steering: stop re-applying the landing so it can't pull them back.
