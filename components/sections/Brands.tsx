@@ -51,7 +51,7 @@ export default function Brands() {
   // A fixed background, not a scroll-linked one: on phones the scroll-linked colour stayed wine and the heading
   // did not paint. The section starts in the wine of the band above it, then goes to ink lower down.
   return (
-    <section id="brands" className="px-6 py-12 sm:px-10 sm:py-28" style={{ background: INK, color: CREAM }}>
+    <section id="brands" className="relative z-10 px-6 py-12 sm:px-10 sm:py-28" style={{ background: INK, color: CREAM }}>
       <div className="mx-auto max-w-[1200px]">
         <div>
           <Ticker />
