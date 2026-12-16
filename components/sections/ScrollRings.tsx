@@ -336,6 +336,9 @@ function StaticRings() {
 export default function ScrollRings() {
   const ref = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
+  // The sticky stage is 100vh, which does not change when Chrome's address bar shows or hides. window.innerHeight does,
+  // so ranges measured from it shifted during the scroll and snapped the animation back on iPhone.
+  const stageH = () => stageRef.current?.offsetHeight || window.innerHeight;
   const lineRef = useRef<HTMLParagraphElement>(null);
   const reduced = useReducedMotion();
   const live = useInView(ref, { margin: "0px 0px -10% 0px" });
@@ -373,7 +376,7 @@ export default function ScrollRings() {
     if (target >= steps) return;
     const drumT = FOCUS_HOLD + (target / steps) * TRAVEL_SPAN;
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const range = el.offsetHeight - window.innerHeight;
+    const range = el.offsetHeight - stageH();
     window.scrollTo({ top: top + drumT * DRUM_SHARE * range, behavior: "smooth" });
   };
   const galleryFade = useTransform(handoff, (h) => 1 - clampUnit(h / 0.12));
@@ -403,7 +406,7 @@ export default function ScrollRings() {
       const l = lineRef.current.getBoundingClientRect();
       const fs = parseFloat(getComputedStyle(lineRef.current).fontSize);
       // The resting dot matches the innermost ring, so the rings grow out of it.
-      const end = (Math.min(window.innerWidth * 0.92, window.innerHeight * 0.8, 760) * 32) / 100;
+      const end = (Math.min(window.innerWidth * 0.92, stageH() * 0.8, 760) * 32) / 100;
       // On narrow screens the line wraps. A rule under a wrapped block would start at the box edge,
       // not at the text, so it becomes a dot centred under the text.
       // Wrapped text (narrow screens and small panes) is measured on its last line, the one with the full stop.
@@ -458,7 +461,7 @@ export default function ScrollRings() {
     const land = () => {
       const el = ref.current;
       if (!el) return;
-      const top = el.getBoundingClientRect().top + window.scrollY + share * (el.offsetHeight - window.innerHeight);
+      const top = el.getBoundingClientRect().top + window.scrollY + share * (el.offsetHeight - stageH());
       if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top, behavior: "instant" as ScrollBehavior });
     };
     // The router's own hash scroll can land a second or two after this, on phones, so the landing is held for
@@ -502,7 +505,7 @@ export default function ScrollRings() {
       setLandIdx(k);
     }
     const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
+    const span = el.offsetHeight - stageH();
     const toY = (drum: number) => top + drum * DRUM_SHARE * span;
     // Each frame holds for about 1.2 seconds so it can be read: the orb, the dotted orb, the wine glow, the rings, then the card.
     // The glide reaches card k for the first time after k of its (N * LAPS + k) steps.
@@ -578,7 +581,7 @@ export default function ScrollRings() {
       const y = window.scrollY;
       maxY = Math.max(maxY, y);
       const top = el.getBoundingClientRect().top + window.scrollY;
-      const holdY = top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
+      const holdY = top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - stageH());
       // maxY > holdY: the reader has gone past the hold. The red sequence keeps the page at the hold until it lands, so it isn't caught here.
       if (maxY > holdY + 50 && y <= holdY + 2) {
         autoP.set(-1);
@@ -598,7 +601,7 @@ export default function ScrollRings() {
       const el = ref.current;
       if (!el) return null;
       const top = el.getBoundingClientRect().top + window.scrollY;
-      return top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - window.innerHeight);
+      return top + ORB_HOLD * DRUM_SHARE * (el.offsetHeight - stageH());
     };
     // Scrolling down past the hold is refused (wheel, touch, keys); scrolling back up is allowed.
     const atHold = () => {
