@@ -27,8 +27,8 @@ export default function DescendLine({
   const redAmount = useTransform(cyanAmount, (v) => 1 - v);
   // The cream section turns into the AI section's navy as the reader scrolls.
   const navyAmount = useTransform(progress, [0.1, 0.7], [0, 1]);
-  // The AI section is uncovered from its top edge once the cream has turned navy, so the two never show half-changed.
-  const reveal = useTransform(progress, [0.7, 1], reduce ? ["inset(0% 0% 0% 0%)", "inset(0% 0% 0% 0%)"] : ["inset(0% 0% 100% 0%)", "inset(0% 0% 0% 0%)"]);
+  // The AI section fades in as the cream turns navy. A fade is smooth on iPads and phones, where a clip-path wipe stuttered.
+  const reveal = useTransform(progress, [0.55, 1], reduce ? [1, 1] : [0, 1]);
 
   return (
     <>
@@ -54,7 +54,7 @@ export default function DescendLine({
 
       </div>
 
-      <motion.div style={{ clipPath: reveal }}>{children}</motion.div>
+      <motion.div style={{ opacity: reveal }}>{children}</motion.div>
     </>
   );
 }
