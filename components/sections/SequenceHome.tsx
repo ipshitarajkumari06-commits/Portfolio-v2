@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, MotionValue, motionValue, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { intro } from "@/lib/content";
+import Link from "next/link";
 
 const WINE = "#6B1E2E";
 const CREAM = "#F3EDE0";
@@ -21,7 +22,11 @@ function Name() {
         <br />
         Rajkumari
       </h1>
-      <p className="mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">Events, brands, stories and AI.</p>
+      <p className="mt-6 font-sans text-[12px] uppercase tracking-[0.18em] text-[#F3EDE0] sm:text-[13px]">
+        <Link href="/#selected-work" className="underline-offset-4 transition-opacity hover:underline hover:opacity-80">Events, brands, stories</Link>
+        {" and "}
+        <Link href="/blue-pill#ai-work" className="underline-offset-4 transition-opacity hover:underline hover:opacity-80">AI</Link>.
+      </p>
     </div>
   );
 }
