@@ -30,9 +30,8 @@ function Name() {
             const el = document.getElementById("selected-work");
             if (!el) return;
             e.preventDefault();
-            const top = el.getBoundingClientRect().top + window.scrollY;
-            window.scrollTo({ top: top + 0.29 * (el.offsetHeight - window.innerHeight), behavior: "smooth" });
-            history.replaceState(null, "", "/#selected-work");
+            // Setting the hash fires hashchange, which skips the pill prompt and holds the cards in place.
+            window.location.hash = "selected-work";
           }}
           className="underline-offset-4 transition-opacity hover:underline hover:opacity-80"
         >
