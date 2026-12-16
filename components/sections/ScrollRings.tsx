@@ -466,7 +466,15 @@ export default function ScrollRings() {
         if (Date.now() - started < 1200) land();
       }, ms),
     );
-    return () => timers.forEach((t) => window.clearTimeout(t));
+    // Once the reader touches, wheels or keys, they are steering: stop re-applying the landing so it can't pull them back.
+    const stop = () => {
+      timers.forEach((t) => window.clearTimeout(t));
+      ["touchstart", "wheel", "keydown", "mousedown"].forEach((e) => window.removeEventListener(e, stop));
+    };
+    ["touchstart", "wheel", "keydown", "mousedown"].forEach((e) => window.addEventListener(e, stop, { passive: true }));
+    return () => {
+      stop();
+    };
   };
   useEffect(() => {
     const cleanup = applyHashLanding();
