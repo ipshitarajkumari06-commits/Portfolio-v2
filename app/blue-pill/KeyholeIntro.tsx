@@ -30,13 +30,10 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   // Progress is a pure function of the current scroll position. Nothing is latched, so a
   // client navigation that arrives with a stale scroll position is corrected on the next update.
   // The track is 400vh and the stage is one screen tall, so the scrolled range is always 300vh.
-  // The stage height the intro is measured against. It is read once, while the stage is still pinned at 100vh, so it
-  // does not move when Chrome's address bar shows or hides (window.innerHeight does, which shifted the scroll and snapped the animation).
-  const stageVh = useRef(0);
   const update = (y: number) => {
     const el = ref.current;
     const top = el ? el.getBoundingClientRect().top + window.scrollY : 0;
-    const range = (stageVh.current || window.innerHeight) * 3;
+    const range = window.innerHeight * 3;
     const v = Math.min(1, Math.max(0, (y - top) / range));
     p.set(v);
     setDone(v >= 1);
@@ -51,7 +48,6 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
     const prevBehavior = root.style.scrollBehavior;
     root.style.scrollBehavior = "auto";
     if (!window.location.hash && window.scrollY > 0) window.scrollTo(0, 0);
-    stageVh.current = stageRef.current?.offsetHeight || window.innerHeight;
     update(window.scrollY);
     // The router's own scroll-to-top can land a frame after this, and iOS can ignore the first reset.
     // Repeat the reset briefly so the intro never starts partway along the track.
@@ -61,15 +57,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
       update(window.scrollY);
     };
     const timers = [60, 250, 600].map((ms) => window.setTimeout(reset, ms));
-    // Only a width change (rotation) re-reads the stage height; address-bar changes do not.
-    let lastW = window.innerWidth;
-    const onResize = () => {
-      if (window.innerWidth !== lastW) {
-        lastW = window.innerWidth;
-        stageVh.current = stageRef.current?.offsetHeight || window.innerHeight;
-      }
-      update(window.scrollY);
-    };
+    const onResize = () => update(window.scrollY);
     window.addEventListener("resize", onResize);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
@@ -179,8 +167,8 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             </mask>
             {/* Smoke: soft, low-contrast cloud billows. No displacement, so it reads as vapour rather than a map. */}
             <filter id="smoke-swirl" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
-              <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0032" numOctaves="4" seed="5">
-              </feTurbulence>
+              {/* Static noise with two octaves: the soft cloud reads the same, and iPads do not redraw the filter every frame. */}
+              <feTurbulence type="fractalNoise" baseFrequency="0.0024 0.0034" numOctaves="2" seed="5" />
               <feGaussianBlur stdDeviation="22" />
               <feColorMatrix type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.74  0 0 0 0 0.92  0 0 0 1.6 -0.55" />
             </filter>
