@@ -105,7 +105,10 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
   const childrenOpacity = useTransform(p, [0.83, 0.84], [0, 1]);
   // The UN page is at full size underneath from the start, so the keyhole window shows it at its true framing,
   // the same way the corridor showed through the first keyhole.
-  const childrenStyle = { opacity: childrenOpacity } as const;
+  // The UN page sits under the intro until late in the scroll. Hiding it until then stops the browser painting it
+  // during the first part of the move, which is what made the scroll stutter on iPads.
+  const childrenVisibility = useTransform(p, (v) => (v >= 0.8 ? "visible" : "hidden"));
+  const childrenStyle = { opacity: childrenOpacity, visibility: childrenVisibility } as const;
   // Set on the element itself: React 18 does not take a boolean inert prop.
   useEffect(() => {
     unRef.current?.toggleAttribute("inert", !shown);
@@ -158,7 +161,8 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             <mask id="un-window" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920">
               <rect width="1080" height="1920" fill="white" />
               <filter id="un-feather" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="8" />
+                {/* Small blur: the mask is scaled up to 14x during the move, so a large blur here is redrawn at that size every frame. */}
+                <feGaussianBlur stdDeviation="3" />
               </filter>
               <motion.g style={holeStyle} filter="url(#un-feather)">
                 <circle cx={KEY_HEAD.cx} cy={KEY_HEAD.cy} r={KEY_HEAD.r} fill="black" />
@@ -169,7 +173,7 @@ export default function KeyholeIntro({ children }: { children: ReactNode }) {
             <filter id="smoke-swirl" x="0" y="0" width="1080" height="1920" filterUnits="userSpaceOnUse">
               {/* Static noise with two octaves: the soft cloud reads the same, and iPads do not redraw the filter every frame. */}
               <feTurbulence type="fractalNoise" baseFrequency="0.0024 0.0034" numOctaves="2" seed="5" />
-              <feGaussianBlur stdDeviation="22" />
+              <feGaussianBlur stdDeviation="10" />
               <feColorMatrix type="matrix" values="0 0 0 0 0.8  0 0 0 0 0.74  0 0 0 0 0.92  0 0 0 1.6 -0.55" />
             </filter>
           </defs>
