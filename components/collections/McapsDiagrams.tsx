@@ -132,6 +132,7 @@ function Tile({
       tabIndex={0}
       onMouseEnter={onEnter}
       onMouseLeave={onLeave}
+      onClick={active ? onLeave : onEnter}
       onFocus={onEnter}
       onBlur={onLeave}
       style={{ transform: `translateY(${active ? -8 : 0}px)`, transition: "transform 220ms ease-out" }}
@@ -205,29 +206,8 @@ export function TimelineDiagram() {
   return (
     <figure className={CARD}>
 
-      <div className="mt-6 font-sans sm:hidden">
-        <p className="text-sm text-fg/90">One challenge unlocks each day</p>
-        <ol className="mt-3 grid grid-cols-4 gap-2">
-          {DAYS.map((d, i) => (
-            <li key={d} className="rounded-xl border border-sky-200/25 bg-gradient-to-b from-sky-300/25 to-sky-900/10 px-1.5 py-2.5 text-center text-fg/90 backdrop-blur-md">
-              <span className="block text-[12px]">{d}</span>
-              <span className="mt-1 block text-[10px] leading-tight text-fg/60">{DAY_PLAN[i].wellbeing}</span>
-              {DAY_PLAN[i].mind && <span className="mt-0.5 block text-[10px] leading-tight text-amber-200/80">+ {DAY_PLAN[i].mind}</span>}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-6 text-sm text-fg/90">Event, two days</p>
-        <ol className="mt-3 grid grid-cols-2 gap-2">
-          {EVENT_DAYS.map((d) => (
-            <li key={d} className="rounded-xl border border-amber-200/60 bg-gradient-to-b from-amber-300/35 to-amber-600/10 px-2 py-4 text-center text-[13px] text-amber-100 shadow-[0_0_20px_rgba(251,191,36,0.25)] backdrop-blur-md">
-              {d}
-            </li>
-          ))}
-        </ol>
-        <p className="mt-4 text-right text-sm text-fg/75">Synced across three cities</p>
-      </div>
-
-      <div className="relative mt-6 hidden sm:block">
+      <div className="relative mt-6 overflow-x-auto">
+        <div className="min-w-[640px] sm:min-w-0">
         <svg
           viewBox={`0 0 ${TL_W} ${TL_H}`}
           className="h-auto w-full overflow-visible"
@@ -294,6 +274,7 @@ export function TimelineDiagram() {
             Event, two days · Synced across three cities
           </text>
         </svg>
+        </div>
 
         <p className="mt-2 text-left font-sans text-xs font-medium leading-snug text-amber-200">
           Hover a day or event for its detail.
@@ -595,11 +576,8 @@ export function SyncDiagram({ events = [] }: { events?: string[] }) {
 
   return (
     <figure className={CARD}>
-      <div className="mt-6 sm:hidden">
-        <SimpleSync />
-      </div>
-
-      <svg viewBox="0 0 600 360" className="mt-6 hidden h-auto w-full sm:block" role="img" aria-label="Three cities on a navy base, linked by a live amber loop, where one city's actions affect another">
+      <div className="mt-6 overflow-x-auto">
+      <svg viewBox="0 0 600 360" className="min-w-[520px] h-auto w-full sm:min-w-0" role="img" aria-label="Three cities on a navy base, linked by a live amber loop, where one city's actions affect another">
         <defs>
           <radialGradient id="mcaps-glow">
             <stop offset="0%" stopColor={AMBER} stopOpacity="0.16" />
@@ -665,6 +643,7 @@ export function SyncDiagram({ events = [] }: { events?: string[] }) {
         <CityLabel hx={hubs[1][0]} hy={hubs[1][1]} text="Mumbai" side="leader" at={[451, 153]} />
         <CityLabel hx={hubs[2][0]} hy={hubs[2][1]} text="Gurugram" side="below" />
       </svg>
+      </div>
 
       <p className="mt-3 text-left font-sans text-xs font-light leading-snug text-fg/75">
         Three cities linked live.
