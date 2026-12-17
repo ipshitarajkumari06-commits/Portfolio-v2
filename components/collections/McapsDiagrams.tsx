@@ -195,7 +195,6 @@ export function TimelineDiagram() {
   const activeTile = active === null ? null : tiles[active];
   const activeSummary = activeTile ? summaryFor(activeTile) : null;
   const [tipX, tipY] = activeTile ? proj(activeTile.x + activeTile.w / 2, activeTile.y, TILE_T) : [0, 0];
-  const tipSide = active === 0 ? "left" : active === tiles.length - 1 ? "right" : "center";
 
   const evLeft = EV_X + EV_W / 2;
   const evRight = EV_X + EV_W + EV_GAP + EV_W / 2;
@@ -206,7 +205,8 @@ export function TimelineDiagram() {
   return (
     <figure className={CARD}>
 
-      <div className="relative mt-6 overflow-x-auto">
+      {/* The top padding gives the hover card room above the top row of tiles, so the scroll box does not clip it. */}
+      <div className="relative -mt-[152px] overflow-x-auto pt-44">
         <div className="min-w-[640px] sm:min-w-0">
         <svg
           viewBox={`0 0 ${TL_W} ${TL_H}`}
@@ -285,14 +285,10 @@ export function TimelineDiagram() {
             role="tooltip"
             className="pointer-events-none absolute z-10 w-60 rounded-xl border border-white/15 bg-[#0b1220]/90 px-3 py-2.5 font-sans text-left shadow-2xl backdrop-blur-md"
             style={{
-              left: `${(tipX / TL_W) * 100}%`,
+              // Centred on the tile, but kept inside the diagram: the card is 240px wide, so its centre stays 124px from each edge.
+              left: `clamp(124px, ${(tipX / TL_W) * 100}%, calc(100% - 124px))`,
               top: `${(tipY / TL_H) * 100}%`,
-              transform:
-                tipSide === "left"
-                  ? "translate(-12px, calc(-100% - 16px))"
-                  : tipSide === "right"
-                    ? "translate(calc(-100% + 12px), calc(-100% - 16px))"
-                    : "translate(-50%, calc(-100% - 16px))",
+              transform: "translate(-50%, calc(-100% - 16px))",
             }}
           >
             <p className="text-[11px] uppercase tracking-[0.12em] text-amber-200">{activeSummary.title}</p>
