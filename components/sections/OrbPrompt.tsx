@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValueEvent, useTransform, type MotionValue } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 type Props = {
   opacity: MotionValue<number>;
@@ -39,13 +40,16 @@ export function PillChoice({ stage = 3, onDark = true, blueOnly = false, onChoos
   const text = `pointer-events-none font-serif text-[16px] font-light italic leading-none [grid-area:1/1] ${onDark ? "text-[#F3EDE0]/90" : "text-[#1A1A1A]/80"}`;
   const showPills = stage === 3;
   // Red carries on into the events work. Blue skips to the next non-event section, which is not built yet.
+  const router = useRouter();
   const goRed = () => {
     onChoose?.();
     onRed?.();
   };
+  // A client-side route change keeps the home page on screen until the blue pill page is ready. A full page
+  // load on iPad showed the Elle case and Selected Work for a moment first.
   const goBlue = () => {
     onChoose?.();
-    window.location.href = "/blue-pill";
+    router.push("/blue-pill");
   };
   return (
     <div className="grid place-items-center gap-4">
